@@ -1,10 +1,12 @@
-name: CAN arrivals collection
+name: CAN arrivals collection and filtered feed
 
 on:
   schedule:
-    # 00:00 China Standard Time (UTC+8) = 16:00 UTC previous day
+    # FR24 snapshots: 00:00 China time (16:00 UTC previous day)
     - cron: "0 16 * * *"
-    # 12:00 China Standard Time (UTC+8) = 04:00 UTC
+    # Filtered JSON only: 01:00 China time (17:00 UTC previous day)
+    - cron: "0 17 * * *"
+    # FR24 snapshot + filtered JSON: 12:00 China time (04:00 UTC)
     - cron: "0 4 * * *"
   workflow_dispatch:
 
@@ -30,9 +32,13 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Collect API pages and generate report
+      - name: Collect FR24 API pages and generate raw snapshots
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '0 17 * * *'
         run: python scripts/collect.py
-      - name: Commit JSON and HTML
+      - name: Build stable filtered airline JSON
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 17 * * *' || github.event.schedule == '0 4 * * *'
+        run: python scripts/build_airline_parentheses.py
+      - name: Commit generated JSON and HTML
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,6 +46,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No generated changes to commit"
           else
-            git commit -m "Archive CAN arrivals $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "Update CAN flight archives $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
