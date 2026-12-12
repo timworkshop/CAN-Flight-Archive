@@ -140,19 +140,31 @@ def main():
     json_path = out_dir / f"{stem}.json"
     json_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Lightweight browser-facing dataset: retain normalized flight records, omit
+    # duplicated page payloads so the dashboard does not download 10+ MB snapshots.
+    web_data_dir = ROOT / "web-data" / now.strftime("%Y") / now.strftime("%m") / now.strftime("%d")
+    web_data_dir.mkdir(parents=True, exist_ok=True)
+    web_data = {
+        "airport": "CAN",
+        "timezone": "Asia/Shanghai",
+        "collected_at": raw["collected_at"],
+        "request_timestamp_unix": stamp,
+        "page_total": page_total,
+        "record_count_raw": raw["record_count_raw"],
+        "record_count_unique": len(records),
+        "records": records,
+    }
+    (web_data_dir / f"{stem}.json").write_text(
+        json.dumps(web_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+
     report_dir = ROOT / "reports"
     report_dir.mkdir(exist_ok=True)
     report_path = report_dir / f"{now:%Y-%m-%d}_{stem}.html"
     build_html(raw, report_path)
-    report_rel = report_path.relative_to(ROOT).as_posix()
-    (ROOT / "index.html").write_text(
-        '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='
-        + report_rel + '"><a href="' + report_rel
-        + '">Open latest CAN arrivals report</a>', encoding="utf-8"
-    )
-
     print(json.dumps({
         "json": str(json_path.relative_to(ROOT)),
+        "web_data": str((web_data_dir / f"{stem}.json").relative_to(ROOT)),
         "html": str(report_path.relative_to(ROOT)),
         "pages": page_total,
         "raw_records": raw["record_count_raw"],
