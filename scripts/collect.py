@@ -2,9 +2,7 @@
 """Collect CAN arrivals directly from the FR24 airport schedule API."""
 from __future__ import annotations
 import datetime as dt
-import hashlib
 import json
-import os
 import pathlib
 import sys
 import time
@@ -71,16 +69,12 @@ def classify(flight):
     """Conservative classification; never infer cargo solely from airline name."""
     aircraft = flight.get("aircraft") or {}
     model = aircraft.get("model") or {}
-    text = " ".join(str(x or "") for x in (
-        model.get("text"), model.get("code"), aircraft.get("registration"),
-        nested(flight, "airline", "name"), flight.get("callsign")
-    )).upper()
-    cargo_markers = ("CARGO", "FREIGHT", "B747F", "B777F", "B767F", "A330F", "A300F", "MD11F", "737-800SF", "737-800BCF", "P2F")
+    # Use aircraft-model evidence only; airline name/callsign alone is insufficient.
+    text = " ".join(str(x or "") for x in (model.get("text"), model.get("code"))).upper()
+    cargo_markers = ("B747F", "B777F", "B767F", "A330F", "A300F", "MD11F",
+                     "737-800SF", "737-800BCF", "A321P2F", "P2F")
     if any(marker in text for marker in cargo_markers):
         return "cargo"
-    # Known passenger aircraft families are not automatically cargo.
-    if model.get("text") or model.get("code"):
-        return "passenger_or_non_freighter"
     return "unknown"
 
 
@@ -197,13 +191,14 @@ th,td{padding:9px;border-bottom:1px solid #eaecf0;text-align:left}th{background:
 <div class="card"><b>页数</b><h2>PAGES</h2></div><div class="card"><b>去重后</b><h2>UNIQUE</h2></div>
 <div class="card"><b>重复记录</b><h2>DUPES</h2></div></div>
 <input id="q" placeholder="搜索航班号、航空公司、出发地、机型">
-<select id="kind"><option value="">全部类别</option><option value="cargo">货机/货运标记</option><option value="passenger_or_non_freighter">客机或非货机标记</option><option value="unknown">未能分类</option></select>
+<select id="kind"><option value="">全部类别</option><option value="cargo">货机/货运标记</option><option value="unknown">未能分类</option></select>
 <div class="wrap"><table><thead><tr><th>航班号</th><th>航空公司</th><th>出发地</th><th>机型</th><th>注册号</th><th>分类</th><th>状态</th><th>计划时间字段</th></tr></thead><tbody id="body"></tbody></table></div>
 <script>
 const rows=DATA;document.getElementById('total').textContent=rows.length;
 const q=document.getElementById('q'),kind=document.getElementById('kind'),body=document.getElementById('body');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){const term=q.value.toLowerCase();const filtered=rows.filter(r=>(!kind.value||r[5]===kind.value)&&r.join(' ').toLowerCase().includes(term));
-body.innerHTML=filtered.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i===5?'<span class="tag">'+String(v)+'</span>':String(v??''))+'</td>').join('')+'</tr>').join('');
+body.innerHTML=filtered.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i===5?'<span class="tag">'+esc(v)+'</span>':esc(v))+'</td>').join('')+'</tr>').join('');
 }q.addEventListener('input',render);kind.addEventListener('change',render);render();
 </script></body></html>"""
     html = (html.replace("COLLECTED", raw["collected_at"])
