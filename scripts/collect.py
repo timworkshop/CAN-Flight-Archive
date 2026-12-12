@@ -144,9 +144,10 @@ def main():
     report_dir.mkdir(exist_ok=True)
     report_path = report_dir / f"{now:%Y-%m-%d}_{stem}.html"
     build_html(raw, report_path)
+    report_rel = report_path.relative_to(ROOT).as_posix()
     (ROOT / "index.html").write_text(
         '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='
-        + report_path.as_posix() + '"><a href="' + report_path.as_posix()
+        + report_rel + '"><a href="' + report_rel
         + '">Open latest CAN arrivals report</a>', encoding="utf-8"
     )
 
