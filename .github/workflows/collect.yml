@@ -1,0 +1,43 @@
+name: CAN arrivals collection
+
+on:
+  schedule:
+    # 00:00 China Standard Time (UTC+8) = 16:00 UTC previous day
+    - cron: "0 16 * * *"
+    # 12:00 China Standard Time (UTC+8) = 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: can-arrivals-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect API pages and generate report
+        run: python scripts/collect.py
+      - name: Commit JSON and HTML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports index.html
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit"
+          else
+            git commit -m "Archive CAN arrivals $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
