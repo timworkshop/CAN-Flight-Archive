@@ -158,6 +158,22 @@ def main():
         json.dumps(web_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
 
+    # Static manifest avoids unauthenticated GitHub Contents API rate limits.
+    manifest_path = ROOT / "web-data" / "manifest.json"
+    snapshot_paths = sorted(
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "web-data").glob("*/*/*/*.json")
+    )
+    manifest_path.write_text(
+        json.dumps({
+            "airport": "CAN",
+            "timezone": "Asia/Shanghai",
+            "generated_at": now.isoformat(),
+            "snapshots": snapshot_paths,
+        }, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
     report_dir = ROOT / "reports"
     report_dir.mkdir(exist_ok=True)
     report_path = report_dir / f"{now:%Y-%m-%d}_{stem}.html"
