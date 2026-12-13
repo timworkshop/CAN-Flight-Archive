@@ -35,10 +35,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Collect FR24 API pages and generate raw snapshots
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 16 * * *' || github.event.schedule == '0 4 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 16 * * *' || github.event.schedule == '17 4 * * *'
         run: python scripts/collect.py
       - name: Build stable filtered airline JSON
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 17 * * *' || github.event.schedule == '0 5 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 17 * * *' || github.event.schedule == '23 5 * * *'
         run: python scripts/build_airline_parentheses.py
       - name: Commit generated JSON and HTML
         run: |
