@@ -33,28 +33,88 @@ def request_page(session, page, timestamp):
         ("limit", "100"),
     ]
     url = BASE + "?" + urlencode(params)
-    response = session.get(url, timeout=(20, 60), headers={
+    headers = {
         "Accept": "application/json",
-        "User-Agent": "CAN-Flight-Archive/1.0 (+https://github.com/timworkshop/CAN-Flight-Archive)",
-    })
-    response.raise_for_status()
-    try:
-        payload = response.json()
-    except requests.exceptions.JSONDecodeError as exc:
-        raise ValueError(f"Page {page} response was not valid JSON") from exc
-    schedule = get_schedule(payload)
-    data = schedule.get("data")
-    if not isinstance(data, list):
-        raise ValueError(f"Page {page} has no arrivals.data list")
-    return {
-        "requested_url": response.url,
-        "http_status": response.status_code,
-        "response_headers": {
-            k: v for k, v in response.headers.items()
-            if k.lower() in ("content-type", "date", "etag", "last-modified", "cache-control")
-        },
-        "payload": payload,
+        "User-Agent": "CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)",
     }
+    max_attempts = 5
+    for attempt in range(1, max_attempts + 1):
+        started = time.monotonic()
+        try:
+            response = session.get(url, timeout=(20, 60), headers=headers)
+            elapsed = round(time.monotonic() - started, 3)
+            if response.status_code == 403:
+                body_hint = response.text[:300].replace("\\n", " ")
+                raise RuntimeError(
+                    f"FR24 HTTP 403 on page {page}; likely access/policy/IP restriction "
+                    f"or anti-bot response; body_prefix={body_hint!r}. Not retrying blindly."
+                )
+            if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
+                if attempt == max_attempts:
+                    response.raise_for_status()
+                retry_after = response.headers.get("Retry-After", "")
+                try:
+                    delay = min(120, max(1, int(retry_after)))
+                except (TypeError, ValueError):
+                    delay = min(60, 2 ** attempt)
+                print(
+                    f"RETRY page={page} status={response.status_code} "
+                    f"attempt={attempt}/{max_attempts} wait={delay}s",
+                    flush=True,
+                )
+                time.sleep(delay)
+                continue
+            response.raise_for_status()
+            try:
+                payload = response.json()
+            except requests.exceptions.JSONDecodeError as exc:
+                if attempt == max_attempts:
+                    raise ValueError(f"Page {page} response was not valid JSON") from exc
+                delay = min(60, 2 ** attempt)
+                print(f"RETRY page={page} invalid_json attempt={attempt} wait={delay}s", flush=True)
+                time.sleep(delay)
+                continue
+            try:
+                schedule = get_schedule(payload)
+            except ValueError:
+                if attempt == max_attempts:
+                    raise
+                delay = min(60, 2 ** attempt)
+                print(f"RETRY page={page} unexpected_schema attempt={attempt} wait={delay}s", flush=True)
+                time.sleep(delay)
+                continue
+            data = schedule.get("data")
+            if not isinstance(data, list):
+                if attempt == max_attempts:
+                    raise ValueError(f"Page {page} has no arrivals.data list")
+                delay = min(60, 2 ** attempt)
+                print(f"RETRY page={page} missing_data attempt={attempt} wait={delay}s", flush=True)
+                time.sleep(delay)
+                continue
+            return {
+                "requested_url": response.url,
+                "http_status": response.status_code,
+                "request_elapsed_seconds": elapsed,
+                "attempts": attempt,
+                "response_headers": {
+                    k: v for k, v in response.headers.items()
+                    if k.lower() in ("content-type", "date", "etag", "last-modified", "cache-control", "retry-after")
+                },
+                "payload": payload,
+            }
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            if attempt == max_attempts:
+                raise RuntimeError(
+                    f"FR24 network failure on page {page} after {max_attempts} attempts: {exc}"
+                ) from exc
+            delay = min(60, 2 ** attempt)
+            print(
+                f"RETRY page={page} network_error={type(exc).__name__} "
+                f"attempt={attempt}/{max_attempts} wait={delay}s",
+                flush=True,
+            )
+            time.sleep(delay)
+    raise RuntimeError(f"FR24 page {page} exhausted retries")
 
 
 def nested(obj, *keys):
@@ -82,6 +142,7 @@ def main():
     now = dt.datetime.now(TZ)
     stamp = int(time.time())
     session = requests.Session()
+    collection_started = time.monotonic()
     first = request_page(session, 1, stamp)
     first_sched = get_schedule(first["payload"])
     page_info = first_sched.get("page") or {}
@@ -127,6 +188,9 @@ def main():
         "page_total": page_total,
         "item_total_reported": item_info.get("total"),
         "page_count_fetched": len(pages),
+        "collection_elapsed_seconds": round(time.monotonic() - collection_started, 3),
+        "request_attempts_total": sum(p.get("attempts", 1) for p in pages),
+        "page_request_durations_seconds": [p.get("request_elapsed_seconds") for p in pages],
         "record_count_raw": sum(len(get_schedule(p["payload"])["data"]) for p in pages),
         "record_count_unique": len(records),
         "duplicate_count_removed_from_normalized_records": duplicate_count,
@@ -154,9 +218,11 @@ def main():
         "record_count_unique": len(records),
         "records": records,
     }
-    (web_data_dir / f"{stem}.json").write_text(
-        json.dumps(web_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-    )
+    compact_web_json = json.dumps(web_data, ensure_ascii=False, separators=(",", ":"))
+    (web_data_dir / f"{stem}.json").write_text(compact_web_json, encoding="utf-8")
+    # Stable URL: this file is replaced atomically at the repository commit after
+    # every fully successful FR24 collection.
+    (ROOT / "web-data" / "latest.json").write_text(compact_web_json, encoding="utf-8")
 
     # Static manifest avoids unauthenticated GitHub Contents API rate limits.
     manifest_path = ROOT / "web-data" / "manifest.json"
@@ -181,6 +247,9 @@ def main():
     print(json.dumps({
         "json": str(json_path.relative_to(ROOT)),
         "web_data": str((web_data_dir / f"{stem}.json").relative_to(ROOT)),
+        "stable_latest": "web-data/latest.json",
+        "collection_elapsed_seconds": raw["collection_elapsed_seconds"],
+        "request_attempts_total": raw["request_attempts_total"],
         "html": str(report_path.relative_to(ROOT)),
         "pages": page_total,
         "raw_records": raw["record_count_raw"],
