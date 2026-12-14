@@ -45,9 +45,14 @@ def request_page(session, page, timestamp):
             elapsed = round(time.monotonic() - started, 3)
             if response.status_code == 403:
                 body_hint = response.text[:300].replace("\\n", " ")
+                cf_headers = {
+                    k: v for k, v in response.headers.items()
+                    if k.lower() in ("server", "cf-ray", "cf-mitigated", "content-type", "date", "retry-after")
+                }
                 raise RuntimeError(
                     f"FR24 HTTP 403 on page {page}; likely access/policy/IP restriction "
-                    f"or anti-bot response; body_prefix={body_hint!r}. Not retrying blindly."
+                    f"or anti-bot response; diagnostic_headers={cf_headers!r}; "
+                    f"body_prefix={body_hint!r}. Not retrying blindly."
                 )
             if response.status_code == 429 or response.status_code in (500, 502, 503, 504):
                 if attempt == max_attempts:
@@ -98,7 +103,7 @@ def request_page(session, page, timestamp):
                 "attempts": attempt,
                 "response_headers": {
                     k: v for k, v in response.headers.items()
-                    if k.lower() in ("content-type", "date", "etag", "last-modified", "cache-control", "retry-after")
+                    if k.lower() in ("content-type", "date", "etag", "last-modified", "cache-control", "retry-after", "server", "cf-ray", "cf-mitigated")
                 },
                 "payload": payload,
             }
