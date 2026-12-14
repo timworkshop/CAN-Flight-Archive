@@ -1,18 +1,20 @@
 # CAN Flight Archive
 
-Automated snapshots of Guangzhou Baiyun International Airport (CAN) scheduled arrivals from the Flightradar24 airport schedule API.
+Automated snapshots of Guangzhou Baiyun International Airport (CAN) scheduled arrivals from the Flightradar24 airport schedule API. The priority output is a stable latest-data JSON URL.
 
 ## Schedule
 
-GitHub Actions runs twice daily at 00:00 and 12:00 China Standard Time (UTC+8), using UTC cron expressions. GitHub may delay scheduled workflow starts during high load.
+GitHub Actions runs FR24 collection twice daily at 00:17 and 12:17 China Standard Time (UTC+8). The former airline-parentheses JSON generation schedule has been retired. GitHub may delay or drop scheduled events during high load.
 
 ## Outputs
 
+- `web-data/latest.json`: stable URL for the most recently completed FR24 collection (compact normalized records).
+- `web-data/YYYY/MM/DD/HH00.json`: timestamped compact snapshot used by the browser-facing dashboard.
 - `data/YYYY/MM/DD/HH00.json`: raw API response pages and collection metadata for one run.
 - `reports/YYYY-MM-DD_HH00.html`: searchable HTML report for that snapshot.
 - `index.html`: latest report index.
 
-The collector requests the API directly. It does not scrape the FR24 airport webpage. It follows the API's page count using a single timestamp for all pages. Failed or malformed responses cause the workflow to fail; incomplete data is not marked as successful.
+The collector requests the API directly. It does not scrape the FR24 airport webpage. It follows the API's page count using a single timestamp for all pages. Transient network errors, HTTP 429, and selected 5xx responses receive bounded exponential retries (honoring Retry-After when available). HTTP 403 is reported with a short response-body diagnostic and is not blindly retried. Failed or malformed responses cause the workflow to fail; incomplete data is not marked as successful.
 
 ## Important limitations
 
