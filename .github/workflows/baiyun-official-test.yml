@@ -1,0 +1,48 @@
+name: Baiyun Airport official API test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baiyun-official-api-test
+  cancel-in-progress: false
+
+jobs:
+  test-official-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GBIAC_PRIVATE_KEY: ${{ secrets.GBIAC_PRIVATE_KEY }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests cryptography
+
+      - name: Validate secret and call Baiyun official API
+        run: |
+          if [ -z "$GBIAC_PRIVATE_KEY" ]; then
+            echo "::error::Repository secret GBIAC_PRIVATE_KEY is empty or unavailable."
+            exit 1
+          fi
+          python baiyunairport/gb_source.py
+
+      - name: Upload test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baiyun-official-api-test-${{ github.run_number }}
+          path: |
+            data/out/
+            data/raw_gb/
+          if-no-files-found: warn
+          retention-days: 7
