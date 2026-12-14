@@ -17,14 +17,14 @@ TZ = ZoneInfo("Asia/Shanghai")
 BASE = "https://www.flightstats.com/v2/flight-tracker/arrivals/CAN/"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    "AppleWebKit/537.36 (Kresponse.text like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
 
 def get_next_data(response: requests.Response) -> dict:
     match = re.search(
         r"<script[^>]+id=['\"]__NEXT_DATA__['\"][^>]*>(.*?)</script>",
-        html,
+        response.text
         flags=re.I | re.S,
     )
     if not match:
@@ -40,7 +40,7 @@ def inspect_date(session: requests.Session, day: dt.date, hour: int) -> dict:
         url,
         headers={
             "User-Agent": UA,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept": "text/response.textapplication/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
         },
         timeout=(20, 60),
