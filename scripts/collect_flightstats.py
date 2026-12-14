@@ -21,7 +21,7 @@ UA = (
 )
 
 
-def get_next_data(html: str) -> dict:
+def get_next_data(response: requests.Response) -> dict:
     match = re.search(
         r"<script[^>]+id=['\"]__NEXT_DATA__['\"][^>]*>(.*?)</script>",
         html,
@@ -47,7 +47,7 @@ def inspect_date(session: requests.Session, day: dt.date, hour: int) -> dict:
     )
     elapsed = round(time.monotonic() - started, 3)
     response.raise_for_status()
-    nd = get_next_data(response.text)
+    nd = get_next_data(response)
     props = nd.get("props", {}).get("pageProps", {})
     arrivals = props.get("arrivals")
     flights = props.get("flights")
