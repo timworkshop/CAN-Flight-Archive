@@ -1,4 +1,4 @@
-name: CAN arrivals collection and filtered feed
+name: CAN arrivals FR24 collection
 
 on:
   schedule:
