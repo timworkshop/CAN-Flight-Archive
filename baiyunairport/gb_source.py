@@ -20,7 +20,13 @@ TZ = datetime.timezone(datetime.timedelta(hours=8))
 URL = "/byairport-flight/flight/list"
 PAGE_SIZE = 200
 
-KEY = serialization.load_pem_private_key(open(KEYFILE, "rb").read(), None)
+# GitHub Actions: 从 repository secret 注入 PEM；本地开发才回退到 data/gbiac_key.pem。
+_key_pem = os.environ.get("GBIAC_PRIVATE_KEY")
+if _key_pem:
+    KEY = serialization.load_pem_private_key(_key_pem.encode("utf-8"), None)
+else:
+    with open(KEYFILE, "rb") as _kf:
+        KEY = serialization.load_pem_private_key(_kf.read(), None)
 
 CARGO_MODELS = ("B77F", "B76F", "B74F", "B75F", "B73F", "A30F", "A33F", "A32F", "A31F", "IL76", "AN12", "AN26", "A124",
                 "747F", "777F", "77F", "76F", "75F", "73F", "33F", "30F", "MD11")
@@ -125,8 +131,12 @@ def call(body, retries=3):
                                "AppleWebKit/537.36 Chrome/120 Safari/537.36"}
             r = requests.post("https://www.gbiac.net" + URL, json=body, headers=h, timeout=25)
             j = r.json()
-            if j.get("code") == "200":
+            # 接口说明样例为 code=0；旧版脚本按字符串 "200" 判断。
+            # 两种成功码均兼容，实际返回结构由独立测试 workflow 记录。
+            if str(j.get("code")) in ("0", "200"):
                 return j.get("data") or {}
+            print("[官方接口] HTTP %s, response code=%r, message=%r" %
+                  (r.status_code, j.get("code"), j.get("message") or j.get("msg")))
         except Exception:
             pass
         time.sleep(2 + i * 2)
