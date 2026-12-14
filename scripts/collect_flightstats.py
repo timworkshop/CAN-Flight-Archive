@@ -28,7 +28,7 @@ def get_next_data(html: str) -> dict:
         flags=re.I | re.S,
     )
     if not match:
-        raise RuntimeError("No __NEXT_DATA__ script found; refusing to parse page as flight data.")
+        raise RuntimeError("No __NEXT_DATA__ script found; refusing to parse page as flight data. status=" + str(response.status_code) + " content_type=" + str(response.headers.get("content-type")) + " server=" + str(response.headers.get("server")) + " body_prefix=" + repr(response.text[:500]))
     return json.loads(match.group(1))
 
 
