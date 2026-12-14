@@ -23,7 +23,7 @@ UA = (
 
 def get_next_data(html: str) -> dict:
     match = re.search(
-        r'<script[^>]+id=["\\']__NEXT_DATA__["\\'][^>]*>(.*?)</script>',
+        r"<script[^>]+id=['\"]__NEXT_DATA__['\"][^>]*>(.*?)</script>",
         html,
         flags=re.I | re.S,
     )
