@@ -4,8 +4,12 @@ on:
   schedule:
     # FR24 snapshots: 00:17 China time (16:17 UTC previous day)
     - cron: "17 16 * * *"
+    # FR24 snapshots: 06:17 China time (22:17 UTC previous day)
+    - cron: "17 22 * * *"
     # FR24 snapshots: 12:17 China time (04:17 UTC)
     - cron: "17 4 * * *"
+    # FR24 snapshots: 18:17 China time (10:17 UTC)
+    - cron: "17 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Collect FR24 API pages and generate raw snapshots
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 16 * * *' || github.event.schedule == '17 4 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 16 * * *' || github.event.schedule == '17 22 * * *' || github.event.schedule == '17 4 * * *' || github.event.schedule == '17 10 * * *'
         run: python scripts/collect.py
       - name: Commit generated JSON and HTML
         run: |
