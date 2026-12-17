@@ -3,41 +3,41 @@
   "airport": "CAN",
   "mode": "arrivals",
   "timezone": "Asia/Shanghai",
-  "collected_at": "2026-12-18T00:38:27.512619+08:00",
-  "request_timestamp_unix": 1797525507,
+  "collected_at": "2026-12-18T00:39:06.297508+08:00",
+  "request_timestamp_unix": 1797525546,
   "page_total": 12,
   "item_total_reported": 1193,
   "page_count_fetched": 12,
-  "collection_elapsed_seconds": 4.682,
+  "collection_elapsed_seconds": 4.174,
   "request_attempts_total": 12,
   "page_request_durations_seconds": [
-    0.561,
-    0.33,
-    0.368,
-    0.379,
-    0.384,
-    0.395,
-    0.414,
-    0.366,
-    0.334,
-    0.427,
-    0.35,
-    0.334
+    0.486,
+    0.38,
+    0.314,
+    0.296,
+    0.392,
+    0.291,
+    0.343,
+    0.342,
+    0.324,
+    0.333,
+    0.324,
+    0.32
   ],
   "record_count_raw": 1193,
   "record_count_unique": 969,
   "duplicate_count_removed_from_normalized_records": 224,
   "pages": [
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=1&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=1&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.561,
+      "request_elapsed_seconds": 0.486,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:28 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:06 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bb6c8c1a2e8-DFW"
+        "CF-RAY": "a6b75ca8bf40a215-MSP"
       },
       "payload": {
         "result": {
@@ -56,7 +56,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -78,7 +78,7 @@
                       "current": 1,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -378,7 +378,7 @@
                             "codeshare": null
                           },
                           "status": {
-                            "live": true,
+                            "live": false,
                             "text": "Landed 00:12",
                             "icon": "green",
                             "estimated": null,
@@ -657,20 +657,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 00:38",
+                            "text": "Landed 00:38",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "landed",
                                 "type": "arrival",
                                 "color": "green",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797525531,
-                                "local": 1797554331
+                                "utc": 1797525492,
+                                "local": 1797554292
                               }
                             }
                           },
@@ -769,15 +769,15 @@
                             },
                             "real": {
                               "departure": 1797514584,
-                              "arrival": null
+                              "arrival": 1797525492
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797525531
+                              "arrival": null
                             },
                             "other": {
-                              "eta": 1797525531,
-                              "duration": null
+                              "eta": 1797525492,
+                              "duration": 10920
                             }
                           }
                         }
@@ -2597,7 +2597,7 @@
                             ]
                           },
                           "status": {
-                            "live": false,
+                            "live": true,
                             "text": "Estimated 00:54",
                             "icon": "green",
                             "estimated": null,
@@ -3823,7 +3823,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1797531060,
+                              "departure": 1797531360,
                               "arrival": null
                             },
                             "other": {
@@ -4130,7 +4130,7 @@
                             ]
                           },
                           "status": {
-                            "live": true,
+                            "live": false,
                             "text": "Estimated 00:55",
                             "icon": "green",
                             "estimated": null,
@@ -19841,15 +19841,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=2&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=2&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.33,
+      "request_elapsed_seconds": 0.38,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:28 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:07 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bb98e4da2e8-DFW"
+        "CF-RAY": "a6b75cab7b38a215-MSP"
       },
       "payload": {
         "result": {
@@ -19868,7 +19868,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -19890,7 +19890,7 @@
                       "current": 2,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -36505,15 +36505,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=3&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=3&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.368,
+      "request_elapsed_seconds": 0.314,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:28 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:07 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bbba826a2e8-DFW"
+        "CF-RAY": "a6b75caddee2a215-MSP"
       },
       "payload": {
         "result": {
@@ -36532,7 +36532,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -36554,7 +36554,7 @@
                       "current": 3,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -55990,15 +55990,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=4&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=4&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.379,
+      "request_elapsed_seconds": 0.296,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:29 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:07 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bbdfa64a2e8-DFW"
+        "CF-RAY": "a6b75cafc9c0a215-MSP"
       },
       "payload": {
         "result": {
@@ -56017,7 +56017,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -56039,7 +56039,7 @@
                       "current": 4,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -72517,15 +72517,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=5&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=5&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.384,
+      "request_elapsed_seconds": 0.392,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:29 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:08 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bc05d54a2e8-DFW"
+        "CF-RAY": "a6b75cb1ac61a215-MSP"
       },
       "payload": {
         "result": {
@@ -72544,7 +72544,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -72566,7 +72566,7 @@
                       "current": 5,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -89588,15 +89588,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=6&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=6&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.395,
+      "request_elapsed_seconds": 0.291,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:29 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:08 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bc2b89aa2e8-DFW"
+        "CF-RAY": "a6b75cb41817a215-MSP"
       },
       "payload": {
         "result": {
@@ -89615,7 +89615,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -89637,7 +89637,7 @@
                       "current": 6,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -106614,15 +106614,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=7&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=7&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.414,
+      "request_elapsed_seconds": 0.343,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:30 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:08 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bc53c22a2e8-DFW"
+        "CF-RAY": "a6b75cb5fb04a215-MSP"
       },
       "payload": {
         "result": {
@@ -106641,7 +106641,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -106663,7 +106663,7 @@
                       "current": 7,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -123409,15 +123409,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=8&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=8&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.366,
+      "request_elapsed_seconds": 0.342,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:30 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:09 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bc7d841a2e8-DFW"
+        "CF-RAY": "a6b75cb81e1da215-MSP"
       },
       "payload": {
         "result": {
@@ -123436,7 +123436,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -123458,7 +123458,7 @@
                       "current": 8,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -139900,15 +139900,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=9&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=9&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.334,
+      "request_elapsed_seconds": 0.324,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:31 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:09 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bca2b13a2e8-DFW"
+        "CF-RAY": "a6b75cba493ba215-MSP"
       },
       "payload": {
         "result": {
@@ -139927,7 +139927,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -139949,7 +139949,7 @@
                       "current": 9,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -157016,15 +157016,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=10&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=10&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.427,
+      "request_elapsed_seconds": 0.333,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:31 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:09 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bcc3d18a2e8-DFW"
+        "CF-RAY": "a6b75cbc4c4fa215-MSP"
       },
       "payload": {
         "result": {
@@ -157043,7 +157043,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -157065,7 +157065,7 @@
                       "current": 10,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -170427,15 +170427,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=11&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=11&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.35,
+      "request_elapsed_seconds": 0.324,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:31 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:10 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bceea24a2e8-DFW"
+        "CF-RAY": "a6b75cbe6f7ea215-MSP"
       },
       "payload": {
         "result": {
@@ -170454,7 +170454,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -170476,7 +170476,7 @@
                       "current": 11,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -183734,15 +183734,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525507&page=12&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797525546&page=12&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.334,
+      "request_elapsed_seconds": 0.32,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 16:38:32 GMT",
+        "Date": "Thu, 17 Dec 2026 16:39:10 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b75bd12bc2a2e8-DFW"
+        "CF-RAY": "a6b75cc06a5da215-MSP"
       },
       "payload": {
         "result": {
@@ -183761,7 +183761,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797525507
+                "timestamp": 1797525546
               },
               "satelliteImage": {
                 "scale": 1
@@ -183783,7 +183783,7 @@
                       "current": 12,
                       "total": 12
                     },
-                    "timestamp": 1797525480,
+                    "timestamp": 1797525540,
                     "data": [
                       {
                         "flight": {
@@ -198016,7 +198016,7 @@
             "codeshare": null
           },
           "status": {
-            "live": true,
+            "live": false,
             "text": "Landed 00:12",
             "icon": "green",
             "estimated": null,
@@ -198303,20 +198303,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 00:38",
+            "text": "Landed 00:38",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "landed",
                 "type": "arrival",
                 "color": "green",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797525531,
-                "local": 1797554331
+                "utc": 1797525492,
+                "local": 1797554292
               }
             }
           },
@@ -198415,15 +198415,15 @@
             },
             "real": {
               "departure": 1797514584,
-              "arrival": null
+              "arrival": 1797525492
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797525531
+              "arrival": null
             },
             "other": {
-              "eta": 1797525531,
-              "duration": null
+              "eta": 1797525492,
+              "duration": 10920
             }
           }
         }
@@ -200299,7 +200299,7 @@
             ]
           },
           "status": {
-            "live": false,
+            "live": true,
             "text": "Estimated 00:54",
             "icon": "green",
             "estimated": null,
@@ -201557,7 +201557,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1797531060,
+              "departure": 1797531360,
               "arrival": null
             },
             "other": {
@@ -201876,7 +201876,7 @@
             ]
           },
           "status": {
-            "live": true,
+            "live": false,
             "text": "Estimated 00:55",
             "icon": "green",
             "estimated": null,
