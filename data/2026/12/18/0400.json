@@ -3,42 +3,42 @@
   "airport": "CAN",
   "mode": "arrivals",
   "timezone": "Asia/Shanghai",
-  "collected_at": "2026-12-18T04:33:22.856918+08:00",
-  "request_timestamp_unix": 1797539602,
+  "collected_at": "2026-12-18T04:38:24.540824+08:00",
+  "request_timestamp_unix": 1797539904,
   "page_total": 13,
-  "item_total_reported": 1267,
+  "item_total_reported": 1269,
   "page_count_fetched": 13,
-  "collection_elapsed_seconds": 4.162,
+  "collection_elapsed_seconds": 5.425,
   "request_attempts_total": 13,
   "page_request_durations_seconds": [
-    0.407,
-    0.281,
-    0.373,
-    0.303,
-    0.278,
-    0.35,
-    0.384,
-    0.298,
-    0.257,
-    0.312,
-    0.301,
-    0.294,
-    0.288
+    0.458,
+    0.467,
+    0.428,
+    0.362,
+    0.438,
+    0.458,
+    0.474,
+    0.444,
+    0.376,
+    0.412,
+    0.378,
+    0.364,
+    0.327
   ],
-  "record_count_raw": 1267,
+  "record_count_raw": 1269,
   "record_count_unique": 935,
-  "duplicate_count_removed_from_normalized_records": 332,
+  "duplicate_count_removed_from_normalized_records": 334,
   "pages": [
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=1&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=1&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.407,
+      "request_elapsed_seconds": 0.458,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:23 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:24 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3d64b048fda-IAD"
+        "CF-RAY": "a6b8bb33dcaf2817-SEA"
       },
       "payload": {
         "result": {
@@ -57,7 +57,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -72,14 +72,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 1,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -730,7 +730,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 04:55",
+                            "text": "Estimated 04:56",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -742,8 +742,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797540902,
-                                "local": 1797569702
+                                "utc": 1797540992,
+                                "local": 1797569792
                               }
                             }
                           },
@@ -846,10 +846,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797540902
+                              "arrival": 1797540992
                             },
                             "other": {
-                              "eta": 1797540902,
+                              "eta": 1797540992,
                               "duration": null
                             }
                           }
@@ -1227,21 +1227,21 @@
                             ]
                           },
                           "status": {
-                            "live": false,
-                            "text": "Estimated 04:37",
+                            "live": true,
+                            "text": "Landed 04:33",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "landed",
                                 "type": "arrival",
                                 "color": "green",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797539839,
-                                "local": 1797568639
+                                "utc": 1797539585,
+                                "local": 1797568385
                               }
                             }
                           },
@@ -1340,15 +1340,15 @@
                             },
                             "real": {
                               "departure": 1797501271,
-                              "arrival": null
+                              "arrival": 1797539585
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797539839
+                              "arrival": null
                             },
                             "other": {
-                              "eta": 1797539839,
-                              "duration": null
+                              "eta": 1797539585,
+                              "duration": 38340
                             }
                           }
                         }
@@ -1906,7 +1906,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Delayed 05:31",
+                            "text": "Delayed 05:30",
                             "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
@@ -1918,8 +1918,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797543085,
-                                "local": 1797571885
+                                "utc": 1797543004,
+                                "local": 1797571804
                               }
                             }
                           },
@@ -2022,10 +2022,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797543085
+                              "arrival": 1797543004
                             },
                             "other": {
-                              "eta": 1797543085,
+                              "eta": 1797543004,
                               "duration": null
                             }
                           }
@@ -2045,7 +2045,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 04:54",
+                            "text": "Estimated 04:50",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -2057,8 +2057,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797540841,
-                                "local": 1797569641
+                                "utc": 1797540612,
+                                "local": 1797569412
                               }
                             }
                           },
@@ -2161,10 +2161,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797540841
+                              "arrival": 1797540612
                             },
                             "other": {
-                              "eta": 1797540841,
+                              "eta": 1797540612,
                               "duration": null
                             }
                           }
@@ -2183,7 +2183,7 @@
                             "codeshare": null
                           },
                           "status": {
-                            "live": true,
+                            "live": false,
                             "text": "Landed 04:28",
                             "icon": "green",
                             "estimated": null,
@@ -2561,7 +2561,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 04:50",
+                            "text": "Estimated 04:52",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -2573,8 +2573,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797540652,
-                                "local": 1797569452
+                                "utc": 1797540720,
+                                "local": 1797569520
                               }
                             }
                           },
@@ -2677,10 +2677,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797540652
+                              "arrival": 1797540720
                             },
                             "other": {
-                              "eta": 1797540652,
+                              "eta": 1797540720,
                               "duration": null
                             }
                           }
@@ -2700,7 +2700,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 04:50",
+                            "text": "Estimated 04:52",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -2712,8 +2712,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797540619,
-                                "local": 1797569419
+                                "utc": 1797540751,
+                                "local": 1797569551
                               }
                             }
                           },
@@ -2816,10 +2816,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797540619
+                              "arrival": 1797540751
                             },
                             "other": {
-                              "eta": 1797540619,
+                              "eta": 1797540751,
                               "duration": null
                             }
                           }
@@ -3355,7 +3355,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 05:22",
+                            "text": "Estimated 05:24",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -3367,8 +3367,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797542558,
-                                "local": 1797571358
+                                "utc": 1797542671,
+                                "local": 1797571471
                               }
                             }
                           },
@@ -3471,10 +3471,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797542558
+                              "arrival": 1797542671
                             },
                             "other": {
-                              "eta": 1797542558,
+                              "eta": 1797542671,
                               "duration": null
                             }
                           }
@@ -3615,7 +3615,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 05:11",
+                            "text": "Estimated 05:08",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -3627,8 +3627,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797541868,
-                                "local": 1797570668
+                                "utc": 1797541739,
+                                "local": 1797570539
                               }
                             }
                           },
@@ -3731,10 +3731,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797541868
+                              "arrival": 1797541739
                             },
                             "other": {
-                              "eta": 1797541868,
+                              "eta": 1797541739,
                               "duration": null
                             }
                           }
@@ -4004,8 +4004,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797546710,
-                                "local": 1797575510
+                                "utc": 1797546715,
+                                "local": 1797575515
                               }
                             }
                           },
@@ -4108,10 +4108,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797546710
+                              "arrival": 1797546715
                             },
                             "other": {
-                              "eta": 1797546710,
+                              "eta": 1797546715,
                               "duration": null
                             }
                           }
@@ -5284,7 +5284,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 05:17",
+                            "text": "Estimated 05:19",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -5296,8 +5296,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797542248,
-                                "local": 1797571048
+                                "utc": 1797542348,
+                                "local": 1797571148
                               }
                             }
                           },
@@ -5400,10 +5400,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797542248
+                              "arrival": 1797542348
                             },
                             "other": {
-                              "eta": 1797542248,
+                              "eta": 1797542348,
                               "duration": null
                             }
                           }
@@ -6321,20 +6321,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Scheduled",
-                            "icon": null,
+                            "text": "Delayed 06:23",
+                            "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "scheduled",
+                                "text": "delayed",
                                 "type": "arrival",
-                                "color": "gray",
+                                "color": "yellow",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": null,
-                                "local": null
+                                "utc": 1797546237,
+                                "local": 1797575037
                               }
                             }
                           },
@@ -6432,15 +6432,15 @@
                               "arrival": 1797545100
                             },
                             "real": {
-                              "departure": null,
+                              "departure": 1797539808,
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1797538620,
-                              "arrival": null
+                              "departure": null,
+                              "arrival": 1797546237
                             },
                             "other": {
-                              "eta": null,
+                              "eta": 1797546237,
                               "duration": null
                             }
                           }
@@ -6462,7 +6462,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 05:36",
+                            "text": "Estimated 05:38",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6474,8 +6474,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797543394,
-                                "local": 1797572194
+                                "utc": 1797543484,
+                                "local": 1797572284
                               }
                             }
                           },
@@ -6578,10 +6578,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797543394
+                              "arrival": 1797543484
                             },
                             "other": {
-                              "eta": 1797543394,
+                              "eta": 1797543484,
                               "duration": null
                             }
                           }
@@ -6604,7 +6604,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 06:11",
+                            "text": "Estimated 06:08",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6616,8 +6616,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797545484,
-                                "local": 1797574284
+                                "utc": 1797545303,
+                                "local": 1797574103
                               }
                             }
                           },
@@ -6720,10 +6720,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797545484
+                              "arrival": 1797545303
                             },
                             "other": {
-                              "eta": 1797545484,
+                              "eta": 1797545303,
                               "duration": null
                             }
                           }
@@ -7038,8 +7038,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797548507,
-                                "local": 1797577307
+                                "utc": 1797548494,
+                                "local": 1797577294
                               }
                             }
                           },
@@ -7142,10 +7142,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797548507
+                              "arrival": 1797548494
                             },
                             "other": {
-                              "eta": 1797548507,
+                              "eta": 1797548494,
                               "duration": null
                             }
                           }
@@ -7167,7 +7167,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 06:02",
+                            "text": "Estimated 06:05",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7179,8 +7179,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797544968,
-                                "local": 1797573768
+                                "utc": 1797545136,
+                                "local": 1797573936
                               }
                             }
                           },
@@ -7283,10 +7283,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797544968
+                              "arrival": 1797545136
                             },
                             "other": {
-                              "eta": 1797544968,
+                              "eta": 1797545136,
                               "duration": null
                             }
                           }
@@ -7306,7 +7306,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 06:25",
+                            "text": "Estimated 06:27",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7318,8 +7318,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797546317,
-                                "local": 1797575117
+                                "utc": 1797546461,
+                                "local": 1797575261
                               }
                             }
                           },
@@ -7422,10 +7422,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797546317
+                              "arrival": 1797546461
                             },
                             "other": {
-                              "eta": 1797546317,
+                              "eta": 1797546461,
                               "duration": null
                             }
                           }
@@ -7445,7 +7445,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 06:01",
+                            "text": "Estimated 06:03",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7457,8 +7457,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797544869,
-                                "local": 1797573669
+                                "utc": 1797545004,
+                                "local": 1797573804
                               }
                             }
                           },
@@ -7561,10 +7561,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797544869
+                              "arrival": 1797545004
                             },
                             "other": {
-                              "eta": 1797544869,
+                              "eta": 1797545004,
                               "duration": null
                             }
                           }
@@ -7586,7 +7586,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 06:51",
+                            "text": "Estimated 06:53",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7598,8 +7598,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797547883,
-                                "local": 1797576683
+                                "utc": 1797547990,
+                                "local": 1797576790
                               }
                             }
                           },
@@ -7702,10 +7702,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797547883
+                              "arrival": 1797547990
                             },
                             "other": {
-                              "eta": 1797547883,
+                              "eta": 1797547990,
                               "duration": null
                             }
                           }
@@ -7977,8 +7977,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797550770,
-                                "local": 1797579570
+                                "utc": 1797550761,
+                                "local": 1797579561
                               }
                             }
                           },
@@ -8081,10 +8081,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797550770
+                              "arrival": 1797550761
                             },
                             "other": {
-                              "eta": 1797550770,
+                              "eta": 1797550761,
                               "duration": null
                             }
                           }
@@ -8342,7 +8342,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Delayed 08:28",
+                            "text": "Delayed 08:25",
                             "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
@@ -8354,8 +8354,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797553696,
-                                "local": 1797582496
+                                "utc": 1797553545,
+                                "local": 1797582345
                               }
                             }
                           },
@@ -8458,10 +8458,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797553696
+                              "arrival": 1797553545
                             },
                             "other": {
-                              "eta": 1797553696,
+                              "eta": 1797553545,
                               "duration": null
                             }
                           }
@@ -9165,20 +9165,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 08:38",
-                            "icon": "green",
+                            "text": "Delayed 08:42",
+                            "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "delayed",
                                 "type": "arrival",
-                                "color": "green",
+                                "color": "yellow",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797554316,
-                                "local": 1797583116
+                                "utc": 1797554577,
+                                "local": 1797583377
                               }
                             }
                           },
@@ -9281,10 +9281,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797554316
+                              "arrival": 1797554577
                             },
                             "other": {
-                              "eta": 1797554316,
+                              "eta": 1797554577,
                               "duration": null
                             }
                           }
@@ -9852,7 +9852,7 @@
                               "info": {
                                 "terminal": "T1",
                                 "baggage": "4,5",
-                                "gate": null
+                                "gate": "2"
                               },
                               "name": "Qionghai Bo'ao Airport",
                               "position": {
@@ -10157,7 +10157,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 08:16",
+                            "text": "Estimated 08:15",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -10169,8 +10169,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797552974,
-                                "local": 1797581774
+                                "utc": 1797552954,
+                                "local": 1797581754
                               }
                             }
                           },
@@ -10273,10 +10273,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797552974
+                              "arrival": 1797552954
                             },
                             "other": {
-                              "eta": 1797552974,
+                              "eta": 1797552954,
                               "duration": null
                             }
                           }
@@ -12169,7 +12169,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 09:03",
+                            "text": "Estimated 08:59",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -12181,8 +12181,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797555804,
-                                "local": 1797584604
+                                "utc": 1797555591,
+                                "local": 1797584391
                               }
                             }
                           },
@@ -12285,10 +12285,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797555804
+                              "arrival": 1797555591
                             },
                             "other": {
-                              "eta": 1797555804,
+                              "eta": 1797555591,
                               "duration": null
                             }
                           }
@@ -13190,7 +13190,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -18675,15 +18675,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=2&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=2&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.281,
+      "request_elapsed_seconds": 0.467,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:23 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:25 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3d87e2d8fda-IAD"
+        "CF-RAY": "a6b8bb364b232817-SEA"
       },
       "payload": {
         "result": {
@@ -18702,7 +18702,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -18717,14 +18717,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 2,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -20526,7 +20526,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 09:30",
+                            "text": "Estimated 09:23",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -20538,8 +20538,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797557450,
-                                "local": 1797586250
+                                "utc": 1797557036,
+                                "local": 1797585836
                               }
                             }
                           },
@@ -20642,10 +20642,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797557450
+                              "arrival": 1797557036
                             },
                             "other": {
-                              "eta": 1797557450,
+                              "eta": 1797557036,
                               "duration": null
                             }
                           }
@@ -21479,7 +21479,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Delayed 10:59",
+                            "text": "Delayed 10:50",
                             "icon": "red",
                             "estimated": null,
                             "ambiguous": false,
@@ -21491,8 +21491,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797562754,
-                                "local": 1797591554
+                                "utc": 1797562249,
+                                "local": 1797591049
                               }
                             }
                           },
@@ -21595,10 +21595,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797562754
+                              "arrival": 1797562249
                             },
                             "other": {
-                              "eta": 1797562754,
+                              "eta": 1797562249,
                               "duration": null
                             }
                           }
@@ -23618,7 +23618,7 @@
                               },
                               "info": {
                                 "terminal": "T2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": "209"
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -28780,7 +28780,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": "210"
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -29777,8 +29777,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1797565422,
-                                "local": 1797594222
+                                "utc": 1797565434,
+                                "local": 1797594234
                               }
                             }
                           },
@@ -29881,10 +29881,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1797565422
+                              "arrival": 1797565434
                             },
                             "other": {
-                              "eta": 1797565422,
+                              "eta": 1797565434,
                               "duration": null
                             }
                           }
@@ -32018,7 +32018,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -38379,15 +38379,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=3&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=3&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.373,
+      "request_elapsed_seconds": 0.428,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:23 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:25 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3da3f1b8fda-IAD"
+        "CF-RAY": "a6b8bb393b102817-SEA"
       },
       "payload": {
         "result": {
@@ -38406,7 +38406,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -38421,14 +38421,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 3,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -41397,7 +41397,7 @@
                               "info": {
                                 "terminal": "T1",
                                 "baggage": "10",
-                                "gate": "C3"
+                                "gate": "D43"
                               },
                               "name": "Singapore Changi Airport",
                               "position": {
@@ -46789,7 +46789,7 @@
                             "codeshare": null
                           },
                           "status": {
-                            "live": true,
+                            "live": false,
                             "text": "Scheduled",
                             "icon": null,
                             "estimated": null,
@@ -51460,7 +51460,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -56479,15 +56479,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=4&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=4&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.303,
+      "request_elapsed_seconds": 0.362,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:24 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:26 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3dc89d18fda-IAD"
+        "CF-RAY": "a6b8bb3be9de2817-SEA"
       },
       "payload": {
         "result": {
@@ -56506,7 +56506,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -56521,14 +56521,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 4,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -67770,7 +67770,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1797540000,
+                              "departure": 1797540780,
                               "arrival": null
                             },
                             "other": {
@@ -68147,7 +68147,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1797568800,
+                              "departure": 1797568200,
                               "arrival": null
                             },
                             "other": {
@@ -69592,7 +69592,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -74889,15 +74889,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=5&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=5&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.278,
+      "request_elapsed_seconds": 0.438,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:24 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:26 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3de7aba8fda-IAD"
+        "CF-RAY": "a6b8bb3e38122817-SEA"
       },
       "payload": {
         "result": {
@@ -74916,7 +74916,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -74931,14 +74931,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 5,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -77327,7 +77327,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": null
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -77371,7 +77371,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1797575400,
+                              "departure": 1797576000,
                               "arrival": null
                             },
                             "other": {
@@ -86169,7 +86169,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": null
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -87268,7 +87268,7 @@
                           },
                           "aircraft": {
                             "model": {
-                              "code": "B738",
+                              "code": "B735",
                               "text": ""
                             },
                             "hex": "",
@@ -87344,7 +87344,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": null,
+                              "departure": 1797582900,
                               "arrival": null
                             },
                             "other": {
@@ -88015,7 +88015,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -93443,15 +93443,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=6&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=6&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.35,
+      "request_elapsed_seconds": 0.458,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:24 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:27 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3e03ba58fda-IAD"
+        "CF-RAY": "a6b8bb40ffab2817-SEA"
       },
       "payload": {
         "result": {
@@ -93470,7 +93470,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -93485,14 +93485,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 6,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -94045,7 +94045,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": null,
+                              "departure": 1797582900,
                               "arrival": null
                             },
                             "other": {
@@ -99276,7 +99276,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": null,
+                              "departure": 1797582600,
                               "arrival": null
                             },
                             "other": {
@@ -103916,7 +103916,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": null
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -106476,7 +106476,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -111737,15 +111737,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=7&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=7&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.384,
+      "request_elapsed_seconds": 0.474,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:25 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:27 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3e26f098fda-IAD"
+        "CF-RAY": "a6b8bb43df322817-SEA"
       },
       "payload": {
         "result": {
@@ -111764,7 +111764,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -111779,14 +111779,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 7,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -113898,7 +113898,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "C",
                                 "gate": null
                               },
                               "name": "Zhengzhou Xinzheng International Airport",
@@ -116991,7 +116991,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": null,
+                              "departure": 1797583500,
                               "arrival": null
                             },
                             "other": {
@@ -120419,9 +120419,9 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "2",
-                                "baggage": null,
-                                "gate": null
+                                "terminal": "T2",
+                                "baggage": "D",
+                                "gate": "59"
                               },
                               "name": "Shanghai Hongqiao International Airport",
                               "position": {
@@ -120447,7 +120447,7 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "2",
+                                "terminal": "T2",
                                 "baggage": null,
                                 "gate": null
                               }
@@ -120558,8 +120558,8 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "2",
-                                "baggage": null,
+                                "terminal": "T2",
+                                "baggage": "R,S",
                                 "gate": null
                               },
                               "name": "Chengdu Shuangliu International Airport",
@@ -120586,7 +120586,7 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "3",
+                                "terminal": "T3",
                                 "baggage": null,
                                 "gate": null
                               }
@@ -120797,8 +120797,8 @@
                               },
                               "info": {
                                 "terminal": "1",
-                                "baggage": null,
-                                "gate": null
+                                "baggage": "J14",
+                                "gate": "C31"
                               },
                               "name": "Kuala Lumpur International Airport",
                               "position": {
@@ -120825,7 +120825,7 @@
                               },
                               "info": {
                                 "terminal": "2",
-                                "baggage": null,
+                                "baggage": "44",
                                 "gate": null
                               }
                             },
@@ -120935,9 +120935,9 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "2",
-                                "baggage": null,
-                                "gate": "26"
+                                "terminal": "T2",
+                                "baggage": "A",
+                                "gate": "30"
                               },
                               "name": "Shanghai Hongqiao International Airport",
                               "position": {
@@ -120963,7 +120963,7 @@
                                 "isDst": false
                               },
                               "info": {
-                                "terminal": "3",
+                                "terminal": "T3",
                                 "baggage": null,
                                 "gate": null
                               }
@@ -121056,7 +121056,7 @@
                               "info": {
                                 "terminal": "2",
                                 "baggage": null,
-                                "gate": null
+                                "gate": "5"
                               },
                               "name": "Nha Trang Cam Ranh International Airport",
                               "position": {
@@ -121175,7 +121175,7 @@
                               "info": {
                                 "terminal": "1",
                                 "baggage": null,
-                                "gate": null
+                                "gate": "B2"
                               },
                               "name": "Kota Kinabalu International Airport",
                               "position": {
@@ -124588,7 +124588,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -129070,15 +129070,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=8&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=8&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.298,
+      "request_elapsed_seconds": 0.444,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:25 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:28 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3e4db218fda-IAD"
+        "CF-RAY": "a6b8bb46cf2e2817-SEA"
       },
       "payload": {
         "result": {
@@ -129097,7 +129097,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -129112,14 +129112,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 8,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -142167,7 +142167,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -147977,15 +147977,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=9&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=9&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.257,
+      "request_elapsed_seconds": 0.376,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:25 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:28 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3e6bc7a8fda-IAD"
+        "CF-RAY": "a6b8bb499f0b2817-SEA"
       },
       "payload": {
         "result": {
@@ -148004,7 +148004,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -148019,14 +148019,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 9,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -160154,7 +160154,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -161433,15 +161433,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=10&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=10&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.312,
+      "request_elapsed_seconds": 0.412,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:26 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:28 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3e85c4a8fda-IAD"
+        "CF-RAY": "a6b8bb4bfd012817-SEA"
       },
       "payload": {
         "result": {
@@ -161460,7 +161460,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -161475,14 +161475,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 10,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -168832,15 +168832,35 @@
                           },
                           "aircraft": {
                             "model": {
-                              "code": "B738",
-                              "text": ""
+                              "code": "B38M",
+                              "text": "Boeing 737 MAX 8"
                             },
-                            "hex": "",
-                            "registration": "",
-                            "serialNo": "",
-                            "images": null
+                            "registration": "B-208H",
+                            "country": {
+                              "id": 46,
+                              "name": "China",
+                              "alpha2": "CN",
+                              "alpha3": "CHN"
+                            },
+                            "hex": "7815C8",
+                            "restricted": false,
+                            "serialNo": null,
+                            "age": {
+                              "availability": true
+                            },
+                            "availability": {
+                              "serialNo": true,
+                              "age": true
+                            }
                           },
-                          "owner": null,
+                          "owner": {
+                            "name": "9 Air",
+                            "code": {
+                              "iata": "AQ",
+                              "icao": "JYH"
+                            },
+                            "logo": "https://cdn.flightradar24.com/assets/airlines/logotypes/280.png"
+                          },
                           "airline": {
                             "name": "9 Air",
                             "code": {
@@ -173714,7 +173734,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -174507,6 +174527,107 @@
                 }
               },
               {
+                "registration": "B-208H",
+                "images": {
+                  "thumbnails": [
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/658414_1791615864_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12255519",
+                      "copyright": "Flight Seran",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/723643_1789152921_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12228934",
+                      "copyright": "RuiQi Liang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/613146_1792309258_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12263753",
+                      "copyright": "0516Kamino",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/889162_1789200426_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12229305",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/1188822_1792927046_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12270778",
+                      "copyright": "Jerry.H",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "medium": [
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/658414_1791615864.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12255519",
+                      "copyright": "Flight Seran",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/723643_1789152921.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12228934",
+                      "copyright": "RuiQi Liang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/613146_1792309258.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12263753",
+                      "copyright": "0516Kamino",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/889162_1789200426.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12229305",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/1188822_1792927046.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12270778",
+                      "copyright": "Jerry.H",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "large": [
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/658414_1791615864.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12255519",
+                      "copyright": "Flight Seran",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/723643_1789152921.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12228934",
+                      "copyright": "RuiQi Liang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/613146_1792309258.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12263753",
+                      "copyright": "0516Kamino",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/889162_1789200426.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12229305",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/1188822_1792927046.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12270778",
+                      "copyright": "Jerry.H",
+                      "source": "Jetphotos.com"
+                    }
+                  ]
+                }
+              },
+              {
                 "registration": "B-1610",
                 "images": {
                   "thumbnails": [
@@ -175021,15 +175142,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=11&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=11&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.301,
+      "request_elapsed_seconds": 0.378,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:26 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:29 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3ea4cc88fda-IAD"
+        "CF-RAY": "a6b8bb4e8bb82817-SEA"
       },
       "payload": {
         "result": {
@@ -175048,7 +175169,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -175063,14 +175184,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 11,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -187548,7 +187669,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -190021,15 +190142,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=12&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=12&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.294,
+      "request_elapsed_seconds": 0.364,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:26 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:29 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3ec3e568fda-IAD"
+        "CF-RAY": "a6b8bb50ea2d2817-SEA"
       },
       "payload": {
         "result": {
@@ -190048,7 +190169,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -190063,14 +190184,14 @@
                   "arrivals": {
                     "item": {
                       "current": 100,
-                      "total": 1267,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 12,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -202200,7 +202321,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -203251,15 +203372,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539602&page=13&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1797539904&page=13&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.288,
+      "request_elapsed_seconds": 0.327,
       "attempts": 1,
       "response_headers": {
-        "Date": "Thu, 17 Dec 2026 20:33:27 GMT",
+        "Date": "Thu, 17 Dec 2026 20:38:29 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6b8b3ee1f258fda-IAD"
+        "CF-RAY": "a6b8bb5338752817-SEA"
       },
       "payload": {
         "result": {
@@ -203278,7 +203399,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1797539602
+                "timestamp": 1797539904
               },
               "satelliteImage": {
                 "scale": 1
@@ -203292,15 +203413,15 @@
                 "schedule": {
                   "arrivals": {
                     "item": {
-                      "current": 67,
-                      "total": 1267,
+                      "current": 69,
+                      "total": 1269,
                       "limit": 100
                     },
                     "page": {
                       "current": 13,
                       "total": 13
                     },
-                    "timestamp": 1797539580,
+                    "timestamp": 1797539880,
                     "data": [
                       {
                         "flight": {
@@ -204490,17 +204611,37 @@
                           },
                           "aircraft": {
                             "model": {
-                              "code": "B738",
-                              "text": ""
+                              "code": "B38M",
+                              "text": "Boeing 737 MAX 8"
                             },
-                            "hex": "",
-                            "registration": "",
-                            "serialNo": "",
-                            "images": null
+                            "registration": "B-228V",
+                            "country": {
+                              "id": 46,
+                              "name": "China",
+                              "alpha2": "CN",
+                              "alpha3": "CHN"
+                            },
+                            "hex": "78242C",
+                            "restricted": false,
+                            "serialNo": null,
+                            "age": {
+                              "availability": true
+                            },
+                            "availability": {
+                              "serialNo": true,
+                              "age": true
+                            }
                           },
-                          "owner": null,
-                          "airline": {
+                          "owner": {
                             "name": "9 Air",
+                            "code": {
+                              "iata": "AQ",
+                              "icao": "JYH"
+                            },
+                            "logo": "https://cdn.flightradar24.com/assets/airlines/logotypes/280.png"
+                          },
+                          "airline": {
+                            "name": "9 Air (Jiahewanggang Livery)",
                             "code": {
                               "iata": "AQ",
                               "icao": "JYH"
@@ -211518,6 +211659,264 @@
                             }
                           }
                         }
+                      },
+                      {
+                        "flight": {
+                          "identification": {
+                            "id": null,
+                            "row": 5901363533,
+                            "number": {
+                              "default": "MU2917",
+                              "alternative": null
+                            },
+                            "callsign": null,
+                            "codeshare": null
+                          },
+                          "status": {
+                            "live": false,
+                            "text": "Scheduled",
+                            "icon": null,
+                            "estimated": null,
+                            "ambiguous": false,
+                            "generic": {
+                              "status": {
+                                "text": "scheduled",
+                                "type": "arrival",
+                                "color": "gray",
+                                "diverted": null
+                              },
+                              "eventTime": {
+                                "utc": null,
+                                "local": null
+                              }
+                            }
+                          },
+                          "aircraft": {
+                            "model": {
+                              "code": "A321",
+                              "text": "Airbus A321-211"
+                            },
+                            "registration": "B-8561",
+                            "country": {
+                              "id": 46,
+                              "name": "China",
+                              "alpha2": "CN",
+                              "alpha3": "CHN"
+                            },
+                            "hex": "780291",
+                            "restricted": false,
+                            "serialNo": null,
+                            "age": {
+                              "availability": true
+                            },
+                            "availability": {
+                              "serialNo": true,
+                              "age": true
+                            }
+                          },
+                          "owner": {
+                            "name": "China Eastern Airlines",
+                            "code": {
+                              "iata": "MU",
+                              "icao": "CES"
+                            },
+                            "logo": "https://cdn.flightradar24.com/assets/airlines/logotypes/131.png"
+                          },
+                          "airline": {
+                            "name": "China Eastern Airlines",
+                            "code": {
+                              "iata": "MU",
+                              "icao": "CES"
+                            },
+                            "short": "China Eastern Airlines"
+                          },
+                          "airport": {
+                            "origin": {
+                              "code": {
+                                "iata": "WUX",
+                                "icao": "ZSWX"
+                              },
+                              "timezone": {
+                                "name": "Asia/Shanghai",
+                                "offset": 28800,
+                                "abbr": "CST",
+                                "abbrName": "China Standard Time",
+                                "isDst": false
+                              },
+                              "info": {
+                                "terminal": null,
+                                "baggage": null,
+                                "gate": null
+                              },
+                              "name": "Wuxi Sunan Shuofang International Airport",
+                              "position": {
+                                "latitude": 31.492889,
+                                "longitude": 120.424377,
+                                "country": {
+                                  "name": "China",
+                                  "code": "CN",
+                                  "id": 46
+                                },
+                                "region": {
+                                  "city": "Wuxi"
+                                }
+                              },
+                              "visible": true
+                            },
+                            "destination": {
+                              "timezone": {
+                                "name": "Asia/Shanghai",
+                                "offset": 28800,
+                                "abbr": "CST",
+                                "abbrName": "China Standard Time",
+                                "isDst": false
+                              },
+                              "info": {
+                                "terminal": "3",
+                                "baggage": null,
+                                "gate": null
+                              }
+                            },
+                            "real": null
+                          },
+                          "time": {
+                            "scheduled": {
+                              "departure": 1797659100,
+                              "arrival": 1797669300
+                            },
+                            "real": {
+                              "departure": null,
+                              "arrival": null
+                            },
+                            "estimated": {
+                              "departure": 1797659100,
+                              "arrival": null
+                            },
+                            "other": {
+                              "eta": null,
+                              "duration": null
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "flight": {
+                          "identification": {
+                            "id": null,
+                            "row": 5901392093,
+                            "number": {
+                              "default": "TK72",
+                              "alternative": null
+                            },
+                            "callsign": null,
+                            "codeshare": null
+                          },
+                          "status": {
+                            "live": false,
+                            "text": "Scheduled",
+                            "icon": null,
+                            "estimated": null,
+                            "ambiguous": false,
+                            "generic": {
+                              "status": {
+                                "text": "scheduled",
+                                "type": "arrival",
+                                "color": "gray",
+                                "diverted": null
+                              },
+                              "eventTime": {
+                                "utc": null,
+                                "local": null
+                              }
+                            }
+                          },
+                          "aircraft": {
+                            "model": {
+                              "code": "B77W",
+                              "text": ""
+                            },
+                            "hex": "",
+                            "registration": "",
+                            "serialNo": "",
+                            "images": null
+                          },
+                          "owner": null,
+                          "airline": {
+                            "name": "Turkish Airlines",
+                            "code": {
+                              "iata": "TK",
+                              "icao": "THY"
+                            },
+                            "short": "Turkish Airlines"
+                          },
+                          "airport": {
+                            "origin": {
+                              "code": {
+                                "iata": "IST",
+                                "icao": "LTFM"
+                              },
+                              "timezone": {
+                                "name": "Europe/Istanbul",
+                                "offset": 10800,
+                                "abbr": "+03",
+                                "abbrName": null,
+                                "isDst": false
+                              },
+                              "info": {
+                                "terminal": null,
+                                "baggage": null,
+                                "gate": null
+                              },
+                              "name": "Istanbul Airport",
+                              "position": {
+                                "latitude": 41.270149,
+                                "longitude": 28.733362,
+                                "country": {
+                                  "name": "Turkey",
+                                  "code": "TR",
+                                  "id": 228
+                                },
+                                "region": {
+                                  "city": "Istanbul"
+                                }
+                              },
+                              "visible": true
+                            },
+                            "destination": {
+                              "timezone": {
+                                "name": "Asia/Shanghai",
+                                "offset": 28800,
+                                "abbr": "CST",
+                                "abbrName": "China Standard Time",
+                                "isDst": false
+                              },
+                              "info": {
+                                "terminal": "3",
+                                "baggage": null,
+                                "gate": null
+                              }
+                            },
+                            "real": null
+                          },
+                          "time": {
+                            "scheduled": {
+                              "departure": 1797633300,
+                              "arrival": 1797669300
+                            },
+                            "real": {
+                              "departure": null,
+                              "arrival": null
+                            },
+                            "estimated": {
+                              "departure": null,
+                              "arrival": null
+                            },
+                            "other": {
+                              "eta": null,
+                              "duration": null
+                            }
+                          }
+                        }
                       }
                     ]
                   }
@@ -211525,7 +211924,7 @@
                 "aircraftCount": {
                   "ground": 300,
                   "onGround": {
-                    "visible": 22,
+                    "visible": 23,
                     "total": 294
                   }
                 }
@@ -211973,6 +212372,107 @@
                       "src": "https://cdn.jetphotos.com/640cb/5/443499_1731807399.jpg?v=0",
                       "link": "https://www.jetphotos.com/photo/11550314",
                       "copyright": "jf lin",
+                      "source": "Jetphotos.com"
+                    }
+                  ]
+                }
+              },
+              {
+                "registration": "B-228V",
+                "images": {
+                  "thumbnails": [
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/1193994_1795801322_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12305843",
+                      "copyright": "LEE ZC",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/948883_1795011199_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12298116",
+                      "copyright": "MrLiu",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/1826386_1793793486_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12283091",
+                      "copyright": "ZBAA-Gao",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/936390_1790994236_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12248348",
+                      "copyright": "CA759",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/6/450192_1790829591_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12246754",
+                      "copyright": "MF_urc",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "medium": [
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/1193994_1795801322.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12305843",
+                      "copyright": "LEE ZC",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/948883_1795011199.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12298116",
+                      "copyright": "MrLiu",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/1826386_1793793486.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12283091",
+                      "copyright": "ZBAA-Gao",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/936390_1790994236.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12248348",
+                      "copyright": "CA759",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/6/450192_1790829591.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12246754",
+                      "copyright": "MF_urc",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "large": [
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/1193994_1795801322.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12305843",
+                      "copyright": "LEE ZC",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/948883_1795011199.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12298116",
+                      "copyright": "MrLiu",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/1826386_1793793486.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12283091",
+                      "copyright": "ZBAA-Gao",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/936390_1790994236.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12248348",
+                      "copyright": "CA759",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/6/450192_1790829591.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12246754",
+                      "copyright": "MF_urc",
                       "source": "Jetphotos.com"
                     }
                   ]
@@ -212785,6 +213285,107 @@
                     }
                   ]
                 }
+              },
+              {
+                "registration": "B-8561",
+                "images": {
+                  "thumbnails": [
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/1763047_1783325169_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12156105",
+                      "copyright": "ZUCKjiang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/1842161_1783000306_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12152014",
+                      "copyright": "paper plane_ZYTL",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/590285_1768224326_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11982543",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/1575822_1765195700_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11938002",
+                      "copyright": "Alec  Li",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/200/5/470127_1780391711_tb.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12119002",
+                      "copyright": "gunnqw7",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "medium": [
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/1763047_1783325169.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12156105",
+                      "copyright": "ZUCKjiang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/1842161_1783000306.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12152014",
+                      "copyright": "paper plane_ZYTL",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/590285_1768224326.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11982543",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/1575822_1765195700.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11938002",
+                      "copyright": "Alec  Li",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/400/5/470127_1780391711.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12119002",
+                      "copyright": "gunnqw7",
+                      "source": "Jetphotos.com"
+                    }
+                  ],
+                  "large": [
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/1763047_1783325169.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12156105",
+                      "copyright": "ZUCKjiang",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/1842161_1783000306.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12152014",
+                      "copyright": "paper plane_ZYTL",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/590285_1768224326.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11982543",
+                      "copyright": "Hin Volvo",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/1575822_1765195700.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/11938002",
+                      "copyright": "Alec  Li",
+                      "source": "Jetphotos.com"
+                    },
+                    {
+                      "src": "https://cdn.jetphotos.com/640cb/5/470127_1780391711.jpg?v=0",
+                      "link": "https://www.jetphotos.com/photo/12119002",
+                      "copyright": "gunnqw7",
+                      "source": "Jetphotos.com"
+                    }
+                  ]
+                }
               }
             ]
           }
@@ -213469,7 +214070,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 04:55",
+            "text": "Estimated 04:56",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -213481,8 +214082,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797540902,
-                "local": 1797569702
+                "utc": 1797540992,
+                "local": 1797569792
               }
             }
           },
@@ -213585,10 +214186,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797540902
+              "arrival": 1797540992
             },
             "other": {
-              "eta": 1797540902,
+              "eta": 1797540992,
               "duration": null
             }
           }
@@ -213982,21 +214583,21 @@
             ]
           },
           "status": {
-            "live": false,
-            "text": "Estimated 04:37",
+            "live": true,
+            "text": "Landed 04:33",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "landed",
                 "type": "arrival",
                 "color": "green",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797539839,
-                "local": 1797568639
+                "utc": 1797539585,
+                "local": 1797568385
               }
             }
           },
@@ -214095,15 +214696,15 @@
             },
             "real": {
               "departure": 1797501271,
-              "arrival": null
+              "arrival": 1797539585
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797539839
+              "arrival": null
             },
             "other": {
-              "eta": 1797539839,
-              "duration": null
+              "eta": 1797539585,
+              "duration": 38340
             }
           }
         }
@@ -214681,7 +215282,7 @@
           },
           "status": {
             "live": true,
-            "text": "Delayed 05:31",
+            "text": "Delayed 05:30",
             "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
@@ -214693,8 +215294,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797543085,
-                "local": 1797571885
+                "utc": 1797543004,
+                "local": 1797571804
               }
             }
           },
@@ -214797,10 +215398,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797543085
+              "arrival": 1797543004
             },
             "other": {
-              "eta": 1797543085,
+              "eta": 1797543004,
               "duration": null
             }
           }
@@ -214824,7 +215425,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 04:54",
+            "text": "Estimated 04:50",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -214836,8 +215437,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797540841,
-                "local": 1797569641
+                "utc": 1797540612,
+                "local": 1797569412
               }
             }
           },
@@ -214940,10 +215541,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797540841
+              "arrival": 1797540612
             },
             "other": {
-              "eta": 1797540841,
+              "eta": 1797540612,
               "duration": null
             }
           }
@@ -214966,7 +215567,7 @@
             "codeshare": null
           },
           "status": {
-            "live": true,
+            "live": false,
             "text": "Landed 04:28",
             "icon": "green",
             "estimated": null,
@@ -215356,7 +215957,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 04:50",
+            "text": "Estimated 04:52",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -215368,8 +215969,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797540652,
-                "local": 1797569452
+                "utc": 1797540720,
+                "local": 1797569520
               }
             }
           },
@@ -215472,10 +216073,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797540652
+              "arrival": 1797540720
             },
             "other": {
-              "eta": 1797540652,
+              "eta": 1797540720,
               "duration": null
             }
           }
@@ -215499,7 +216100,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 04:50",
+            "text": "Estimated 04:52",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -215511,8 +216112,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797540619,
-                "local": 1797569419
+                "utc": 1797540751,
+                "local": 1797569551
               }
             }
           },
@@ -215615,10 +216216,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797540619
+              "arrival": 1797540751
             },
             "other": {
-              "eta": 1797540619,
+              "eta": 1797540751,
               "duration": null
             }
           }
@@ -216174,7 +216775,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 05:22",
+            "text": "Estimated 05:24",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -216186,8 +216787,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797542558,
-                "local": 1797571358
+                "utc": 1797542671,
+                "local": 1797571471
               }
             }
           },
@@ -216290,10 +216891,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797542558
+              "arrival": 1797542671
             },
             "other": {
-              "eta": 1797542558,
+              "eta": 1797542671,
               "duration": null
             }
           }
@@ -216442,7 +217043,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 05:11",
+            "text": "Estimated 05:08",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -216454,8 +217055,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797541868,
-                "local": 1797570668
+                "utc": 1797541739,
+                "local": 1797570539
               }
             }
           },
@@ -216558,10 +217159,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797541868
+              "arrival": 1797541739
             },
             "other": {
-              "eta": 1797541868,
+              "eta": 1797541739,
               "duration": null
             }
           }
@@ -216843,8 +217444,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797546710,
-                "local": 1797575510
+                "utc": 1797546715,
+                "local": 1797575515
               }
             }
           },
@@ -216947,10 +217548,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797546710
+              "arrival": 1797546715
             },
             "other": {
-              "eta": 1797546710,
+              "eta": 1797546715,
               "duration": null
             }
           }
@@ -218163,7 +218764,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 05:17",
+            "text": "Estimated 05:19",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -218175,8 +218776,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797542248,
-                "local": 1797571048
+                "utc": 1797542348,
+                "local": 1797571148
               }
             }
           },
@@ -218279,10 +218880,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797542248
+              "arrival": 1797542348
             },
             "other": {
-              "eta": 1797542248,
+              "eta": 1797542348,
               "duration": null
             }
           }
@@ -219109,20 +219710,20 @@
           },
           "status": {
             "live": true,
-            "text": "Scheduled",
-            "icon": null,
+            "text": "Delayed 06:23",
+            "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "scheduled",
+                "text": "delayed",
                 "type": "arrival",
-                "color": "gray",
+                "color": "yellow",
                 "diverted": null
               },
               "eventTime": {
-                "utc": null,
-                "local": null
+                "utc": 1797546237,
+                "local": 1797575037
               }
             }
           },
@@ -219220,15 +219821,15 @@
               "arrival": 1797545100
             },
             "real": {
-              "departure": null,
+              "departure": 1797539808,
               "arrival": null
             },
             "estimated": {
-              "departure": 1797538620,
-              "arrival": null
+              "departure": null,
+              "arrival": 1797546237
             },
             "other": {
-              "eta": null,
+              "eta": 1797546237,
               "duration": null
             }
           }
@@ -219254,7 +219855,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 05:36",
+            "text": "Estimated 05:38",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -219266,8 +219867,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797543394,
-                "local": 1797572194
+                "utc": 1797543484,
+                "local": 1797572284
               }
             }
           },
@@ -219370,10 +219971,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797543394
+              "arrival": 1797543484
             },
             "other": {
-              "eta": 1797543394,
+              "eta": 1797543484,
               "duration": null
             }
           }
@@ -219400,7 +220001,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 06:11",
+            "text": "Estimated 06:08",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -219412,8 +220013,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797545484,
-                "local": 1797574284
+                "utc": 1797545303,
+                "local": 1797574103
               }
             }
           },
@@ -219516,10 +220117,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797545484
+              "arrival": 1797545303
             },
             "other": {
-              "eta": 1797545484,
+              "eta": 1797545303,
               "duration": null
             }
           }
@@ -219846,8 +220447,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797548507,
-                "local": 1797577307
+                "utc": 1797548494,
+                "local": 1797577294
               }
             }
           },
@@ -219950,10 +220551,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797548507
+              "arrival": 1797548494
             },
             "other": {
-              "eta": 1797548507,
+              "eta": 1797548494,
               "duration": null
             }
           }
@@ -219979,7 +220580,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 06:02",
+            "text": "Estimated 06:05",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -219991,8 +220592,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797544968,
-                "local": 1797573768
+                "utc": 1797545136,
+                "local": 1797573936
               }
             }
           },
@@ -220095,10 +220696,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797544968
+              "arrival": 1797545136
             },
             "other": {
-              "eta": 1797544968,
+              "eta": 1797545136,
               "duration": null
             }
           }
@@ -220122,7 +220723,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 06:25",
+            "text": "Estimated 06:27",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -220134,8 +220735,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797546317,
-                "local": 1797575117
+                "utc": 1797546461,
+                "local": 1797575261
               }
             }
           },
@@ -220238,10 +220839,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797546317
+              "arrival": 1797546461
             },
             "other": {
-              "eta": 1797546317,
+              "eta": 1797546461,
               "duration": null
             }
           }
@@ -220265,7 +220866,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 06:01",
+            "text": "Estimated 06:03",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -220277,8 +220878,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797544869,
-                "local": 1797573669
+                "utc": 1797545004,
+                "local": 1797573804
               }
             }
           },
@@ -220381,10 +220982,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797544869
+              "arrival": 1797545004
             },
             "other": {
-              "eta": 1797544869,
+              "eta": 1797545004,
               "duration": null
             }
           }
@@ -220410,7 +221011,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 06:51",
+            "text": "Estimated 06:53",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -220422,8 +221023,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797547883,
-                "local": 1797576683
+                "utc": 1797547990,
+                "local": 1797576790
               }
             }
           },
@@ -220526,10 +221127,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797547883
+              "arrival": 1797547990
             },
             "other": {
-              "eta": 1797547883,
+              "eta": 1797547990,
               "duration": null
             }
           }
@@ -220813,8 +221414,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797550770,
-                "local": 1797579570
+                "utc": 1797550761,
+                "local": 1797579561
               }
             }
           },
@@ -220917,10 +221518,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797550770
+              "arrival": 1797550761
             },
             "other": {
-              "eta": 1797550770,
+              "eta": 1797550761,
               "duration": null
             }
           }
@@ -221190,7 +221791,7 @@
           },
           "status": {
             "live": true,
-            "text": "Delayed 08:28",
+            "text": "Delayed 08:25",
             "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
@@ -221202,8 +221803,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797553696,
-                "local": 1797582496
+                "utc": 1797553545,
+                "local": 1797582345
               }
             }
           },
@@ -221306,10 +221907,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797553696
+              "arrival": 1797553545
             },
             "other": {
-              "eta": 1797553696,
+              "eta": 1797553545,
               "duration": null
             }
           }
@@ -222037,20 +222638,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 08:38",
-            "icon": "green",
+            "text": "Delayed 08:42",
+            "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "delayed",
                 "type": "arrival",
-                "color": "green",
+                "color": "yellow",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797554316,
-                "local": 1797583116
+                "utc": 1797554577,
+                "local": 1797583377
               }
             }
           },
@@ -222153,10 +222754,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797554316
+              "arrival": 1797554577
             },
             "other": {
-              "eta": 1797554316,
+              "eta": 1797554577,
               "duration": null
             }
           }
@@ -222744,7 +223345,7 @@
               "info": {
                 "terminal": "T1",
                 "baggage": "4,5",
-                "gate": null
+                "gate": "2"
               },
               "name": "Qionghai Bo'ao Airport",
               "position": {
@@ -223061,7 +223662,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 08:16",
+            "text": "Estimated 08:15",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -223073,8 +223674,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797552974,
-                "local": 1797581774
+                "utc": 1797552954,
+                "local": 1797581754
               }
             }
           },
@@ -223177,10 +223778,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797552974
+              "arrival": 1797552954
             },
             "other": {
-              "eta": 1797552974,
+              "eta": 1797552954,
               "duration": null
             }
           }
@@ -225133,7 +225734,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 09:03",
+            "text": "Estimated 08:59",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -225145,8 +225746,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797555804,
-                "local": 1797584604
+                "utc": 1797555591,
+                "local": 1797584391
               }
             }
           },
@@ -225249,10 +225850,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797555804
+              "arrival": 1797555591
             },
             "other": {
-              "eta": 1797555804,
+              "eta": 1797555591,
               "duration": null
             }
           }
@@ -228036,7 +228637,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 09:30",
+            "text": "Estimated 09:23",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -228048,8 +228649,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797557450,
-                "local": 1797586250
+                "utc": 1797557036,
+                "local": 1797585836
               }
             }
           },
@@ -228152,10 +228753,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797557450
+              "arrival": 1797557036
             },
             "other": {
-              "eta": 1797557450,
+              "eta": 1797557036,
               "duration": null
             }
           }
@@ -229017,7 +229618,7 @@
           },
           "status": {
             "live": true,
-            "text": "Delayed 10:59",
+            "text": "Delayed 10:50",
             "icon": "red",
             "estimated": null,
             "ambiguous": false,
@@ -229029,8 +229630,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797562754,
-                "local": 1797591554
+                "utc": 1797562249,
+                "local": 1797591049
               }
             }
           },
@@ -229133,10 +229734,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797562754
+              "arrival": 1797562249
             },
             "other": {
-              "eta": 1797562754,
+              "eta": 1797562249,
               "duration": null
             }
           }
@@ -231220,7 +231821,7 @@
               },
               "info": {
                 "terminal": "T2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": "209"
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -236534,7 +237135,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": "210"
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -237563,8 +238164,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1797565422,
-                "local": 1797594222
+                "utc": 1797565434,
+                "local": 1797594234
               }
             }
           },
@@ -237667,10 +238268,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1797565422
+              "arrival": 1797565434
             },
             "other": {
-              "eta": 1797565422,
+              "eta": 1797565434,
               "duration": null
             }
           }
@@ -242921,7 +243522,7 @@
               "info": {
                 "terminal": "T1",
                 "baggage": "10",
-                "gate": "C3"
+                "gate": "D43"
               },
               "name": "Singapore Changi Airport",
               "position": {
@@ -248481,7 +249082,7 @@
             "codeshare": null
           },
           "status": {
-            "live": true,
+            "live": false,
             "text": "Scheduled",
             "icon": null,
             "estimated": null,
@@ -264870,7 +265471,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1797540000,
+              "departure": 1797540780,
               "arrival": null
             },
             "other": {
@@ -265259,7 +265860,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1797568800,
+              "departure": 1797568200,
               "arrival": null
             },
             "other": {
@@ -269201,7 +269802,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": null
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -269245,7 +269846,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1797575400,
+              "departure": 1797576000,
               "arrival": null
             },
             "other": {
@@ -278315,7 +278916,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": null
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -279450,7 +280051,7 @@
           },
           "aircraft": {
             "model": {
-              "code": "B738",
+              "code": "B735",
               "text": ""
             },
             "hex": "",
@@ -279526,7 +280127,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": null,
+              "departure": 1797582900,
               "arrival": null
             },
             "other": {
@@ -280778,7 +281379,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": null,
+              "departure": 1797582900,
               "arrival": null
             },
             "other": {
@@ -286169,7 +286770,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": null,
+              "departure": 1797582600,
               "arrival": null
             },
             "other": {
@@ -290953,7 +291554,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": null
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -295765,7 +296366,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "C",
                 "gate": null
               },
               "name": "Zhengzhou Xinzheng International Airport",
@@ -298954,7 +299555,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": null,
+              "departure": 1797583500,
               "arrival": null
             },
             "other": {
@@ -302367,9 +302968,9 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "2",
-                "baggage": null,
-                "gate": null
+                "terminal": "T2",
+                "baggage": "D",
+                "gate": "59"
               },
               "name": "Shanghai Hongqiao International Airport",
               "position": {
@@ -302395,7 +302996,7 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "2",
+                "terminal": "T2",
                 "baggage": null,
                 "gate": null
               }
@@ -302510,8 +303111,8 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "2",
-                "baggage": null,
+                "terminal": "T2",
+                "baggage": "R,S",
                 "gate": null
               },
               "name": "Chengdu Shuangliu International Airport",
@@ -302538,7 +303139,7 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "3",
+                "terminal": "T3",
                 "baggage": null,
                 "gate": null
               }
@@ -302757,8 +303358,8 @@
               },
               "info": {
                 "terminal": "1",
-                "baggage": null,
-                "gate": null
+                "baggage": "J14",
+                "gate": "C31"
               },
               "name": "Kuala Lumpur International Airport",
               "position": {
@@ -302785,7 +303386,7 @@
               },
               "info": {
                 "terminal": "2",
-                "baggage": null,
+                "baggage": "44",
                 "gate": null
               }
             },
@@ -302899,9 +303500,9 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "2",
-                "baggage": null,
-                "gate": "26"
+                "terminal": "T2",
+                "baggage": "A",
+                "gate": "30"
               },
               "name": "Shanghai Hongqiao International Airport",
               "position": {
@@ -302927,7 +303528,7 @@
                 "isDst": false
               },
               "info": {
-                "terminal": "3",
+                "terminal": "T3",
                 "baggage": null,
                 "gate": null
               }
@@ -303024,7 +303625,7 @@
               "info": {
                 "terminal": "2",
                 "baggage": null,
-                "gate": null
+                "gate": "5"
               },
               "name": "Nha Trang Cam Ranh International Airport",
               "position": {
@@ -303147,7 +303748,7 @@
               "info": {
                 "terminal": "1",
                 "baggage": null,
-                "gate": null
+                "gate": "B2"
               },
               "name": "Kota Kinabalu International Airport",
               "position": {
