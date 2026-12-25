@@ -3,44 +3,44 @@
   "airport": "CAN",
   "mode": "arrivals",
   "timezone": "Asia/Shanghai",
-  "collected_at": "2026-12-25T10:38:39.209092+08:00",
-  "request_timestamp_unix": 1798166319,
+  "collected_at": "2026-12-25T10:39:45.135490+08:00",
+  "request_timestamp_unix": 1798166385,
   "page_total": 15,
   "item_total_reported": 1416,
   "page_count_fetched": 15,
-  "collection_elapsed_seconds": 6.249,
+  "collection_elapsed_seconds": 6.034,
   "request_attempts_total": 15,
   "page_request_durations_seconds": [
-    0.714,
-    0.503,
-    0.407,
-    0.434,
-    0.377,
-    0.426,
-    0.397,
-    0.346,
-    0.345,
-    0.396,
-    0.416,
-    0.386,
-    0.352,
-    0.392,
-    0.319
+    0.463,
+    0.473,
+    0.421,
+    0.362,
+    0.355,
+    0.43,
+    0.376,
+    0.363,
+    0.424,
+    0.387,
+    0.398,
+    0.412,
+    0.402,
+    0.388,
+    0.322
   ],
   "record_count_raw": 1416,
   "record_count_unique": 1040,
   "duplicate_count_removed_from_normalized_records": 376,
   "pages": [
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=1&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=1&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.714,
+      "request_elapsed_seconds": 0.463,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:39 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:45 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4788749ce4120-SEA"
+        "CF-RAY": "a6f47a23addc0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -59,7 +59,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -81,7 +81,7 @@
                       "current": 1,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -99,20 +99,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 10:38",
+                            "text": "Landed 10:39",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "landed",
                                 "type": "arrival",
                                 "color": "green",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798166315,
-                                "local": 1798195115
+                                "utc": 1798166347,
+                                "local": 1798195147
                               }
                             }
                           },
@@ -211,15 +211,15 @@
                             },
                             "real": {
                               "departure": 1798156367,
-                              "arrival": null
+                              "arrival": 1798166347
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798166315
+                              "arrival": null
                             },
                             "other": {
-                              "eta": 1798166315,
-                              "duration": null
+                              "eta": 1798166347,
+                              "duration": 9960
                             }
                           }
                         }
@@ -812,7 +812,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 10:47",
+                            "text": "Estimated 10:48",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -824,8 +824,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798166840,
-                                "local": 1798195640
+                                "utc": 1798166933,
+                                "local": 1798195733
                               }
                             }
                           },
@@ -928,10 +928,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798166840
+                              "arrival": 1798166933
                             },
                             "other": {
-                              "eta": 1798166840,
+                              "eta": 1798166933,
                               "duration": null
                             }
                           }
@@ -1941,7 +1941,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 10:53",
+                            "text": "Estimated 10:57",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -1953,8 +1953,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798167217,
-                                "local": 1798196017
+                                "utc": 1798167433,
+                                "local": 1798196233
                               }
                             }
                           },
@@ -2057,10 +2057,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798167217
+                              "arrival": 1798167433
                             },
                             "other": {
-                              "eta": 1798167217,
+                              "eta": 1798167433,
                               "duration": null
                             }
                           }
@@ -2085,7 +2085,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 10:45",
+                            "text": "Estimated 10:46",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -2097,8 +2097,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798166729,
-                                "local": 1798195529
+                                "utc": 1798166813,
+                                "local": 1798195613
                               }
                             }
                           },
@@ -2201,10 +2201,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798166729
+                              "arrival": 1798166813
                             },
                             "other": {
-                              "eta": 1798166729,
+                              "eta": 1798166813,
                               "duration": null
                             }
                           }
@@ -5041,7 +5041,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 10:59",
+                            "text": "Estimated 10:58",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -5053,8 +5053,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798167588,
-                                "local": 1798196388
+                                "utc": 1798167507,
+                                "local": 1798196307
                               }
                             }
                           },
@@ -5157,10 +5157,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798167588
+                              "arrival": 1798167507
                             },
                             "other": {
-                              "eta": 1798167588,
+                              "eta": 1798167507,
                               "duration": null
                             }
                           }
@@ -5604,7 +5604,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:11",
+                            "text": "Estimated 11:08",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -5616,8 +5616,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798168282,
-                                "local": 1798197082
+                                "utc": 1798168111,
+                                "local": 1798196911
                               }
                             }
                           },
@@ -5720,10 +5720,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798168282
+                              "arrival": 1798168111
                             },
                             "other": {
-                              "eta": 1798168282,
+                              "eta": 1798168111,
                               "duration": null
                             }
                           }
@@ -5884,7 +5884,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:28",
+                            "text": "Estimated 11:25",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -5896,8 +5896,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169294,
-                                "local": 1798198094
+                                "utc": 1798169120,
+                                "local": 1798197920
                               }
                             }
                           },
@@ -6000,10 +6000,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169294
+                              "arrival": 1798169120
                             },
                             "other": {
-                              "eta": 1798169294,
+                              "eta": 1798169120,
                               "duration": null
                             }
                           }
@@ -6306,7 +6306,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:51",
+                            "text": "Estimated 11:50",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6318,8 +6318,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798170687,
-                                "local": 1798199487
+                                "utc": 1798170620,
+                                "local": 1798199420
                               }
                             }
                           },
@@ -6422,10 +6422,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798170687
+                              "arrival": 1798170620
                             },
                             "other": {
-                              "eta": 1798170687,
+                              "eta": 1798170620,
                               "duration": null
                             }
                           }
@@ -6448,7 +6448,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:19",
+                            "text": "Estimated 11:16",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6460,8 +6460,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798168743,
-                                "local": 1798197543
+                                "utc": 1798168571,
+                                "local": 1798197371
                               }
                             }
                           },
@@ -6564,10 +6564,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798168743
+                              "arrival": 1798168571
                             },
                             "other": {
-                              "eta": 1798168743,
+                              "eta": 1798168571,
                               "duration": null
                             }
                           }
@@ -6589,7 +6589,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:23",
+                            "text": "Estimated 11:25",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6601,8 +6601,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169034,
-                                "local": 1798197834
+                                "utc": 1798169117,
+                                "local": 1798197917
                               }
                             }
                           },
@@ -6705,10 +6705,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169034
+                              "arrival": 1798169117
                             },
                             "other": {
-                              "eta": 1798169034,
+                              "eta": 1798169117,
                               "duration": null
                             }
                           }
@@ -6872,7 +6872,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:23",
+                            "text": "Estimated 11:25",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -6884,8 +6884,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169039,
-                                "local": 1798197839
+                                "utc": 1798169123,
+                                "local": 1798197923
                               }
                             }
                           },
@@ -6988,10 +6988,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169039
+                              "arrival": 1798169123
                             },
                             "other": {
-                              "eta": 1798169039,
+                              "eta": 1798169123,
                               "duration": null
                             }
                           }
@@ -7011,7 +7011,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:14",
+                            "text": "Estimated 11:12",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7023,8 +7023,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798168447,
-                                "local": 1798197247
+                                "utc": 1798168344,
+                                "local": 1798197144
                               }
                             }
                           },
@@ -7127,10 +7127,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798168447
+                              "arrival": 1798168344
                             },
                             "other": {
-                              "eta": 1798168447,
+                              "eta": 1798168344,
                               "duration": null
                             }
                           }
@@ -7435,7 +7435,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:25",
+                            "text": "Estimated 11:26",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7447,8 +7447,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169136,
-                                "local": 1798197936
+                                "utc": 1798169207,
+                                "local": 1798198007
                               }
                             }
                           },
@@ -7551,10 +7551,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169136
+                              "arrival": 1798169207
                             },
                             "other": {
-                              "eta": 1798169136,
+                              "eta": 1798169207,
                               "duration": null
                             }
                           }
@@ -7713,7 +7713,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:31",
+                            "text": "Estimated 11:30",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -7725,8 +7725,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169486,
-                                "local": 1798198286
+                                "utc": 1798169409,
+                                "local": 1798198209
                               }
                             }
                           },
@@ -7829,10 +7829,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169486
+                              "arrival": 1798169409
                             },
                             "other": {
-                              "eta": 1798169486,
+                              "eta": 1798169409,
                               "duration": null
                             }
                           }
@@ -8419,7 +8419,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:43",
+                            "text": "Estimated 11:41",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -8431,8 +8431,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798170183,
-                                "local": 1798198983
+                                "utc": 1798170085,
+                                "local": 1798198885
                               }
                             }
                           },
@@ -8535,10 +8535,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798170183
+                              "arrival": 1798170085
                             },
                             "other": {
-                              "eta": 1798170183,
+                              "eta": 1798170085,
                               "duration": null
                             }
                           }
@@ -9114,7 +9114,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:28",
+                            "text": "Estimated 11:29",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -9126,8 +9126,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798169305,
-                                "local": 1798198105
+                                "utc": 1798169369,
+                                "local": 1798198169
                               }
                             }
                           },
@@ -9230,10 +9230,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798169305
+                              "arrival": 1798169369
                             },
                             "other": {
-                              "eta": 1798169305,
+                              "eta": 1798169369,
                               "duration": null
                             }
                           }
@@ -9809,20 +9809,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 12:25",
-                            "icon": "green",
+                            "text": "Delayed 12:26",
+                            "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "delayed",
                                 "type": "arrival",
-                                "color": "green",
+                                "color": "yellow",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798172704,
-                                "local": 1798201504
+                                "utc": 1798172777,
+                                "local": 1798201577
                               }
                             }
                           },
@@ -9925,10 +9925,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798172704
+                              "arrival": 1798172777
                             },
                             "other": {
-                              "eta": 1798172704,
+                              "eta": 1798172777,
                               "duration": null
                             }
                           }
@@ -10365,7 +10365,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:58",
+                            "text": "Estimated 11:59",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -10377,8 +10377,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798171111,
-                                "local": 1798199911
+                                "utc": 1798171190,
+                                "local": 1798199990
                               }
                             }
                           },
@@ -10481,10 +10481,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798171111
+                              "arrival": 1798171190
                             },
                             "other": {
-                              "eta": 1798171111,
+                              "eta": 1798171190,
                               "duration": null
                             }
                           }
@@ -11060,7 +11060,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 11:55",
+                            "text": "Estimated 11:54",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -11072,8 +11072,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798170951,
-                                "local": 1798199751
+                                "utc": 1798170883,
+                                "local": 1798199683
                               }
                             }
                           },
@@ -11176,10 +11176,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798170951
+                              "arrival": 1798170883
                             },
                             "other": {
-                              "eta": 1798170951,
+                              "eta": 1798170883,
                               "duration": null
                             }
                           }
@@ -11199,7 +11199,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 12:08",
+                            "text": "Estimated 12:07",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -11211,8 +11211,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798171695,
-                                "local": 1798200495
+                                "utc": 1798171621,
+                                "local": 1798200421
                               }
                             }
                           },
@@ -11315,10 +11315,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798171695
+                              "arrival": 1798171621
                             },
                             "other": {
-                              "eta": 1798171695,
+                              "eta": 1798171621,
                               "duration": null
                             }
                           }
@@ -12009,7 +12009,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798167240,
+                              "departure": 1798167360,
                               "arrival": null
                             },
                             "other": {
@@ -12843,7 +12843,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798166640,
+                              "departure": 1798166580,
                               "arrival": null
                             },
                             "other": {
@@ -12867,7 +12867,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 12:22",
+                            "text": "Estimated 12:24",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -12879,8 +12879,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798172545,
-                                "local": 1798201345
+                                "utc": 1798172667,
+                                "local": 1798201467
                               }
                             }
                           },
@@ -12983,10 +12983,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798172545
+                              "arrival": 1798172667
                             },
                             "other": {
-                              "eta": 1798172545,
+                              "eta": 1798172667,
                               "duration": null
                             }
                           }
@@ -13005,7 +13005,7 @@
                             "codeshare": null
                           },
                           "status": {
-                            "live": false,
+                            "live": true,
                             "text": "Scheduled",
                             "icon": null,
                             "estimated": null,
@@ -13399,7 +13399,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798172520,
+                              "departure": 1798173240,
                               "arrival": null
                             },
                             "other": {
@@ -13423,7 +13423,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 12:38",
+                            "text": "Estimated 12:41",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -13435,8 +13435,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798173530,
-                                "local": 1798202330
+                                "utc": 1798173661,
+                                "local": 1798202461
                               }
                             }
                           },
@@ -13539,10 +13539,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798173530
+                              "arrival": 1798173661
                             },
                             "other": {
-                              "eta": 1798173530,
+                              "eta": 1798173661,
                               "duration": null
                             }
                           }
@@ -13915,7 +13915,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798166640,
+                              "departure": 1798166280,
                               "arrival": null
                             },
                             "other": {
@@ -14054,7 +14054,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798167960,
+                              "departure": 1798168080,
                               "arrival": null
                             },
                             "other": {
@@ -23783,15 +23783,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=2&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=2&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.503,
+      "request_elapsed_seconds": 0.473,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:40 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:46 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4788b98ee4120-SEA"
+        "CF-RAY": "a6f47a260e4a0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -23810,7 +23810,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -23832,7 +23832,7 @@
                       "current": 2,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -24812,7 +24812,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Delayed 14:20",
+                            "text": "Delayed 14:15",
                             "icon": "red",
                             "estimated": null,
                             "ambiguous": false,
@@ -24824,8 +24824,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798179648,
-                                "local": 1798208448
+                                "utc": 1798179309,
+                                "local": 1798208109
                               }
                             }
                           },
@@ -24928,10 +24928,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798179648
+                              "arrival": 1798179309
                             },
                             "other": {
-                              "eta": 1798179648,
+                              "eta": 1798179309,
                               "duration": null
                             }
                           }
@@ -25355,7 +25355,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:00",
+                            "text": "Estimated 13:02",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -25367,8 +25367,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798174839,
-                                "local": 1798203639
+                                "utc": 1798174926,
+                                "local": 1798203726
                               }
                             }
                           },
@@ -25471,10 +25471,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798174839
+                              "arrival": 1798174926
                             },
                             "other": {
-                              "eta": 1798174839,
+                              "eta": 1798174926,
                               "duration": null
                             }
                           }
@@ -25873,7 +25873,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798166220,
+                              "departure": 1798165620,
                               "arrival": null
                             },
                             "other": {
@@ -25994,7 +25994,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798167480,
+                              "departure": 1798167720,
                               "arrival": null
                             },
                             "other": {
@@ -26406,7 +26406,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:39",
+                            "text": "Estimated 13:42",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -26418,8 +26418,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798177183,
-                                "local": 1798205983
+                                "utc": 1798177321,
+                                "local": 1798206121
                               }
                             }
                           },
@@ -26522,10 +26522,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798177183
+                              "arrival": 1798177321
                             },
                             "other": {
-                              "eta": 1798177183,
+                              "eta": 1798177321,
                               "duration": null
                             }
                           }
@@ -26784,7 +26784,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798168440,
+                              "departure": 1798168920,
                               "arrival": null
                             },
                             "other": {
@@ -27071,7 +27071,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Delayed 13:55",
+                            "text": "Delayed 13:53",
                             "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
@@ -27083,8 +27083,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798178132,
-                                "local": 1798206932
+                                "utc": 1798178030,
+                                "local": 1798206830
                               }
                             }
                           },
@@ -27187,10 +27187,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798178132
+                              "arrival": 1798178030
                             },
                             "other": {
-                              "eta": 1798178132,
+                              "eta": 1798178030,
                               "duration": null
                             }
                           }
@@ -28131,7 +28131,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:49",
+                            "text": "Estimated 13:51",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -28143,8 +28143,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798177757,
-                                "local": 1798206557
+                                "utc": 1798177865,
+                                "local": 1798206665
                               }
                             }
                           },
@@ -28247,10 +28247,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798177757
+                              "arrival": 1798177865
                             },
                             "other": {
-                              "eta": 1798177757,
+                              "eta": 1798177865,
                               "duration": null
                             }
                           }
@@ -29348,7 +29348,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:32",
+                            "text": "Estimated 13:31",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -29360,8 +29360,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798176758,
-                                "local": 1798205558
+                                "utc": 1798176678,
+                                "local": 1798205478
                               }
                             }
                           },
@@ -29464,10 +29464,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798176758
+                              "arrival": 1798176678
                             },
                             "other": {
-                              "eta": 1798176758,
+                              "eta": 1798176678,
                               "duration": null
                             }
                           }
@@ -29707,7 +29707,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798169700,
+                              "departure": 1798169760,
                               "arrival": null
                             },
                             "other": {
@@ -29872,7 +29872,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:16",
+                            "text": "Estimated 13:17",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -29884,8 +29884,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798175797,
-                                "local": 1798204597
+                                "utc": 1798175879,
+                                "local": 1798204679
                               }
                             }
                           },
@@ -29988,10 +29988,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798175797
+                              "arrival": 1798175879
                             },
                             "other": {
-                              "eta": 1798175797,
+                              "eta": 1798175879,
                               "duration": null
                             }
                           }
@@ -30150,7 +30150,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 13:34",
+                            "text": "Estimated 13:36",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -30162,8 +30162,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798176889,
-                                "local": 1798205689
+                                "utc": 1798176969,
+                                "local": 1798205769
                               }
                             }
                           },
@@ -30266,10 +30266,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798176889
+                              "arrival": 1798176969
                             },
                             "other": {
-                              "eta": 1798176889,
+                              "eta": 1798176969,
                               "duration": null
                             }
                           }
@@ -32441,20 +32441,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 14:40",
-                            "icon": "green",
+                            "text": "Delayed 14:42",
+                            "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "delayed",
                                 "type": "arrival",
-                                "color": "green",
+                                "color": "yellow",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798180859,
-                                "local": 1798209659
+                                "utc": 1798180971,
+                                "local": 1798209771
                               }
                             }
                           },
@@ -32557,10 +32557,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798180859
+                              "arrival": 1798180971
                             },
                             "other": {
-                              "eta": 1798180859,
+                              "eta": 1798180971,
                               "duration": null
                             }
                           }
@@ -34227,7 +34227,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 14:30",
+                            "text": "Estimated 14:28",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -34239,8 +34239,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798180248,
-                                "local": 1798209048
+                                "utc": 1798180112,
+                                "local": 1798208912
                               }
                             }
                           },
@@ -34343,10 +34343,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798180248
+                              "arrival": 1798180112
                             },
                             "other": {
-                              "eta": 1798180248,
+                              "eta": 1798180112,
                               "duration": null
                             }
                           }
@@ -35894,7 +35894,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 14:51",
+                            "text": "Estimated 14:54",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -35906,8 +35906,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798181519,
-                                "local": 1798210319
+                                "utc": 1798181640,
+                                "local": 1798210440
                               }
                             }
                           },
@@ -36010,10 +36010,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798181519
+                              "arrival": 1798181640
                             },
                             "other": {
-                              "eta": 1798181519,
+                              "eta": 1798181640,
                               "duration": null
                             }
                           }
@@ -36172,7 +36172,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 14:06",
+                            "text": "Estimated 14:08",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -36184,8 +36184,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798178817,
-                                "local": 1798207617
+                                "utc": 1798178895,
+                                "local": 1798207695
                               }
                             }
                           },
@@ -36288,10 +36288,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798178817
+                              "arrival": 1798178895
                             },
                             "other": {
-                              "eta": 1798178817,
+                              "eta": 1798178895,
                               "duration": null
                             }
                           }
@@ -36986,7 +36986,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 14:35",
+                            "text": "Estimated 14:26",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -36998,8 +36998,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798180529,
-                                "local": 1798209329
+                                "utc": 1798180005,
+                                "local": 1798208805
                               }
                             }
                           },
@@ -37102,10 +37102,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798180529
+                              "arrival": 1798180005
                             },
                             "other": {
-                              "eta": 1798180529,
+                              "eta": 1798180005,
                               "duration": null
                             }
                           }
@@ -43673,15 +43673,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=3&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=3&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.407,
+      "request_elapsed_seconds": 0.421,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:40 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:46 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4788ebb9d4120-SEA"
+        "CF-RAY": "a6f47a2909340fd8-LAX"
       },
       "payload": {
         "result": {
@@ -43700,7 +43700,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -43722,7 +43722,7 @@
                       "current": 3,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -49062,7 +49062,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 15:26",
+                            "text": "Estimated 15:29",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -49074,8 +49074,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798183592,
-                                "local": 1798212392
+                                "utc": 1798183767,
+                                "local": 1798212567
                               }
                             }
                           },
@@ -49178,10 +49178,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798183592
+                              "arrival": 1798183767
                             },
                             "other": {
-                              "eta": 1798183592,
+                              "eta": 1798183767,
                               "duration": null
                             }
                           }
@@ -51107,7 +51107,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 16:22",
+                            "text": "Estimated 16:24",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -51119,8 +51119,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798186920,
-                                "local": 1798215720
+                                "utc": 1798187073,
+                                "local": 1798215873
                               }
                             }
                           },
@@ -51223,10 +51223,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798186920
+                              "arrival": 1798187073
                             },
                             "other": {
-                              "eta": 1798186920,
+                              "eta": 1798187073,
                               "duration": null
                             }
                           }
@@ -55053,7 +55053,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798179900,
+                              "departure": 1798180320,
                               "arrival": null
                             },
                             "other": {
@@ -55216,7 +55216,7 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 17:14",
+                            "text": "Estimated 17:16",
                             "icon": "green",
                             "estimated": null,
                             "ambiguous": false,
@@ -55228,8 +55228,8 @@
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798190092,
-                                "local": 1798218892
+                                "utc": 1798190185,
+                                "local": 1798218985
                               }
                             }
                           },
@@ -55332,10 +55332,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798190092
+                              "arrival": 1798190185
                             },
                             "other": {
-                              "eta": 1798190092,
+                              "eta": 1798190185,
                               "duration": null
                             }
                           }
@@ -63911,15 +63911,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=4&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=4&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.434,
+      "request_elapsed_seconds": 0.362,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:41 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:46 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478914c254120-SEA"
+        "CF-RAY": "a6f47a2bbaf00fd8-LAX"
       },
       "payload": {
         "result": {
@@ -63938,7 +63938,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -63960,7 +63960,7 @@
                       "current": 4,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -73371,7 +73371,7 @@
                               "arrival": null
                             },
                             "estimated": {
-                              "departure": 1798178700,
+                              "departure": 1798179300,
                               "arrival": null
                             },
                             "other": {
@@ -76432,20 +76432,20 @@
                           },
                           "status": {
                             "live": true,
-                            "text": "Estimated 19:53",
-                            "icon": "green",
+                            "text": "Delayed 19:55",
+                            "icon": "yellow",
                             "estimated": null,
                             "ambiguous": false,
                             "generic": {
                               "status": {
-                                "text": "estimated",
+                                "text": "delayed",
                                 "type": "arrival",
-                                "color": "green",
+                                "color": "yellow",
                                 "diverted": null
                               },
                               "eventTime": {
-                                "utc": 1798199634,
-                                "local": 1798228434
+                                "utc": 1798199742,
+                                "local": 1798228542
                               }
                             }
                           },
@@ -76548,10 +76548,10 @@
                             },
                             "estimated": {
                               "departure": null,
-                              "arrival": 1798199634
+                              "arrival": 1798199742
                             },
                             "other": {
-                              "eta": 1798199634,
+                              "eta": 1798199742,
                               "duration": null
                             }
                           }
@@ -83027,15 +83027,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=5&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=5&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.377,
+      "request_elapsed_seconds": 0.355,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:41 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:47 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478940ce54120-SEA"
+        "CF-RAY": "a6f47a2dfc390fd8-LAX"
       },
       "payload": {
         "result": {
@@ -83054,7 +83054,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -83076,7 +83076,7 @@
                       "current": 5,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -101574,15 +101574,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=6&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=6&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.426,
+      "request_elapsed_seconds": 0.43,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:42 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:47 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478966ccb4120-SEA"
+        "CF-RAY": "a6f47a303d360fd8-LAX"
       },
       "payload": {
         "result": {
@@ -101601,7 +101601,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -101623,7 +101623,7 @@
                       "current": 6,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -105461,7 +105461,7 @@
                               "info": {
                                 "terminal": "2",
                                 "baggage": null,
-                                "gate": null
+                                "gate": "5"
                               },
                               "name": "Nha Trang Cam Ranh International Airport",
                               "position": {
@@ -119843,15 +119843,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=7&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=7&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.397,
+      "request_elapsed_seconds": 0.376,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:42 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:48 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478991e294120-SEA"
+        "CF-RAY": "a6f47a32ee790fd8-LAX"
       },
       "payload": {
         "result": {
@@ -119870,7 +119870,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -119892,7 +119892,7 @@
                       "current": 7,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -137444,15 +137444,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=8&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=8&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.346,
+      "request_elapsed_seconds": 0.363,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:42 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:48 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4789b9f304120-SEA"
+        "CF-RAY": "a6f47a354f7a0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -137471,7 +137471,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -137493,7 +137493,7 @@
                       "current": 8,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -149811,15 +149811,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=9&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=9&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.345,
+      "request_elapsed_seconds": 0.424,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:43 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:48 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4789dbf2c4120-SEA"
+        "CF-RAY": "a6f47a3798600fd8-LAX"
       },
       "payload": {
         "result": {
@@ -149838,7 +149838,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -149860,7 +149860,7 @@
                       "current": 9,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -164171,15 +164171,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=10&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=10&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.396,
+      "request_elapsed_seconds": 0.387,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:43 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:49 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f4789fef054120-SEA"
+        "CF-RAY": "a6f47a3a4a8e0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -164198,7 +164198,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -164220,7 +164220,7 @@
                       "current": 10,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -178606,15 +178606,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=11&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=11&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.416,
+      "request_elapsed_seconds": 0.398,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:43 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:49 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478a26f6f4120-SEA"
+        "CF-RAY": "a6f47a3cac3a0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -178633,7 +178633,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -178655,7 +178655,7 @@
                       "current": 11,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -192701,15 +192701,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=12&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=12&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.386,
+      "request_elapsed_seconds": 0.412,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:44 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:50 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478a508354120-SEA"
+        "CF-RAY": "a6f47a3f3dc30fd8-LAX"
       },
       "payload": {
         "result": {
@@ -192728,7 +192728,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -192750,7 +192750,7 @@
                       "current": 12,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -206971,15 +206971,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=13&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=13&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.352,
+      "request_elapsed_seconds": 0.402,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:44 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:50 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478a778fe4120-SEA"
+        "CF-RAY": "a6f47a41deef0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -206998,7 +206998,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -207020,7 +207020,7 @@
                       "current": 13,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -221163,15 +221163,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=14&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=14&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.392,
+      "request_elapsed_seconds": 0.388,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:45 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:50 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478a9a9164120-SEA"
+        "CF-RAY": "a6f47a445f860fd8-LAX"
       },
       "payload": {
         "result": {
@@ -221190,7 +221190,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -221212,7 +221212,7 @@
                       "current": 14,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -235451,15 +235451,15 @@
       }
     },
     {
-      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166319&page=15&limit=100",
+      "requested_url": "https://api.flightradar24.com/common/v1/airport.json?code=can&plugin%5B%5D=schedule&plugin-setting%5Bschedule%5D%5Bmode%5D=arrivals&plugin-setting%5Bschedule%5D%5Btimestamp%5D=1798166385&page=15&limit=100",
       "http_status": 200,
-      "request_elapsed_seconds": 0.319,
+      "request_elapsed_seconds": 0.322,
       "attempts": 1,
       "response_headers": {
-        "Date": "Fri, 25 Dec 2026 02:38:45 GMT",
+        "Date": "Fri, 25 Dec 2026 02:39:51 GMT",
         "Content-Type": "application/json; charset=utf-8",
         "Server": "cloudflare",
-        "CF-RAY": "a6f478ac198b4120-SEA"
+        "CF-RAY": "a6f47a46cfad0fd8-LAX"
       },
       "payload": {
         "result": {
@@ -235478,7 +235478,7 @@
             "plugin-setting": {
               "schedule": {
                 "mode": "arrivals",
-                "timestamp": 1798166319
+                "timestamp": 1798166385
               },
               "satelliteImage": {
                 "scale": 1
@@ -235500,7 +235500,7 @@
                       "current": 15,
                       "total": 15
                     },
-                    "timestamp": 1798166280,
+                    "timestamp": 1798166340,
                     "data": [
                       {
                         "flight": {
@@ -237735,20 +237735,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 10:38",
+            "text": "Landed 10:39",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "landed",
                 "type": "arrival",
                 "color": "green",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798166315,
-                "local": 1798195115
+                "utc": 1798166347,
+                "local": 1798195147
               }
             }
           },
@@ -237847,15 +237847,15 @@
             },
             "real": {
               "departure": 1798156367,
-              "arrival": null
+              "arrival": 1798166347
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798166315
+              "arrival": null
             },
             "other": {
-              "eta": 1798166315,
-              "duration": null
+              "eta": 1798166347,
+              "duration": 9960
             }
           }
         }
@@ -238468,7 +238468,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 10:47",
+            "text": "Estimated 10:48",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -238480,8 +238480,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798166840,
-                "local": 1798195640
+                "utc": 1798166933,
+                "local": 1798195733
               }
             }
           },
@@ -238584,10 +238584,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798166840
+              "arrival": 1798166933
             },
             "other": {
-              "eta": 1798166840,
+              "eta": 1798166933,
               "duration": null
             }
           }
@@ -239629,7 +239629,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 10:53",
+            "text": "Estimated 10:57",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -239641,8 +239641,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798167217,
-                "local": 1798196017
+                "utc": 1798167433,
+                "local": 1798196233
               }
             }
           },
@@ -239745,10 +239745,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798167217
+              "arrival": 1798167433
             },
             "other": {
-              "eta": 1798167217,
+              "eta": 1798167433,
               "duration": null
             }
           }
@@ -239777,7 +239777,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 10:45",
+            "text": "Estimated 10:46",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -239789,8 +239789,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798166729,
-                "local": 1798195529
+                "utc": 1798166813,
+                "local": 1798195613
               }
             }
           },
@@ -239893,10 +239893,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798166729
+              "arrival": 1798166813
             },
             "other": {
-              "eta": 1798166729,
+              "eta": 1798166813,
               "duration": null
             }
           }
@@ -242817,7 +242817,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 10:59",
+            "text": "Estimated 10:58",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -242829,8 +242829,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798167588,
-                "local": 1798196388
+                "utc": 1798167507,
+                "local": 1798196307
               }
             }
           },
@@ -242933,10 +242933,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798167588
+              "arrival": 1798167507
             },
             "other": {
-              "eta": 1798167588,
+              "eta": 1798167507,
               "duration": null
             }
           }
@@ -243396,7 +243396,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:11",
+            "text": "Estimated 11:08",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -243408,8 +243408,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798168282,
-                "local": 1798197082
+                "utc": 1798168111,
+                "local": 1798196911
               }
             }
           },
@@ -243512,10 +243512,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798168282
+              "arrival": 1798168111
             },
             "other": {
-              "eta": 1798168282,
+              "eta": 1798168111,
               "duration": null
             }
           }
@@ -243684,7 +243684,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:28",
+            "text": "Estimated 11:25",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -243696,8 +243696,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169294,
-                "local": 1798198094
+                "utc": 1798169120,
+                "local": 1798197920
               }
             }
           },
@@ -243800,10 +243800,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169294
+              "arrival": 1798169120
             },
             "other": {
-              "eta": 1798169294,
+              "eta": 1798169120,
               "duration": null
             }
           }
@@ -244118,7 +244118,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:51",
+            "text": "Estimated 11:50",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -244130,8 +244130,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798170687,
-                "local": 1798199487
+                "utc": 1798170620,
+                "local": 1798199420
               }
             }
           },
@@ -244234,10 +244234,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798170687
+              "arrival": 1798170620
             },
             "other": {
-              "eta": 1798170687,
+              "eta": 1798170620,
               "duration": null
             }
           }
@@ -244264,7 +244264,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:19",
+            "text": "Estimated 11:16",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -244276,8 +244276,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798168743,
-                "local": 1798197543
+                "utc": 1798168571,
+                "local": 1798197371
               }
             }
           },
@@ -244380,10 +244380,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798168743
+              "arrival": 1798168571
             },
             "other": {
-              "eta": 1798168743,
+              "eta": 1798168571,
               "duration": null
             }
           }
@@ -244409,7 +244409,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:23",
+            "text": "Estimated 11:25",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -244421,8 +244421,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169034,
-                "local": 1798197834
+                "utc": 1798169117,
+                "local": 1798197917
               }
             }
           },
@@ -244525,10 +244525,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169034
+              "arrival": 1798169117
             },
             "other": {
-              "eta": 1798169034,
+              "eta": 1798169117,
               "duration": null
             }
           }
@@ -244700,7 +244700,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:23",
+            "text": "Estimated 11:25",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -244712,8 +244712,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169039,
-                "local": 1798197839
+                "utc": 1798169123,
+                "local": 1798197923
               }
             }
           },
@@ -244816,10 +244816,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169039
+              "arrival": 1798169123
             },
             "other": {
-              "eta": 1798169039,
+              "eta": 1798169123,
               "duration": null
             }
           }
@@ -244843,7 +244843,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:14",
+            "text": "Estimated 11:12",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -244855,8 +244855,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798168447,
-                "local": 1798197247
+                "utc": 1798168344,
+                "local": 1798197144
               }
             }
           },
@@ -244959,10 +244959,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798168447
+              "arrival": 1798168344
             },
             "other": {
-              "eta": 1798168447,
+              "eta": 1798168344,
               "duration": null
             }
           }
@@ -245279,7 +245279,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:25",
+            "text": "Estimated 11:26",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -245291,8 +245291,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169136,
-                "local": 1798197936
+                "utc": 1798169207,
+                "local": 1798198007
               }
             }
           },
@@ -245395,10 +245395,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169136
+              "arrival": 1798169207
             },
             "other": {
-              "eta": 1798169136,
+              "eta": 1798169207,
               "duration": null
             }
           }
@@ -245565,7 +245565,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:31",
+            "text": "Estimated 11:30",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -245577,8 +245577,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169486,
-                "local": 1798198286
+                "utc": 1798169409,
+                "local": 1798198209
               }
             }
           },
@@ -245681,10 +245681,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169486
+              "arrival": 1798169409
             },
             "other": {
-              "eta": 1798169486,
+              "eta": 1798169409,
               "duration": null
             }
           }
@@ -246291,7 +246291,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:43",
+            "text": "Estimated 11:41",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -246303,8 +246303,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798170183,
-                "local": 1798198983
+                "utc": 1798170085,
+                "local": 1798198885
               }
             }
           },
@@ -246407,10 +246407,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798170183
+              "arrival": 1798170085
             },
             "other": {
-              "eta": 1798170183,
+              "eta": 1798170085,
               "duration": null
             }
           }
@@ -247006,7 +247006,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:28",
+            "text": "Estimated 11:29",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -247018,8 +247018,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798169305,
-                "local": 1798198105
+                "utc": 1798169369,
+                "local": 1798198169
               }
             }
           },
@@ -247122,10 +247122,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798169305
+              "arrival": 1798169369
             },
             "other": {
-              "eta": 1798169305,
+              "eta": 1798169369,
               "duration": null
             }
           }
@@ -247721,20 +247721,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 12:25",
-            "icon": "green",
+            "text": "Delayed 12:26",
+            "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "delayed",
                 "type": "arrival",
-                "color": "green",
+                "color": "yellow",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798172704,
-                "local": 1798201504
+                "utc": 1798172777,
+                "local": 1798201577
               }
             }
           },
@@ -247837,10 +247837,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798172704
+              "arrival": 1798172777
             },
             "other": {
-              "eta": 1798172704,
+              "eta": 1798172777,
               "duration": null
             }
           }
@@ -248293,7 +248293,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:58",
+            "text": "Estimated 11:59",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -248305,8 +248305,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798171111,
-                "local": 1798199911
+                "utc": 1798171190,
+                "local": 1798199990
               }
             }
           },
@@ -248409,10 +248409,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798171111
+              "arrival": 1798171190
             },
             "other": {
-              "eta": 1798171111,
+              "eta": 1798171190,
               "duration": null
             }
           }
@@ -249008,7 +249008,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 11:55",
+            "text": "Estimated 11:54",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -249020,8 +249020,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798170951,
-                "local": 1798199751
+                "utc": 1798170883,
+                "local": 1798199683
               }
             }
           },
@@ -249124,10 +249124,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798170951
+              "arrival": 1798170883
             },
             "other": {
-              "eta": 1798170951,
+              "eta": 1798170883,
               "duration": null
             }
           }
@@ -249151,7 +249151,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 12:08",
+            "text": "Estimated 12:07",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -249163,8 +249163,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798171695,
-                "local": 1798200495
+                "utc": 1798171621,
+                "local": 1798200421
               }
             }
           },
@@ -249267,10 +249267,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798171695
+              "arrival": 1798171621
             },
             "other": {
-              "eta": 1798171695,
+              "eta": 1798171621,
               "duration": null
             }
           }
@@ -249981,7 +249981,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798167240,
+              "departure": 1798167360,
               "arrival": null
             },
             "other": {
@@ -250839,7 +250839,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798166640,
+              "departure": 1798166580,
               "arrival": null
             },
             "other": {
@@ -250867,7 +250867,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 12:22",
+            "text": "Estimated 12:24",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -250879,8 +250879,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798172545,
-                "local": 1798201345
+                "utc": 1798172667,
+                "local": 1798201467
               }
             }
           },
@@ -250983,10 +250983,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798172545
+              "arrival": 1798172667
             },
             "other": {
-              "eta": 1798172545,
+              "eta": 1798172667,
               "duration": null
             }
           }
@@ -251009,7 +251009,7 @@
             "codeshare": null
           },
           "status": {
-            "live": false,
+            "live": true,
             "text": "Scheduled",
             "icon": null,
             "estimated": null,
@@ -251411,7 +251411,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798172520,
+              "departure": 1798173240,
               "arrival": null
             },
             "other": {
@@ -251439,7 +251439,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 12:38",
+            "text": "Estimated 12:41",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -251451,8 +251451,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798173530,
-                "local": 1798202330
+                "utc": 1798173661,
+                "local": 1798202461
               }
             }
           },
@@ -251555,10 +251555,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798173530
+              "arrival": 1798173661
             },
             "other": {
-              "eta": 1798173530,
+              "eta": 1798173661,
               "duration": null
             }
           }
@@ -251943,7 +251943,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798166640,
+              "departure": 1798166280,
               "arrival": null
             },
             "other": {
@@ -252086,7 +252086,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798167960,
+              "departure": 1798168080,
               "arrival": null
             },
             "other": {
@@ -253106,7 +253106,7 @@
           },
           "status": {
             "live": true,
-            "text": "Delayed 14:20",
+            "text": "Delayed 14:15",
             "icon": "red",
             "estimated": null,
             "ambiguous": false,
@@ -253118,8 +253118,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798179648,
-                "local": 1798208448
+                "utc": 1798179309,
+                "local": 1798208109
               }
             }
           },
@@ -253222,10 +253222,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798179648
+              "arrival": 1798179309
             },
             "other": {
-              "eta": 1798179648,
+              "eta": 1798179309,
               "duration": null
             }
           }
@@ -253665,7 +253665,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:00",
+            "text": "Estimated 13:02",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -253677,8 +253677,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798174839,
-                "local": 1798203639
+                "utc": 1798174926,
+                "local": 1798203726
               }
             }
           },
@@ -253781,10 +253781,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798174839
+              "arrival": 1798174926
             },
             "other": {
-              "eta": 1798174839,
+              "eta": 1798174926,
               "duration": null
             }
           }
@@ -254195,7 +254195,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798166220,
+              "departure": 1798165620,
               "arrival": null
             },
             "other": {
@@ -254320,7 +254320,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798167480,
+              "departure": 1798167720,
               "arrival": null
             },
             "other": {
@@ -254748,7 +254748,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:39",
+            "text": "Estimated 13:42",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -254760,8 +254760,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798177183,
-                "local": 1798205983
+                "utc": 1798177321,
+                "local": 1798206121
               }
             }
           },
@@ -254864,10 +254864,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798177183
+              "arrival": 1798177321
             },
             "other": {
-              "eta": 1798177183,
+              "eta": 1798177321,
               "duration": null
             }
           }
@@ -255134,7 +255134,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798168440,
+              "departure": 1798168920,
               "arrival": null
             },
             "other": {
@@ -255433,7 +255433,7 @@
           },
           "status": {
             "live": true,
-            "text": "Delayed 13:55",
+            "text": "Delayed 13:53",
             "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
@@ -255445,8 +255445,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798178132,
-                "local": 1798206932
+                "utc": 1798178030,
+                "local": 1798206830
               }
             }
           },
@@ -255549,10 +255549,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798178132
+              "arrival": 1798178030
             },
             "other": {
-              "eta": 1798178132,
+              "eta": 1798178030,
               "duration": null
             }
           }
@@ -256525,7 +256525,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:49",
+            "text": "Estimated 13:51",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -256537,8 +256537,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798177757,
-                "local": 1798206557
+                "utc": 1798177865,
+                "local": 1798206665
               }
             }
           },
@@ -256641,10 +256641,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798177757
+              "arrival": 1798177865
             },
             "other": {
-              "eta": 1798177757,
+              "eta": 1798177865,
               "duration": null
             }
           }
@@ -257778,7 +257778,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:32",
+            "text": "Estimated 13:31",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -257790,8 +257790,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798176758,
-                "local": 1798205558
+                "utc": 1798176678,
+                "local": 1798205478
               }
             }
           },
@@ -257894,10 +257894,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798176758
+              "arrival": 1798176678
             },
             "other": {
-              "eta": 1798176758,
+              "eta": 1798176678,
               "duration": null
             }
           }
@@ -258145,7 +258145,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798169700,
+              "departure": 1798169760,
               "arrival": null
             },
             "other": {
@@ -258318,7 +258318,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:16",
+            "text": "Estimated 13:17",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -258330,8 +258330,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798175797,
-                "local": 1798204597
+                "utc": 1798175879,
+                "local": 1798204679
               }
             }
           },
@@ -258434,10 +258434,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798175797
+              "arrival": 1798175879
             },
             "other": {
-              "eta": 1798175797,
+              "eta": 1798175879,
               "duration": null
             }
           }
@@ -258604,7 +258604,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 13:34",
+            "text": "Estimated 13:36",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -258616,8 +258616,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798176889,
-                "local": 1798205689
+                "utc": 1798176969,
+                "local": 1798205769
               }
             }
           },
@@ -258720,10 +258720,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798176889
+              "arrival": 1798176969
             },
             "other": {
-              "eta": 1798176889,
+              "eta": 1798176969,
               "duration": null
             }
           }
@@ -260963,20 +260963,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 14:40",
-            "icon": "green",
+            "text": "Delayed 14:42",
+            "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "delayed",
                 "type": "arrival",
-                "color": "green",
+                "color": "yellow",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798180859,
-                "local": 1798209659
+                "utc": 1798180971,
+                "local": 1798209771
               }
             }
           },
@@ -261079,10 +261079,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798180859
+              "arrival": 1798180971
             },
             "other": {
-              "eta": 1798180859,
+              "eta": 1798180971,
               "duration": null
             }
           }
@@ -262805,7 +262805,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 14:30",
+            "text": "Estimated 14:28",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -262817,8 +262817,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798180248,
-                "local": 1798209048
+                "utc": 1798180112,
+                "local": 1798208912
               }
             }
           },
@@ -262921,10 +262921,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798180248
+              "arrival": 1798180112
             },
             "other": {
-              "eta": 1798180248,
+              "eta": 1798180112,
               "duration": null
             }
           }
@@ -264524,7 +264524,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 14:51",
+            "text": "Estimated 14:54",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -264536,8 +264536,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798181519,
-                "local": 1798210319
+                "utc": 1798181640,
+                "local": 1798210440
               }
             }
           },
@@ -264640,10 +264640,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798181519
+              "arrival": 1798181640
             },
             "other": {
-              "eta": 1798181519,
+              "eta": 1798181640,
               "duration": null
             }
           }
@@ -264810,7 +264810,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 14:06",
+            "text": "Estimated 14:08",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -264822,8 +264822,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798178817,
-                "local": 1798207617
+                "utc": 1798178895,
+                "local": 1798207695
               }
             }
           },
@@ -264926,10 +264926,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798178817
+              "arrival": 1798178895
             },
             "other": {
-              "eta": 1798178817,
+              "eta": 1798178895,
               "duration": null
             }
           }
@@ -265648,7 +265648,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 14:35",
+            "text": "Estimated 14:26",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -265660,8 +265660,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798180529,
-                "local": 1798209329
+                "utc": 1798180005,
+                "local": 1798208805
               }
             }
           },
@@ -265764,10 +265764,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798180529
+              "arrival": 1798180005
             },
             "other": {
-              "eta": 1798180529,
+              "eta": 1798180005,
               "duration": null
             }
           }
@@ -271275,7 +271275,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 15:26",
+            "text": "Estimated 15:29",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -271287,8 +271287,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798183592,
-                "local": 1798212392
+                "utc": 1798183767,
+                "local": 1798212567
               }
             }
           },
@@ -271391,10 +271391,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798183592
+              "arrival": 1798183767
             },
             "other": {
-              "eta": 1798183592,
+              "eta": 1798183767,
               "duration": null
             }
           }
@@ -273380,7 +273380,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 16:22",
+            "text": "Estimated 16:24",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -273392,8 +273392,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798186920,
-                "local": 1798215720
+                "utc": 1798187073,
+                "local": 1798215873
               }
             }
           },
@@ -273496,10 +273496,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798186920
+              "arrival": 1798187073
             },
             "other": {
-              "eta": 1798186920,
+              "eta": 1798187073,
               "duration": null
             }
           }
@@ -277442,7 +277442,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798179900,
+              "departure": 1798180320,
               "arrival": null
             },
             "other": {
@@ -277613,7 +277613,7 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 17:14",
+            "text": "Estimated 17:16",
             "icon": "green",
             "estimated": null,
             "ambiguous": false,
@@ -277625,8 +277625,8 @@
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798190092,
-                "local": 1798218892
+                "utc": 1798190185,
+                "local": 1798218985
               }
             }
           },
@@ -277729,10 +277729,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798190092
+              "arrival": 1798190185
             },
             "other": {
-              "eta": 1798190092,
+              "eta": 1798190185,
               "duration": null
             }
           }
@@ -289174,7 +289174,7 @@
               "arrival": null
             },
             "estimated": {
-              "departure": 1798178700,
+              "departure": 1798179300,
               "arrival": null
             },
             "other": {
@@ -292331,20 +292331,20 @@
           },
           "status": {
             "live": true,
-            "text": "Estimated 19:53",
-            "icon": "green",
+            "text": "Delayed 19:55",
+            "icon": "yellow",
             "estimated": null,
             "ambiguous": false,
             "generic": {
               "status": {
-                "text": "estimated",
+                "text": "delayed",
                 "type": "arrival",
-                "color": "green",
+                "color": "yellow",
                 "diverted": null
               },
               "eventTime": {
-                "utc": 1798199634,
-                "local": 1798228434
+                "utc": 1798199742,
+                "local": 1798228542
               }
             }
           },
@@ -292447,10 +292447,10 @@
             },
             "estimated": {
               "departure": null,
-              "arrival": 1798199634
+              "arrival": 1798199742
             },
             "other": {
-              "eta": 1798199634,
+              "eta": 1798199742,
               "duration": null
             }
           }
@@ -310315,7 +310315,7 @@
               "info": {
                 "terminal": "2",
                 "baggage": null,
-                "gate": null
+                "gate": "5"
               },
               "name": "Nha Trang Cam Ranh International Airport",
               "position": {
