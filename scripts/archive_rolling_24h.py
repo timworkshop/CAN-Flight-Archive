@@ -52,6 +52,49 @@ def record_key(flight: dict) -> str:
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def nested(value: dict, *keys):
+    for key in keys:
+        if not isinstance(value, dict):
+            return None
+        value = value.get(key)
+    return value
+
+
+def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str) -> dict:
+    """Compact searchable fields; full original fields remain in the gzip capture."""
+    ident = nested(flight, "flight", "identification") or {}
+    airline = flight.get("airline") or {}
+    flight_info = flight.get("flight") or {}
+    airport = nested(flight_info, "airport", "origin") or nested(flight, "airport", "origin") or {}
+    aircraft = flight.get("aircraft") or {}
+    model = aircraft.get("model") or {}
+    scheduled = nested(flight, "time", "scheduled", "arrival")
+    if scheduled is None:
+        scheduled = nested(flight, "flight", "time", "scheduled", "arrival")
+    estimated = nested(flight, "time", "estimated", "arrival")
+    if estimated is None:
+        estimated = nested(flight, "flight", "time", "estimated", "arrival")
+    return {
+        "fr24_id": flight.get("id") or ident.get("id"),
+        "flight_number": nested(ident, "number", "default"),
+        "callsign": ident.get("callsign") or flight.get("callsign"),
+        "airline_name": airline.get("name"),
+        "airline_iata": nested(airline, "code", "iata"),
+        "airline_icao": nested(airline, "code", "icao"),
+        "origin_iata": nested(airport, "code", "iata"),
+        "origin_icao": nested(airport, "code", "icao"),
+        "aircraft_model": model.get("text") or model.get("code"),
+        "registration": aircraft.get("registration"),
+        "status": nested(flight, "status", "text") or nested(flight, "status", "generic", "status", "text"),
+        "scheduled_arrival_unix": scheduled,
+        "estimated_arrival_unix": estimated,
+        "actual_arrival_unix": actual_arrival(flight),
+        "source_page": page,
+        "source_capture": raw_reference,
+        "last_seen_at": capture,
+    }
+
+
 def validate_collection(collection: dict) -> None:
     if collection.get("airport") != "CAN" or collection.get("mode") != "arrivals":
         raise ValueError("Collection is not a CAN arrivals response")
@@ -155,7 +198,7 @@ def archive_collection(
         flight = item["flight"]
         arrival_ts = int(item["actual_arrival_unix"])
         arrival_day = dt.datetime.fromtimestamp(arrival_ts, TZ).strftime("%Y-%m-%d")
-        grouped.setdefault(arrival_day, []).append((flight, arrival_ts))
+        grouped.setdefault(arrival_day, []).append((flight, arrival_ts, int(item["page"])))
 
     touched_dates = set(grouped)
     inserted = 0
@@ -173,16 +216,14 @@ def archive_collection(
                 "records": {},
             }
         records = daily.setdefault("records", {})
-        for flight, arrival_ts in items:
+        for flight, arrival_ts, page in items:
             key = record_key(flight)
             previous = records.get(key)
             entry = {
                 "record_key": key,
                 "actual_arrival_unix": arrival_ts,
+                **normalized_arrival(flight, page, collection["captured_at"], raw_reference),
                 "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
-                "last_seen_at": collection["captured_at"],
-                "source_capture": raw_reference,
-                "flight": flight,
             }
             if previous:
                 updated += 1
