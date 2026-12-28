@@ -59,7 +59,8 @@ jobs:
                       except: delay = min(60,2**attempt)
                       print(f"RETRY timestamp={timestamp} page={page} status={r.status_code} wait={delay}s",flush=True)
                       time.sleep(delay); continue
-                  r.raise_for_status()
+                  if r.status_code >= 400:
+                      raise RuntimeError(f\"FR24 HTTP {r.status_code} timestamp={timestamp} page={page}; response={r.text[:1200]}\")
                   p = r.json()
                   sc = schedule(p)
                   if not isinstance(sc.get("data"),list): raise RuntimeError(f"Missing data list page={page}")
