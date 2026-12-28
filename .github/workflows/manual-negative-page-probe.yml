@@ -1,0 +1,73 @@
+name: Manual FR24 negative-page probe
+
+on:
+  push:
+    paths:
+      - ".github/workflows/manual-negative-page-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test page -1 and -2 with one shared timestamp
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          import requests
+          from urllib.parse import urlencode
+
+          base = "https://api.flightradar24.com/common/v1/airport.json"
+          timestamp = int(time.time())
+          headers = {
+              "Accept": "application/json",
+              "User-Agent": "CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)",
+          }
+          results = []
+          for page in (-1, -2):
+              params = [
+                  ("code", "can"),
+                  ("plugin[]", "schedule"),
+                  ("plugin-setting[schedule][mode]", "arrivals"),
+                  ("plugin-setting[schedule][timestamp]", str(timestamp)),
+                  ("page", str(page)),
+                  ("limit", "100"),
+              ]
+              url = base + "?" + urlencode(params)
+              response = requests.get(url, headers=headers, timeout=(20, 60))
+              result = {
+                  "requested_page": page,
+                  "timestamp": timestamp,
+                  "http_status": response.status_code,
+                  "url": response.url,
+              }
+              response.raise_for_status()
+              payload = response.json()
+              arrivals = payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
+              data = arrivals.get("data") or []
+              result.update({
+                  "returned_page": arrivals.get("page"),
+                  "item": arrivals.get("item"),
+                  "data_count": len(data),
+              })
+              def brief(row):
+                  flight = row.get("flight") or {}
+                  ident = flight.get("identification") or {}
+                  number = ident.get("number") or {}
+                  times = flight.get("time") or {}
+                  scheduled = times.get("scheduled") or {}
+                  return {
+                      "id": row.get("id"),
+                      "flight_number": number.get("default"),
+                      "scheduled_arrival": scheduled.get("arrival"),
+                  }
+              result["first_record"] = brief(data[0]) if data else None
+              result["last_record"] = brief(data[-1]) if data else None
+              results.append(result)
+              time.sleep(0.4)
+          print("NEGATIVE_PAGE_PROBE=" + json.dumps(results, ensure_ascii=False))
+          PY
