@@ -1,0 +1,113 @@
+name: FR24 rolling 24-hour durable archive (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fr24-rolling-24h-durable-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out workflow repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: workflow
+
+      - name: Check out tested collector and archive scripts
+        uses: actions/checkout@v4
+        with:
+          ref: prototype/rolling-24h-archive
+          path: prototype-src
+
+      - name: Check out persistent arrival index branch
+        uses: actions/checkout@v4
+        with:
+          ref: rolling-24h-arrival-archive
+          path: archive-store
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install collector dependency
+        run: python -m pip install requests
+
+      - name: Run collector and archive unit tests
+        working-directory: prototype-src
+        run: python -m unittest tests.test_collect_rolling_24h tests.test_archive_rolling_24h -v
+
+      - name: Collect the previous 24 hours from FR24
+        working-directory: prototype-src
+        run: |
+          python scripts/collect_rolling_24h.py \
+            --output ../rolling-24h-output/collection.json
+
+      - name: Validate and build durable archive files
+        working-directory: prototype-src
+        run: |
+          python scripts/archive_rolling_24h.py \
+            --input ../rolling-24h-output/collection.json \
+            --archive-root ../archive-store/rolling-archive \
+            --raw-output-dir ../rolling-24h-output/raw
+
+      - name: Publish compressed raw snapshot to monthly GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.archive-meta.outputs.release_tag }}
+          name: FR24 raw arrivals — ${{ steps.archive-meta.outputs.release_month }}
+          body: |
+            Automatically archived, complete raw FR24 CAN arrivals API capture.
+            Timezone: Asia/Shanghai. Each asset is a gzip-compressed JSON snapshot.
+          files: rolling-24h-output/raw/*.json.gz
+          fail_on_unmatched_files: true
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read release metadata
+        id: archive-meta
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          p = pathlib.Path("archive-store/rolling-archive/manifest.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          print("release_tag=" + data["raw_release_tag"])
+          print("release_month=" + data["raw_release_tag"].removeprefix("fr24-raw-"))
+          PY
+
+      - name: Commit compact arrival index and manifest
+        working-directory: archive-store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rolling-archive/arrivals rolling-archive/manifest.json
+          if git diff --cached --quiet; then
+            echo "No arrival-index changes to commit."
+          else
+            git commit -m "Archive CAN arrivals through $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push origin HEAD:rolling-24h-arrival-archive
+          fi
+
+      - name: Upload diagnostic collection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr24-rolling-24h-durable-run
+          path: |
+            rolling-24h-output/collection.json
+            rolling-24h-output/raw/*.json.gz
+            archive-store/rolling-archive/manifest.json
+          if-no-files-found: error
+          retention-days: 14
