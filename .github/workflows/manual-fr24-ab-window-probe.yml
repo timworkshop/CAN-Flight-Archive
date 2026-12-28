@@ -1,4 +1,4 @@
-name: Manual FR24 timestamp boundary probe
+name: Manual FR24 timestamp boundary refinement
 
 on:
   push:
@@ -18,27 +18,29 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Probe timestamp boundary
+      - name: Refine historical timestamp boundary
         run: |
           cat > probe.py <<'PY'
-          import requests, json, datetime
+          import requests, json, datetime, time
           from urllib.parse import urlencode
-
           base = "https://api.flightradar24.com/common/v1/airport.json"
           anchor = 1798347723
-          candidates = [anchor, anchor-6*3600, anchor-12*3600, anchor-18*3600, anchor-24*3600]
+          candidates = [anchor-h*3600 for h in (7,8,9,10,11)]
           headers = {"Accept":"application/json","User-Agent":"CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)"}
           s = requests.Session()
           for ts in candidates:
               params = [("code","can"),("plugin[]","schedule"),("plugin-setting[schedule][mode]","arrivals"),("plugin-setting[schedule][timestamp]",str(ts)),("page","1"),("limit","100")]
-              url = base + "?" + urlencode(params)
               try:
-                  r = s.get(url,headers=headers,timeout=(20,60))
-                  print(json.dumps({"timestamp":ts,"beijing":datetime.datetime.fromtimestamp(ts,datetime.timezone(datetime.timedelta(hours=8))).isoformat(),"http_status":r.status_code,"response_excerpt":r.text[:500]},ensure_ascii=False),flush=True)
-                  if r.status_code == 200:
-                      data=r.json()["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
-                      print(json.dumps({"timestamp":ts,"page_total":data.get("page",{}).get("total"),"item_total":data.get("item",{}).get("total"),"first_page_records":len(data.get("data",[]))},ensure_ascii=False),flush=True)
+                  r=s.get(base+"?"+urlencode(params),headers=headers,timeout=(20,60))
+                  result={"timestamp":ts,"beijing":datetime.datetime.fromtimestamp(ts,datetime.timezone(datetime.timedelta(hours=8))).isoformat(),"http_status":r.status_code}
+                  if r.status_code==200:
+                      d=r.json()["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
+                      result.update({"page_total":d.get("page",{}).get("total"),"item_total":d.get("item",{}).get("total"),"first_page_records":len(d.get("data",[]))})
+                  else:
+                      result["error"]=r.text[:350]
+                  print(json.dumps(result,ensure_ascii=False),flush=True)
               except Exception as e:
                   print(json.dumps({"timestamp":ts,"exception":str(e)},ensure_ascii=False),flush=True)
+              time.sleep(0.5)
           PY
           python probe.py
