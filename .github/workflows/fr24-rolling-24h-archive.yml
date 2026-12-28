@@ -60,6 +60,18 @@ jobs:
             --archive-root ../archive-store/rolling-archive \
             --raw-output-dir ../rolling-24h-output/raw
 
+      - name: Read release metadata
+        id: archive-meta
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          p = pathlib.Path("archive-store/rolling-archive/manifest.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          print("release_tag=" + data["raw_release_tag"])
+          print("release_month=" + data["raw_release_tag"].removeprefix("fr24-raw-"))
+          PY
+
       - name: Publish compressed raw snapshot to monthly GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -73,18 +85,6 @@ jobs:
           overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Read release metadata
-        id: archive-meta
-        shell: bash
-        run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, pathlib
-          p = pathlib.Path("archive-store/rolling-archive/manifest.json")
-          data = json.loads(p.read_text(encoding="utf-8"))
-          print("release_tag=" + data["raw_release_tag"])
-          print("release_month=" + data["raw_release_tag"].removeprefix("fr24-raw-"))
-          PY
 
       - name: Commit compact arrival index and manifest
         working-directory: archive-store
