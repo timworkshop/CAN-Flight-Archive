@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install requests
@@ -58,8 +58,17 @@ jobs:
                       ("limit", "100"),
                   ]
                   url = BASE + "?" + urlencode(params)
-                  response = session.get(url, headers=headers, timeout=(20, 60))
-                  response.raise_for_status()
+                  response = None
+                  for attempt in range(1, 5):
+                      try:
+                          response = session.get(url, headers=headers, timeout=(20, 120))
+                          response.raise_for_status()
+                          break
+                      except requests.RequestException as exc:
+                          print(f"{label}: page {page}, attempt {attempt}/4 failed: {exc}", flush=True)
+                          if attempt == 4:
+                              raise
+                          time.sleep(attempt * 5)
                   payload = response.json()
                   schedule = payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
                   page_info = schedule.get("page") or {}
@@ -73,6 +82,10 @@ jobs:
                       raise RuntimeError(f"{label}: page.total changed {page_total}->{total} on page {page}")
                   item_totals.append((schedule.get("item") or {}).get("total"))
                   pages.append(payload)
+                  (OUT / f"{label}.partial.json").write_text(
+                      json.dumps({"label": label, "timestamp": stamp, "pages_fetched": len(pages), "raw_pages": pages}, ensure_ascii=False),
+                      encoding="utf-8"
+                  )
                   print(f"{label}: page {page}/{page_total}, rows={len(schedule.get('data') or [])}, HTTP={response.status_code}", flush=True)
                   if page >= page_total:
                       break
@@ -130,7 +143,8 @@ jobs:
           (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
           print("FINAL_SUMMARY=" + json.dumps(summary, ensure_ascii=False), flush=True)
           PY
-      - name: Upload complete raw responses
+      - name: Upload complete or partial raw responses
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: fr24-future-upper-bound-probe
