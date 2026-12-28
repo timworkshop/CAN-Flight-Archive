@@ -1,0 +1,273 @@
+name: Manual FR24 cross-window comparison probe
+
+on:
+  push:
+    paths:
+      - "probe-trigger.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: pip install requests
+      - name: Fetch and compare A/B windows
+        run: |
+          cat > probe.py <<'PY'
+          import json, time, datetime, pathlib, collections
+          from urllib.parse import urlencode
+          import requests
+
+          BASE = "https://api.flightradar24.com/common/v1/airport.json"
+          WINDOWS = {"A": 1798347723, "B": 1798261323}
+          OUT = pathlib.Path("probe-output")
+          OUT.mkdir(exist_ok=True)
+          S = requests.Session()
+          HEADERS = {
+              "Accept": "application/json",
+              "User-Agent": "CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)"
+          }
+
+          def schedule(payload):
+              return payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
+
+          def get_page(timestamp, page):
+              params = [
+                  ("code","can"), ("plugin[]","schedule"),
+                  ("plugin-setting[schedule][mode]","arrivals"),
+                  ("plugin-setting[schedule][timestamp]",str(timestamp)),
+                  ("page",str(page)), ("limit","100")
+              ]
+              url = BASE + "?" + urlencode(params)
+              for attempt in range(1,6):
+                  r = S.get(url, headers=HEADERS, timeout=(20,60))
+                  if r.status_code == 403:
+                      raise RuntimeError(f"FR24 HTTP 403 window timestamp={timestamp} page={page}; {r.text[:300]}")
+                  if r.status_code == 429 or r.status_code in (500,502,503,504):
+                      if attempt == 5: r.raise_for_status()
+                      try: delay = min(120,max(1,int(r.headers.get("Retry-After",""))))
+                      except: delay = min(60,2**attempt)
+                      print(f"RETRY timestamp={timestamp} page={page} status={r.status_code} wait={delay}s",flush=True)
+                      time.sleep(delay); continue
+                  r.raise_for_status()
+                  p = r.json()
+                  sc = schedule(p)
+                  if not isinstance(sc.get("data"),list): raise RuntimeError(f"Missing data list page={page}")
+                  return p
+              raise RuntimeError("retry exhaustion")
+
+          all_windows = {}
+          for label, timestamp in WINDOWS.items():
+              started = time.monotonic()
+              first_payload = get_page(timestamp,1)
+              first = schedule(first_payload)
+              page_total = int((first.get("page") or {}).get("total") or 1)
+              initial_item_total = (first.get("item") or {}).get("total")
+              payloads = [first_payload]
+              metadata_changes = []
+              for page in range(2,page_total+1):
+                  time.sleep(0.4)
+                  payload = get_page(timestamp,page)
+                  sc = schedule(payload)
+                  pi = sc.get("page") or {}
+                  current = int(pi.get("current") or 0)
+                  total = int(pi.get("total") or 0)
+                  if current != page: raise RuntimeError(f"{label}: requested page {page}, API returned {current}")
+                  if total != page_total: raise RuntimeError(f"{label}: page.total changed {page_total}->{total} at page {page}")
+                  item_total = (sc.get("item") or {}).get("total")
+                  if item_total != initial_item_total:
+                      metadata_changes.append({"page":page,"item_total":item_total})
+                  payloads.append(payload)
+              records = []
+              for page_no,payload in enumerate(payloads,1):
+                  for item in schedule(payload)["data"]:
+                      records.append({"page":page_no,"item":item})
+              raw = {
+                  "window":label,"timestamp":timestamp,
+                  "timestamp_utc":datetime.datetime.fromtimestamp(timestamp,datetime.timezone.utc).isoformat(),
+                  "timestamp_beijing":datetime.datetime.fromtimestamp(timestamp,datetime.timezone(datetime.timedelta(hours=8))).isoformat(),
+                  "page_total":page_total,"item_total_initial":initial_item_total,
+                  "item_total_final":(schedule(payloads[-1]).get("item") or {}).get("total"),
+                  "metadata_changes":metadata_changes,
+                  "pages_fetched":len(payloads),
+                  "raw_records":len(records),
+                  "unique_records_by_fr24_or_fallback":None,
+                  "elapsed_seconds":round(time.monotonic()-started,3),
+                  "pages":[{"requested_page":i+1,"returned_current":(schedule(p).get("page") or {}).get("current"),
+                            "page_total":(schedule(p).get("page") or {}).get("total"),
+                            "item_total":(schedule(p).get("item") or {}).get("total"),
+                            "count":len(schedule(p)["data"])} for i,p in enumerate(payloads)],
+                  "records":records
+              }
+              (OUT/f"{label}.json").write_text(json.dumps(raw,ensure_ascii=False,indent=2),encoding="utf-8")
+              all_windows[label]=raw
+              print(f"{label}: pages={page_total}, records={len(records)}, item_total={initial_item_total}, elapsed={raw['elapsed_seconds']}s",flush=True)
+
+          def nested(obj,*keys):
+              for k in keys:
+                  if not isinstance(obj,dict): return None
+                  obj=obj.get(k)
+              return obj
+
+          def fields(rec):
+              item=rec["item"]
+              flight=item.get("flight") or {}
+              ident=nested(flight,"identification","number","default") or item.get("callsign") or item.get("flight_number")
+              stable_id=item.get("id") or nested(flight,"identification","id")
+              origin=(nested(flight,"airport","origin","code","iata")
+                      or nested(item,"airport","origin","code","iata") or "")
+              airline=(nested(item,"airline","iata") or nested(item,"airline","name") or "")
+              sched=nested(item,"time","scheduled","arrival")
+              if sched is None: sched=nested(flight,"time","scheduled","arrival")
+              try: sched=int(sched) if sched is not None else None
+              except: sched=None
+              return {"id":str(stable_id) if stable_id else None,
+                      "flight_number":str(ident or "").strip(),
+                      "origin":str(origin or "").strip().upper(),
+                      "airline":str(airline or "").strip(),
+                      "scheduled_arrival":sched}
+
+          def index_window(raw):
+              by_id=collections.defaultdict(list)
+              by_route=collections.defaultdict(list)
+              no_identity=0
+              for rec in raw["records"]:
+                  f=fields(rec)
+                  if f["id"]:
+                      by_id[f["id"]].append(f)
+                  elif f["flight_number"]:
+                      key=(f["flight_number"],f["origin"],f["airline"])
+                      by_route[key].append(f)
+                  else:
+                      no_identity+=1
+              return by_id,by_route,no_identity
+
+          a_id,a_route,a_noid=index_window(all_windows["A"])
+          b_id,b_route,b_noid=index_window(all_windows["B"])
+          common_ids=set(a_id)&set(b_id)
+          only_a_ids=set(a_id)-set(b_id)
+          only_b_ids=set(b_id)-set(a_id)
+          id_matches=[]
+          id_changed=0
+          for k in common_ids:
+              for x,y in zip(a_id[k],b_id[k]):
+                  dx=x["scheduled_arrival"]; dy=y["scheduled_arrival"]
+                  if dx is not None and dy is not None and dx!=dy: id_changed+=1
+                  id_matches.append({"id":k,"A":x,"B":y,"delta_seconds":(dx-dy) if dx is not None and dy is not None else None})
+
+          # Fallback matching for records lacking a stable FR24 ID. Pair same flight
+          # number + origin + airline by nearest scheduled time; tolerate large shifts
+          # up to 18h, while retaining unmatched items for audit.
+          fallback_matches=[]
+          fallback_only_a=[]
+          fallback_only_b=[]
+          fallback_changed=0
+          for key in sorted(set(a_route)|set(b_route)):
+              aa=sorted(a_route.get(key,[]),key=lambda x:(x["scheduled_arrival"] is None,x["scheduled_arrival"] or 0))
+              bb=sorted(b_route.get(key,[]),key=lambda x:(x["scheduled_arrival"] is None,x["scheduled_arrival"] or 0))
+              used=set()
+              for x in aa:
+                  candidates=[(abs(x["scheduled_arrival"]-y["scheduled_arrival"]),j,y)
+                              for j,y in enumerate(bb) if j not in used
+                              and x["scheduled_arrival"] is not None and y["scheduled_arrival"] is not None]
+                  if candidates:
+                      delta,j,y=min(candidates,key=lambda z:z[0])
+                      if delta<=18*3600:
+                          used.add(j)
+                          if delta: fallback_changed+=1
+                          fallback_matches.append({"key":key,"A":x,"B":y,"delta_seconds":x["scheduled_arrival"]-y["scheduled_arrival"]})
+                      else: fallback_only_a.append({"key":key,"record":x})
+                  else: fallback_only_a.append({"key":key,"record":x})
+              fallback_only_b.extend({"key":key,"record":y} for j,y in enumerate(bb) if j not in used)
+
+          def time_range(raw):
+              vals=[fields(x)["scheduled_arrival"] for x in raw["records"]]
+              vals=[x for x in vals if x is not None]
+              if not vals:return None
+              return {"min_utc":datetime.datetime.fromtimestamp(min(vals),datetime.timezone.utc).isoformat(),
+                      "max_utc":datetime.datetime.fromtimestamp(max(vals),datetime.timezone.utc).isoformat(),
+                      "min_epoch":min(vals),"max_epoch":max(vals)}
+          for k in ("A","B"):
+              all_windows[k]["time_range"]=time_range(all_windows[k])
+              all_windows[k]["unique_records_by_fr24_or_fallback"]=len(all_windows[k]["records"])
+
+          total_a=len(all_windows["A"]["records"]); total_b=len(all_windows["B"]["records"])
+          exact_key=lambda f: (f["flight_number"],f["origin"],f["airline"],f["scheduled_arrival"])
+          a_exact=collections.Counter(exact_key(fields(x)) for x in all_windows["A"]["records"])
+          b_exact=collections.Counter(exact_key(fields(x)) for x in all_windows["B"]["records"])
+          exact_intersection=sum((a_exact&b_exact).values())
+          report={
+              "A":{k:v for k,v in all_windows["A"].items() if k!="records"},
+              "B":{k:v for k,v in all_windows["B"].items() if k!="records"},
+              "comparison":{
+                  "A_records":total_a,"B_records":total_b,
+                  "exact_match_count_flight_origin_airline_scheduled":exact_intersection,
+                  "exact_match_rate_of_A":round(exact_intersection/total_a,6) if total_a else None,
+                  "exact_match_rate_of_B":round(exact_intersection/total_b,6) if total_b else None,
+                  "stable_id_common_count":len(common_ids),
+                  "stable_id_only_A_count":len(only_a_ids),
+                  "stable_id_only_B_count":len(only_b_ids),
+                  "stable_id_schedule_changed_count":id_changed,
+                  "fallback_route_group_match_count":len(fallback_matches),
+                  "fallback_schedule_changed_count":fallback_changed,
+                  "fallback_only_A_count":len(fallback_only_a),
+                  "fallback_only_B_count":len(fallback_only_b),
+                  "records_without_stable_id_or_flight_number":{"A":a_noid,"B":b_noid},
+                  "A_route_groups":len(a_route),"B_route_groups":len(b_route),
+                  "notes":[
+                      "Exact-match key uses flight number + origin + airline + scheduled arrival.",
+                      "For records without stable FR24 IDs, plan changes are paired by same flight number/origin/airline and nearest scheduled time within 18 hours.",
+                      "The fallback pairing is heuristic; inspect raw JSON for ambiguous repeated flight numbers.",
+                      "This endpoint is schedule arrivals, not actual historical arrival performance."
+                  ],
+                  "stable_id_examples_schedule_changed":id_matches[:100],
+                  "fallback_examples_schedule_changed":fallback_matches[:200],
+                  "fallback_unmatched_A_examples":fallback_only_a[:200],
+                  "fallback_unmatched_B_examples":fallback_only_b[:200]
+              }
+          }
+          (OUT/"comparison.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+          lines=[
+            "# FR24 A/B timestamp window comparison",
+            "",
+            f"- A timestamp: {WINDOWS['A']} ({all_windows['A']['timestamp_beijing']})",
+            f"- B timestamp: {WINDOWS['B']} ({all_windows['B']['timestamp_beijing']})",
+            f"- A records/pages: {total_a}/{all_windows['A']['page_total']}",
+            f"- B records/pages: {total_b}/{all_windows['B']['page_total']}",
+            f"- A scheduled-arrival range: {all_windows['A']['time_range']}",
+            f"- B scheduled-arrival range: {all_windows['B']['time_range']}",
+            "",
+            "## Comparison",
+            f"- Exact matching records: {exact_intersection}",
+            f"- Exact match rate of A: {report['comparison']['exact_match_rate_of_A']}",
+            f"- Exact match rate of B: {report['comparison']['exact_match_rate_of_B']}",
+            f"- Stable FR24 IDs common: {len(common_ids)}; only A: {len(only_a_ids)}; only B: {len(only_b_ids)}",
+            f"- Stable-ID scheduled-time changes: {id_changed}",
+            f"- Fallback route-key matches: {len(fallback_matches)}; scheduled-time changes: {fallback_changed}",
+            f"- Fallback unmatched: A={len(fallback_only_a)}, B={len(fallback_only_b)}",
+            "",
+            "## Caveats",
+            "- Schedule data can change during or between requests.",
+            "- Fallback matching is heuristic for records without stable FR24 IDs.",
+            "- The API endpoint returns scheduled arrivals, not actual historical arrival records."
+          ]
+          (OUT/"report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print(json.dumps(report["comparison"]|{"A_time_range":all_windows["A"]["time_range"],"B_time_range":all_windows["B"]["time_range"]},ensure_ascii=False),flush=True)
+          PY
+          python probe.py
+      - name: Upload raw data and comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr24-ab-window-comparison
+          path: probe-output/
+          retention-days: 14
