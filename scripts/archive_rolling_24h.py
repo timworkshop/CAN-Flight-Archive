@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Validate and persist rolling 24-hour FR24 arrivals as a durable archive.
+
+Raw source payloads are gzip-compressed without dropping fields. Actual-arrival
+records are merged into Asia/Shanghai arrival-date partitions. This script is
+intentionally independent of the existing scheduled collector.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import gzip
+import hashlib
+import json
+import os
+import pathlib
+import tempfile
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Asia/Shanghai")
+
+
+def schedule_data(page_result: dict) -> list:
+    try:
+        data = page_result["payload"]["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]["data"]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Raw FR24 page is missing schedule.arrivals.data") from exc
+    if not isinstance(data, list):
+        raise ValueError("schedule.arrivals.data must be a list")
+    return data
+
+
+def actual_arrival(flight: dict) -> int | None:
+    value = (((flight.get("flight") or {}).get("time") or {}).get("real") or {}).get("arrival")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return int(value)
+
+
+def record_key(flight: dict) -> str:
+    """Prefer FR24 identity; use a content hash when the source has no stable ID."""
+    identification = ((flight.get("flight") or {}).get("identification") or {})
+    candidates = (
+        flight.get("id"),
+        identification.get("id"),
+        identification.get("row"),
+    )
+    for value in candidates:
+        if value not in (None, ""):
+            return "fr24:" + str(value)
+    canonical = json.dumps(flight, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validate_collection(collection: dict) -> None:
+    if collection.get("airport") != "CAN" or collection.get("mode") != "arrivals":
+        raise ValueError("Collection is not a CAN arrivals response")
+    if collection.get("timezone") != "Asia/Shanghai":
+        raise ValueError("Unexpected collection timezone")
+    if collection.get("pagination_complete") is not True:
+        raise ValueError("Pagination is not marked complete")
+    page_total = collection.get("page_total_reported")
+    fetched = collection.get("page_count_fetched")
+    pages = collection.get("pages")
+    if not isinstance(page_total, int) or not isinstance(fetched, int):
+        raise ValueError("Missing pagination counts")
+    if page_total < 1 or fetched != page_total or not isinstance(pages, list) or len(pages) != page_total:
+        raise ValueError("Page count mismatch; refusing to archive")
+    statuses = collection.get("http_statuses")
+    if not isinstance(statuses, list) or not statuses or any(status != 200 for status in statuses):
+        raise ValueError("One or more FR24 pages did not return HTTP 200")
+
+    raw_count = 0
+    for expected_page, page in enumerate(pages, 1):
+        if page.get("requested_page") != expected_page or page.get("http_status") != 200:
+            raise ValueError(f"Invalid page metadata at page {expected_page}")
+        payload = page.get("payload") or {}
+        try:
+            page_info = payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]["page"]
+        except (KeyError, TypeError) as exc:
+            raise ValueError(f"Page {expected_page} has no pagination metadata") from exc
+        if int(page_info.get("current") or 0) != expected_page:
+            raise ValueError(f"FR24 page index mismatch at page {expected_page}")
+        if int(page_info.get("total") or 0) != page_total:
+            raise ValueError(f"FR24 page total mismatch at page {expected_page}")
+        raw_count += len(schedule_data(page))
+
+    if raw_count != collection.get("raw_record_count"):
+        raise ValueError(f"Raw record count mismatch: pages={raw_count}, metadata={collection.get('raw_record_count')}")
+
+    start = int(collection["window_start_unix"])
+    end = int(collection["window_end_unix"])
+    if end - start != 86400:
+        raise ValueError("Collection window is not exactly 24 hours")
+
+    arrivals = collection.get("arrivals")
+    if not isinstance(arrivals, list):
+        raise ValueError("Filtered arrivals is not a list")
+    for item in arrivals:
+        flight = item.get("flight")
+        stamp = actual_arrival(flight or {})
+        if stamp is None or stamp != item.get("actual_arrival_unix"):
+            raise ValueError("Arrival record has missing or inconsistent actual-arrival timestamp")
+        if not start <= stamp <= end:
+            raise ValueError("Arrival record falls outside the 24-hour window")
+    if len(arrivals) != collection.get("actual_arrival_record_count"):
+        raise ValueError("Filtered arrival count does not match metadata")
+
+
+def atomic_write(path: pathlib.Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_name, path)
+    except Exception:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def json_bytes(value: dict) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
+def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
+    validate_collection(collection)
+    captured = int(collection["window_end_unix"])
+    captured_local = dt.datetime.fromtimestamp(captured, TZ)
+    stamp = captured_local.strftime("%Y%m%dT%H%M%S")
+    raw_rel = pathlib.Path("raw") / captured_local.strftime("%Y/%m/%d") / f"{stamp}.json.gz"
+    raw_path = archive_root / raw_rel
+    raw_payload = json.dumps(collection, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    atomic_write(raw_path, gzip.compress(raw_payload, compresslevel=9, mtime=0))
+
+    touched_dates = set()
+    inserted = 0
+    updated = 0
+    for item in collection["arrivals"]:
+        flight = item["flight"]
+        arrival_ts = int(item["actual_arrival_unix"])
+        arrival_day = dt.datetime.fromtimestamp(arrival_ts, TZ).strftime("%Y-%m-%d")
+        touched_dates.add(arrival_day)
+        daily_path = archive_root / "arrivals" / arrival_day[:4] / arrival_day[5:7] / f"{arrival_day}.json"
+        if daily_path.exists():
+            daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        else:
+            daily = {
+                "schema_version": 1,
+                "airport": "CAN",
+                "timezone": "Asia/Shanghai",
+                "arrival_date": arrival_day,
+                "records": {},
+            }
+        records = daily.setdefault("records", {})
+        key = record_key(flight)
+        previous = records.get(key)
+        entry = {
+            "record_key": key,
+            "actual_arrival_unix": arrival_ts,
+            "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
+            "last_seen_at": collection["captured_at"],
+            "source_capture": raw_rel.as_posix(),
+            "flight": flight,
+        }
+        if previous:
+            updated += 1
+        else:
+            inserted += 1
+        records[key] = entry
+        daily["record_count"] = len(records)
+        daily["updated_at"] = collection["captured_at"]
+        atomic_write(daily_path, json_bytes(daily))
+
+    # Rebuild a small manifest only after all data files have been written.
+    arrivals_dir = archive_root / "arrivals"
+    daily_files = sorted(arrivals_dir.glob("*/*/*.json")) if arrivals_dir.exists() else []
+    manifest = {
+        "schema_version": 1,
+        "airport": "CAN",
+        "timezone": "Asia/Shanghai",
+        "generated_at": collection["captured_at"],
+        "arrival_days": [
+            {
+                "date": json.loads(path.read_text(encoding="utf-8"))["arrival_date"],
+                "path": path.relative_to(archive_root).as_posix(),
+                "record_count": json.loads(path.read_text(encoding="utf-8"))["record_count"],
+            }
+            for path in daily_files
+        ],
+        "raw_capture": raw_rel.as_posix(),
+    }
+    atomic_write(archive_root / "manifest.json", json_bytes(manifest))
+    return {
+        "raw_archive": raw_rel.as_posix(),
+        "arrival_days_touched": sorted(touched_dates),
+        "arrival_records_in_capture": len(collection["arrivals"]),
+        "new_records": inserted,
+        "updated_records": updated,
+        "manifest": "manifest.json",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--archive-root", default="rolling-archive")
+    args = parser.parse_args()
+    collection = json.loads(pathlib.Path(args.input).read_text(encoding="utf-8"))
+    result = archive_collection(collection, pathlib.Path(args.archive_root))
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
