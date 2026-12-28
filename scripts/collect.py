@@ -154,8 +154,25 @@ def main():
     page_total = int(page_info.get("total") or 1)
     item_info = first_sched.get("item") or {}
     pages = [first]
+    # FR24 pagination is rate-spaced to avoid issuing page requests back-to-back.
     for page in range(2, page_total + 1):
-        pages.append(request_page(session, page, stamp))
+        time.sleep(0.4)
+        result = request_page(session, page, stamp)
+        returned_schedule = get_schedule(result["payload"])
+        returned_page = returned_schedule.get("page") or {}
+        returned_current = int(returned_page.get("current") or 0)
+        returned_total = int(returned_page.get("total") or 0)
+        if returned_current != page:
+            raise RuntimeError(
+                f"Pagination mismatch: requested page={page}, API returned current={returned_current}; "
+                "refusing to treat a clamped/duplicate page as complete."
+            )
+        if returned_total != page_total:
+            raise RuntimeError(
+                f"Pagination total changed during collection: page 1 reported {page_total}, "
+                f"page {page} reported {returned_total}."
+            )
+        pages.append(result)
 
     records = []
     seen = set()
