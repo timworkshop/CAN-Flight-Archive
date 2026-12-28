@@ -1,1 +1,1 @@
-Trigger FR24 timestamp boundary diagnostic.
+Trigger FR24 historical timestamp boundary refinement.
