@@ -1,1 +1,0 @@
-Trigger FR24 11-hour historical window probe.
