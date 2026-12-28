@@ -138,14 +138,17 @@ def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
     raw_payload = json.dumps(collection, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     atomic_write(raw_path, gzip.compress(raw_payload, compresslevel=9, mtime=0))
 
-    touched_dates = set()
-    inserted = 0
-    updated = 0
+    grouped = {}
     for item in collection["arrivals"]:
         flight = item["flight"]
         arrival_ts = int(item["actual_arrival_unix"])
         arrival_day = dt.datetime.fromtimestamp(arrival_ts, TZ).strftime("%Y-%m-%d")
-        touched_dates.add(arrival_day)
+        grouped.setdefault(arrival_day, []).append((flight, arrival_ts))
+
+    touched_dates = set(grouped)
+    inserted = 0
+    updated = 0
+    for arrival_day, items in grouped.items():
         daily_path = archive_root / "arrivals" / arrival_day[:4] / arrival_day[5:7] / f"{arrival_day}.json"
         if daily_path.exists():
             daily = json.loads(daily_path.read_text(encoding="utf-8"))
@@ -158,21 +161,22 @@ def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
                 "records": {},
             }
         records = daily.setdefault("records", {})
-        key = record_key(flight)
-        previous = records.get(key)
-        entry = {
-            "record_key": key,
-            "actual_arrival_unix": arrival_ts,
-            "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
-            "last_seen_at": collection["captured_at"],
-            "source_capture": raw_rel.as_posix(),
-            "flight": flight,
-        }
-        if previous:
-            updated += 1
-        else:
-            inserted += 1
-        records[key] = entry
+        for flight, arrival_ts in items:
+            key = record_key(flight)
+            previous = records.get(key)
+            entry = {
+                "record_key": key,
+                "actual_arrival_unix": arrival_ts,
+                "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
+                "last_seen_at": collection["captured_at"],
+                "source_capture": raw_rel.as_posix(),
+                "flight": flight,
+            }
+            if previous:
+                updated += 1
+            else:
+                inserted += 1
+            records[key] = entry
         daily["record_count"] = len(records)
         daily["updated_at"] = collection["captured_at"]
         atomic_write(daily_path, json_bytes(daily))
