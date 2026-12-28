@@ -1,4 +1,4 @@
-name: FR24 historical timestamp boundary probes (temporary)
+name: FR24 historical timestamp boundary probes 16-24h (temporary)
 
 on:
   workflow_dispatch:
@@ -19,13 +19,13 @@ jobs:
           python-version: "3.12"
       - name: Install requests
         run: python -m pip install requests
-      - name: Probe 12, 13, 14 and 15 hours into history
+      - name: Probe 16 through 24 hours into history
         run: python .github/scripts/fr24_history_boundary_probe.py
       - name: Upload raw responses and summary
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fr24-history-boundary-probes
+          name: fr24-history-boundary-16-24h
           path: fr24-history-boundary/
           if-no-files-found: warn
           retention-days: 14
