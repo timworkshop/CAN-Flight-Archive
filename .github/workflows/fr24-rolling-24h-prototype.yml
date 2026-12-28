@@ -1,0 +1,40 @@
+name: FR24 rolling 24-hour arrivals prototype (temporary)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Branch containing the isolated prototype collector
+        required: true
+        default: prototype/rolling-24h-archive
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out isolated prototype branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_branch }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requests
+        run: python -m pip install requests
+      - name: Run unit tests
+        run: python -m unittest tests.test_collect_rolling_24h -v
+      - name: Collect and filter the previous 24 hours
+        run: python scripts/collect_rolling_24h.py --output rolling-24h-output/collection.json
+      - name: Upload raw pages and filtered arrivals
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr24-rolling-24h-prototype
+          path: rolling-24h-output/collection.json
+          if-no-files-found: error
+          retention-days: 14
