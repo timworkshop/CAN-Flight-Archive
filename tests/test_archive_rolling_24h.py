@@ -69,9 +69,12 @@ class RollingArchiveTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             first = sample_collection()
-            first_result = archive_collection(first, root)
+            archive_root = root / "archive"
+            raw_output_dir = root / "raw-output"
+            first_result = archive_collection(first, archive_root, raw_output_dir)
             self.assertEqual(first_result["new_records"], 1)
-            raw_path = root / first_result["raw_archive"]
+            raw_path = raw_output_dir / first_result["raw_archive"]
+            self.assertFalse((archive_root / "raw").exists())
             self.assertTrue(raw_path.exists())
             with gzip.open(raw_path, "rt", encoding="utf-8") as stream:
                 saved = json.load(stream)
@@ -81,21 +84,22 @@ class RollingArchiveTests(unittest.TestCase):
                 captured_at="2026-12-28T12:30:00+08:00",
                 capture_ts=1798432200,
             )
-            second_result = archive_collection(second, root)
+            second_result = archive_collection(second, archive_root, raw_output_dir)
             self.assertEqual(second_result["new_records"], 0)
             self.assertEqual(second_result["updated_records"], 1)
 
             day = dt.datetime.fromtimestamp(
                 first["arrivals"][0]["actual_arrival_unix"], ZoneInfo("Asia/Shanghai")
             ).strftime("%Y/%m")
-            daily_files = list((root / "arrivals" / day).glob("*.json"))
+            daily_files = list((archive_root / "arrivals" / day).glob("*.json"))
             self.assertEqual(len(daily_files), 1)
             daily = json.loads(daily_files[0].read_text(encoding="utf-8"))
             self.assertEqual(daily["record_count"], 1)
             record = next(iter(daily["records"].values()))
             self.assertEqual(record["first_seen_at"], first["captured_at"])
             self.assertEqual(record["last_seen_at"], second["captured_at"])
-            self.assertTrue((root / "manifest.json").exists())
+            self.assertTrue((archive_root / "manifest.json").exists())
+            self.assertEqual(second_result["raw_release_tag"], "fr24-raw-2026-12")
 
 
 if __name__ == "__main__":
