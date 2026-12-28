@@ -128,13 +128,25 @@ def json_bytes(value: dict) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
-def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
+def archive_collection(
+    collection: dict,
+    archive_root: pathlib.Path,
+    raw_output_dir: pathlib.Path | None = None,
+) -> dict:
     validate_collection(collection)
     captured = int(collection["window_end_unix"])
     captured_local = dt.datetime.fromtimestamp(captured, TZ)
     stamp = captured_local.strftime("%Y%m%dT%H%M%S")
-    raw_rel = pathlib.Path("raw") / captured_local.strftime("%Y/%m/%d") / f"{stamp}.json.gz"
-    raw_path = archive_root / raw_rel
+    raw_asset_name = f"CAN-{stamp}.json.gz"
+    raw_release_tag = f"fr24-raw-{captured_local:%Y-%m}"
+    if raw_output_dir is None:
+        raw_rel = pathlib.Path("raw") / captured_local.strftime("%Y/%m/%d") / raw_asset_name
+        raw_path = archive_root / raw_rel
+        raw_reference = raw_rel.as_posix()
+    else:
+        raw_rel = pathlib.Path(raw_asset_name)
+        raw_path = raw_output_dir / raw_rel
+        raw_reference = raw_asset_name
     raw_payload = json.dumps(collection, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     atomic_write(raw_path, gzip.compress(raw_payload, compresslevel=9, mtime=0))
 
@@ -169,7 +181,7 @@ def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
                 "actual_arrival_unix": arrival_ts,
                 "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
                 "last_seen_at": collection["captured_at"],
-                "source_capture": raw_rel.as_posix(),
+                "source_capture": raw_reference,
                 "flight": flight,
             }
             if previous:
@@ -197,11 +209,14 @@ def archive_collection(collection: dict, archive_root: pathlib.Path) -> dict:
             }
             for path in daily_files
         ],
-        "raw_capture": raw_rel.as_posix(),
+        "raw_capture": raw_reference,
+        "raw_release_tag": raw_release_tag if raw_output_dir is not None else None,
     }
     atomic_write(archive_root / "manifest.json", json_bytes(manifest))
     return {
-        "raw_archive": raw_rel.as_posix(),
+        "raw_archive": raw_reference,
+        "raw_archive_path": str(raw_path),
+        "raw_release_tag": raw_release_tag,
         "arrival_days_touched": sorted(touched_dates),
         "arrival_records_in_capture": len(collection["arrivals"]),
         "new_records": inserted,
@@ -214,9 +229,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True)
     parser.add_argument("--archive-root", default="rolling-archive")
+    parser.add_argument("--raw-output-dir", default=None)
     args = parser.parse_args()
     collection = json.loads(pathlib.Path(args.input).read_text(encoding="utf-8"))
-    result = archive_collection(collection, pathlib.Path(args.archive_root))
+    raw_output_dir = pathlib.Path(args.raw_output_dir) if args.raw_output_dir else None
+    result = archive_collection(collection, pathlib.Path(args.archive_root), raw_output_dir)
     print(json.dumps(result, ensure_ascii=False))
 
 
