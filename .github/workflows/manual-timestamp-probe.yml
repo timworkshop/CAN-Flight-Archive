@@ -47,7 +47,7 @@ jobs:
               ident = item.get("flight", {}).get("identification", {})
               number = (ident.get("number") or {}).get("default")
               fid = ident.get("id") or item.get("id")
-              arrival = ((item.get("time") or {}).get("scheduled") or {}).get("arrival")
+              arrival = (((item.get("flight") or {}).get("time") or {}).get("scheduled") or {}).get("arrival")
               return f"id:{fid}" if fid is not None else f"flight:{number}|arrival:{arrival}"
 
           for index, offset in enumerate(offsets):
@@ -74,7 +74,7 @@ jobs:
               for row in data:
                   ident = ((row.get("flight") or {}).get("identification") or {})
                   number = (ident.get("number") or {}).get("default")
-                  arrival = ((row.get("time") or {}).get("scheduled") or {}).get("arrival")
+                  arrival = (((row.get("flight") or {}).get("time") or {}).get("scheduled") or {}).get("arrival")
                   keys.append(record_key(row))
                   records.append({"id": ident.get("id") or row.get("id"), "flight_number": number, "scheduled_arrival": arrival})
               valid_times = [r["scheduled_arrival"] for r in records if isinstance(r["scheduled_arrival"], (int, float))]
