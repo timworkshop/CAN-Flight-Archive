@@ -1,0 +1,66 @@
+name: Clean rolling arrival archive Git history
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type CLEAN-ARCHIVE-HISTORY to confirm the one-time history rewrite"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-rolling-arrival-archive-history
+  cancel-in-progress: false
+
+jobs:
+  clean-history:
+    if: ${{ inputs.confirm == 'CLEAN-ARCHIVE-HISTORY' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the current archive branch
+        uses: actions/checkout@v4
+        with:
+          ref: rolling-24h-arrival-archive
+          path: archive-store
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify expected branch head and preserve archive files
+        env:
+          EXPECTED_SHA: 6b02f1e887979f1cb596096fb3f157fefc5fd692
+        run: |
+          ACTUAL_SHA="$(git -C archive-store rev-parse HEAD)"
+          if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "::error::Archive branch changed. Expected $EXPECTED_SHA, found $ACTUAL_SHA"
+            exit 1
+          fi
+          test -d archive-store/rolling-archive
+          mkdir -p "$RUNNER_TEMP/archive-preserve"
+          cp -a archive-store/rolling-archive "$RUNNER_TEMP/archive-preserve/rolling-archive"
+
+      - name: Create a new root commit containing only the compact archive
+        working-directory: archive-store
+        run: |
+          git switch --orphan clean-archive-root
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/archive-preserve/rolling-archive" ./rolling-archive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rolling-archive
+          git commit -m "Initialize independent CAN arrival archive"
+          test "$(git rev-list --count HEAD)" = "1"
+          test -z "$(git rev-list --parents -n 1 HEAD | awk '{print $2}')"
+          test "$(git ls-tree --name-only HEAD)" = "rolling-archive"
+          git push --force-with-lease=refs/heads/rolling-24h-arrival-archive:6b02f1e887979f1cb596096fb3f157fefc5fd692 origin HEAD:refs/heads/rolling-24h-arrival-archive
+
+      - name: Verify the rewritten remote branch
+        run: |
+          git -C archive-store fetch origin rolling-24h-arrival-archive
+          NEW_HEAD="$(git -C archive-store rev-parse FETCH_HEAD)"
+          PARENTS="$(git -C archive-store rev-list --parents -n 1 "$NEW_HEAD")"
+          test "$(printf '%s' "$PARENTS" | awk '{print NF}')" = "1"
+          test "$(git -C archive-store ls-tree --name-only "$NEW_HEAD")" = "rolling-archive"
+          echo "Verified independent root commit: $NEW_HEAD"
