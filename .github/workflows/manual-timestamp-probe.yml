@@ -17,6 +17,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install probe dependency
+        run: python -m pip install requests
       - name: Probe FR24 timestamp windows
         run: |
           python - <<'PY'
@@ -45,11 +47,8 @@ jobs:
               ident = item.get("flight", {}).get("identification", {})
               number = (ident.get("number") or {}).get("default")
               fid = ident.get("id") or item.get("id")
-              scheduled = (item.get("time") or {}).get("scheduled") or {}
-              arrival = scheduled.get("arrival")
-              if fid is not None:
-                  return f"id:{fid}"
-              return f"flight:{number}|arrival:{arrival}"
+              arrival = ((item.get("time") or {}).get("scheduled") or {}).get("arrival")
+              return f"id:{fid}" if fid is not None else f"flight:{number}|arrival:{arrival}"
 
           for index, offset in enumerate(offsets):
               stamp = T - offset
@@ -71,20 +70,13 @@ jobs:
               data = schedule.get("data") or []
               page = schedule.get("page") or {}
               item = schedule.get("item") or {}
-              records = []
-              keys = []
+              records, keys = [], []
               for row in data:
-                  flight = row.get("flight") or {}
-                  ident = flight.get("identification") or {}
+                  ident = ((row.get("flight") or {}).get("identification") or {})
                   number = (ident.get("number") or {}).get("default")
-                  scheduled = (row.get("time") or {}).get("scheduled") or {}
-                  arrival = scheduled.get("arrival")
+                  arrival = ((row.get("time") or {}).get("scheduled") or {}).get("arrival")
                   keys.append(record_key(row))
-                  records.append({
-                      "id": ident.get("id") or row.get("id"),
-                      "flight_number": number,
-                      "scheduled_arrival": arrival,
-                  })
+                  records.append({"id": ident.get("id") or row.get("id"), "flight_number": number, "scheduled_arrival": arrival})
               valid_times = [r["scheduled_arrival"] for r in records if isinstance(r["scheduled_arrival"], (int, float))]
               payloads[str(stamp)] = payload
               summaries.append({
@@ -112,13 +104,10 @@ jobs:
               a, b = set(previous["record_keys"]), set(current["record_keys"])
               union = a | b
               comparisons.append({
-                  "from": previous["label"],
-                  "to": current["label"],
-                  "intersection_count": len(a & b),
-                  "union_count": len(union),
+                  "from": previous["label"], "to": current["label"],
+                  "intersection_count": len(a & b), "union_count": len(union),
                   "jaccard_overlap_percent": round(100 * len(a & b) / len(union), 2) if union else None,
-                  "previous_only": len(a - b),
-                  "current_only": len(b - a),
+                  "previous_only": len(a - b), "current_only": len(b - a),
               })
 
           output = {
@@ -126,16 +115,8 @@ jobs:
               "runner_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "base_timestamp_T": T,
               "base_timestamp_utc": dt.datetime.fromtimestamp(T, dt.timezone.utc).isoformat(),
-              "request_parameters": {
-                  "code": "can",
-                  "mode": "arrivals",
-                  "page": 1,
-                  "limit": 100,
-                  "user_agent": headers["User-Agent"],
-              },
-              "summaries": summaries,
-              "comparisons": comparisons,
-              "raw_payloads": payloads,
+              "request_parameters": {"code": "can", "mode": "arrivals", "page": 1, "limit": 100, "user_agent": headers["User-Agent"]},
+              "summaries": summaries, "comparisons": comparisons, "raw_payloads": payloads,
           }
           os.makedirs("probe-output", exist_ok=True)
           with open("probe-output/timestamp-probe.json", "w", encoding="utf-8") as f:
