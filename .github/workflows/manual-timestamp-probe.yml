@@ -1,0 +1,156 @@
+name: Manual FR24 timestamp semantics probe
+
+on:
+  push:
+    paths:
+      - ".github/workflows/manual-timestamp-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe FR24 timestamp windows
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import time
+          from urllib.parse import urlencode
+          import requests
+
+          BASE = "https://api.flightradar24.com/common/v1/airport.json"
+          T = int(time.time())
+          offsets = [0, 6 * 3600, 12 * 3600, 24 * 3600]
+          session = requests.Session()
+          headers = {
+              "Accept": "application/json",
+              "User-Agent": "CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)",
+          }
+          payloads = {}
+          summaries = []
+
+          def get_schedule(payload):
+              return payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
+
+          def record_key(item):
+              ident = item.get("flight", {}).get("identification", {})
+              number = (ident.get("number") or {}).get("default")
+              fid = ident.get("id") or item.get("id")
+              scheduled = (item.get("time") or {}).get("scheduled") or {}
+              arrival = scheduled.get("arrival")
+              if fid is not None:
+                  return f"id:{fid}"
+              return f"flight:{number}|arrival:{arrival}"
+
+          for index, offset in enumerate(offsets):
+              stamp = T - offset
+              params = [
+                  ("code", "can"),
+                  ("plugin[]", "schedule"),
+                  ("plugin-setting[schedule][mode]", "arrivals"),
+                  ("plugin-setting[schedule][timestamp]", str(stamp)),
+                  ("page", "1"),
+                  ("limit", "100"),
+              ]
+              url = BASE + "?" + urlencode(params)
+              started = time.monotonic()
+              response = session.get(url, headers=headers, timeout=(20, 60))
+              elapsed = round(time.monotonic() - started, 3)
+              response.raise_for_status()
+              payload = response.json()
+              schedule = get_schedule(payload)
+              data = schedule.get("data") or []
+              page = schedule.get("page") or {}
+              item = schedule.get("item") or {}
+              records = []
+              keys = []
+              for row in data:
+                  flight = row.get("flight") or {}
+                  ident = flight.get("identification") or {}
+                  number = (ident.get("number") or {}).get("default")
+                  scheduled = (row.get("time") or {}).get("scheduled") or {}
+                  arrival = scheduled.get("arrival")
+                  keys.append(record_key(row))
+                  records.append({
+                      "id": ident.get("id") or row.get("id"),
+                      "flight_number": number,
+                      "scheduled_arrival": arrival,
+                  })
+              valid_times = [r["scheduled_arrival"] for r in records if isinstance(r["scheduled_arrival"], (int, float))]
+              payloads[str(stamp)] = payload
+              summaries.append({
+                  "label": f"T-{offset // 3600}h" if offset else "T",
+                  "timestamp": stamp,
+                  "timestamp_utc": dt.datetime.fromtimestamp(stamp, dt.timezone.utc).isoformat(),
+                  "http_status": response.status_code,
+                  "elapsed_seconds": elapsed,
+                  "returned_page": page,
+                  "item_total": item.get("total"),
+                  "item_count": len(data),
+                  "first_record": records[0] if records else None,
+                  "last_record": records[-1] if records else None,
+                  "min_scheduled_arrival": min(valid_times) if valid_times else None,
+                  "max_scheduled_arrival": max(valid_times) if valid_times else None,
+                  "record_keys": sorted(set(keys)),
+                  "records": records,
+              })
+              print(f"Completed {summaries[-1]['label']} timestamp={stamp} status={response.status_code} records={len(data)}")
+              if index != len(offsets) - 1:
+                  time.sleep(0.4)
+
+          comparisons = []
+          for previous, current in zip(summaries, summaries[1:]):
+              a, b = set(previous["record_keys"]), set(current["record_keys"])
+              union = a | b
+              comparisons.append({
+                  "from": previous["label"],
+                  "to": current["label"],
+                  "intersection_count": len(a & b),
+                  "union_count": len(union),
+                  "jaccard_overlap_percent": round(100 * len(a & b) / len(union), 2) if union else None,
+                  "previous_only": len(a - b),
+                  "current_only": len(b - a),
+              })
+
+          output = {
+              "test": "FR24 timestamp semantics",
+              "runner_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+              "base_timestamp_T": T,
+              "base_timestamp_utc": dt.datetime.fromtimestamp(T, dt.timezone.utc).isoformat(),
+              "request_parameters": {
+                  "code": "can",
+                  "mode": "arrivals",
+                  "page": 1,
+                  "limit": 100,
+                  "user_agent": headers["User-Agent"],
+              },
+              "summaries": summaries,
+              "comparisons": comparisons,
+              "raw_payloads": payloads,
+          }
+          os.makedirs("probe-output", exist_ok=True)
+          with open("probe-output/timestamp-probe.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
+          print("TIMESTAMP_PROBE_SUMMARY=" + json.dumps({
+              "base_timestamp_T": T,
+              "summaries": [{k: v for k, v in s.items() if k not in ("record_keys", "records")} for s in summaries],
+              "comparisons": comparisons,
+          }, ensure_ascii=False))
+          PY
+      - name: Upload raw responses and comparison report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr24-timestamp-probe
+          path: probe-output/timestamp-probe.json
+          if-no-files-found: warn
+          retention-days: 7
