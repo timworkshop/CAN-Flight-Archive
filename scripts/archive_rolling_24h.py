@@ -60,7 +60,7 @@ def nested(value: dict, *keys):
     return value
 
 
-def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str) -> dict:
+def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str, release_tag: str) -> dict:
     """Compact searchable fields; full original fields remain in the gzip capture."""
     ident = nested(flight, "flight", "identification") or {}
     airline = flight.get("airline") or {}
@@ -91,6 +91,7 @@ def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str
         "actual_arrival_unix": actual_arrival(flight),
         "source_page": page,
         "source_capture": raw_reference,
+        "source_release_tag": release_tag,
         "last_seen_at": capture,
     }
 
@@ -222,7 +223,7 @@ def archive_collection(
             entry = {
                 "record_key": key,
                 "actual_arrival_unix": arrival_ts,
-                **normalized_arrival(flight, page, collection["captured_at"], raw_reference),
+                **normalized_arrival(flight, page, collection["captured_at"], raw_reference, raw_release_tag),
                 "first_seen_at": previous.get("first_seen_at") if previous else collection["captured_at"],
             }
             if previous:
