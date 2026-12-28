@@ -32,7 +32,7 @@ jobs:
       - name: Collect and filter the previous 24 hours
         run: python scripts/collect_rolling_24h.py --output rolling-24h-output/collection.json
       - name: Validate and build durable archive files
-        run: python scripts/archive_rolling_24h.py --input rolling-24h-output/collection.json --archive-root rolling-24h-output/archive
+        run: python scripts/archive_rolling_24h.py --input rolling-24h-output/collection.json --archive-root rolling-24h-output/archive --raw-output-dir rolling-24h-output/raw
       - name: Upload raw pages, filtered arrivals, and archive preview
         uses: actions/upload-artifact@v4
         with:
