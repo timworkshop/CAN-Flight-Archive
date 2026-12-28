@@ -38,6 +38,7 @@ jobs:
           raw_payloads, page_summaries, all_records = {}, [], []
           expected_total_pages = None
           expected_item_total = None
+          metadata_changes = []
 
           def get_schedule(payload):
               return payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
@@ -87,7 +88,12 @@ jobs:
                   if total_pages != expected_total_pages:
                       raise RuntimeError(f"page.total changed: expected={expected_total_pages}, got={total_pages} at page={page_number}")
                   if item_total != expected_item_total:
-                      raise RuntimeError(f"item.total changed: expected={expected_item_total}, got={item_total} at page={page_number}")
+                      metadata_changes.append({
+                          "page": page_number,
+                          "field": "item.total",
+                          "initial": expected_item_total,
+                          "observed": item_total
+                      })
 
               records = [get_record(row, page_number, i) for i, row in enumerate(data)]
               all_records.extend(records)
@@ -132,12 +138,13 @@ jobs:
               "request_parameters": {"code":"can","mode":"arrivals","limit":LIMIT,"user_agent":HEADERS["User-Agent"]},
               "expected_page_total": expected_total_pages,
               "expected_item_total": expected_item_total,
+              "metadata_changes": metadata_changes,
               "pages_fetched": len(page_summaries),
               "rows_fetched": len(all_records),
               "unique_records": unique_records,
               "duplicate_record_count": len(all_records)-unique_records,
               "duplicate_keys": duplicate_keys,
-              "count_matches_item_total": len(all_records)==expected_item_total,
+              "count_matches_initial_item_total": len(all_records)==expected_item_total,
               "scheduled_arrival_min": min(scheduled) if scheduled else None,
               "scheduled_arrival_max": max(scheduled) if scheduled else None,
               "scheduled_arrival_min_utc": dt.datetime.fromtimestamp(min(scheduled), dt.timezone.utc).isoformat() if scheduled else None,
@@ -154,7 +161,7 @@ jobs:
               k:report[k] for k in [
                   "timestamp","expected_page_total","expected_item_total","pages_fetched",
                   "rows_fetched","unique_records","duplicate_record_count",
-                  "count_matches_item_total","scheduled_arrival_min_utc",
+                  "count_matches_initial_item_total","metadata_changes","scheduled_arrival_min_utc",
                   "scheduled_arrival_max_utc","page_boundary_checks"
               ]
           },ensure_ascii=False))
