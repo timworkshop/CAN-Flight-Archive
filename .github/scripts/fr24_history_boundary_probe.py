@@ -12,7 +12,9 @@ import requests
 BASE = "https://api.flightradar24.com/common/v1/airport.json"
 ROOT = pathlib.Path("fr24-history-boundary")
 TZ = ZoneInfo("Asia/Shanghai")
-OFFSETS_HOURS = [12, 13, 14, 15]
+# The 12-15h probes already completed successfully. Continue the same
+# experiment from 16h through 24h to avoid repeating those requests.
+OFFSETS_HOURS = list(range(16, 25))
 PAGE_DELAY = 0.4
 TIMEOUT = (20, 120)
 MAX_ATTEMPTS = 3
@@ -59,7 +61,7 @@ def main():
     started = dt.datetime.now(TZ)
     session = requests.Session()
     report = {
-        "experiment": "FR24 historical timestamp boundary probes",
+        "experiment": "FR24 historical timestamp boundary probes (16-24h)",
         "airport": "CAN", "mode": "arrivals", "timezone": "Asia/Shanghai",
         "run_started_at": started.isoformat(),
         "reference_timestamp_unix": now,
