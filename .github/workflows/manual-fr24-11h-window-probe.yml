@@ -1,0 +1,146 @@
+name: Manual FR24 11-hour historical window probe
+
+on:
+  push:
+    paths:
+      - "probe-trigger.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Fetch complete 11-hour historical window
+        run: |
+          cat > probe.py <<'PY'
+          import requests, json, time, datetime
+          from urllib.parse import urlencode
+
+          BASE = "https://api.flightradar24.com/common/v1/airport.json"
+          TS = 1798308123
+          HEADERS = {
+              "Accept": "application/json",
+              "User-Agent": "CAN-Flight-Archive/1.1 (+https://github.com/timworkshop/CAN-Flight-Archive)"
+          }
+          session = requests.Session()
+          pages = []
+          all_rows = []
+          item_totals = []
+          expected_pages = None
+
+          def extract(payload):
+              return payload["result"]["response"]["airport"]["pluginData"]["schedule"]["arrivals"]
+
+          for page in range(1, 100):
+              params = [
+                  ("code", "can"),
+                  ("plugin[]", "schedule"),
+                  ("plugin-setting[schedule][mode]", "arrivals"),
+                  ("plugin-setting[schedule][timestamp]", str(TS)),
+                  ("page", str(page)),
+                  ("limit", "100")
+              ]
+              response = session.get(BASE + "?" + urlencode(params), headers=HEADERS, timeout=(20, 60))
+              response.raise_for_status()
+              data = extract(response.json())
+              page_meta = data.get("page", {})
+              item_meta = data.get("item", {})
+              current = page_meta.get("current")
+              total_pages = page_meta.get("total")
+              item_total = item_meta.get("total")
+              if current != page:
+                  raise RuntimeError(f"requested page {page}, server returned current={current}")
+              if expected_pages is None:
+                  expected_pages = total_pages
+              elif total_pages != expected_pages:
+                  raise RuntimeError(f"page.total changed: {expected_pages} -> {total_pages} at page {page}")
+              item_totals.append(item_total)
+              rows = data.get("data", [])
+              all_rows.extend(rows)
+              pages.append({
+                  "requested_page": page,
+                  "returned_page": current,
+                  "page_total": total_pages,
+                  "item_total": item_total,
+                  "records": len(rows)
+              })
+              print(json.dumps(pages[-1]), flush=True)
+              if page >= expected_pages:
+                  break
+              time.sleep(0.4)
+          else:
+              raise RuntimeError("page safety limit reached")
+
+          def scheduled(row):
+              try:
+                  return row["flight"]["time"]["scheduled"]["arrival"]
+              except Exception:
+                  return None
+
+          valid_times = [scheduled(r) for r in all_rows]
+          valid_times = [x for x in valid_times if isinstance(x, (int, float))]
+          descending = sum(1 for a, b in zip(valid_times, valid_times[1:]) if b < a)
+
+          def identity(row):
+              flight = row.get("flight") or {}
+              ident = flight.get("identification") or {}
+              number = ident.get("number") or {}
+              airline = flight.get("airline") or {}
+              airport = flight.get("airport") or {}
+              origin = airport.get("origin") or {}
+              frid = row.get("id") or flight.get("id")
+              if frid:
+                  return "id:" + str(frid)
+              origin_code = origin.get("code") or {}
+              if isinstance(origin_code, dict):
+                  origin_code = origin_code.get("iata") or origin_code.get("icao") or ""
+              return "fallback:" + "|".join([
+                  str(number.get("default") or number.get("alternative") or ""),
+                  str(origin_code),
+                  str(airline.get("code") or ""),
+                  str(scheduled(row) or "")
+              ])
+
+          keys = [identity(r) for r in all_rows]
+          unique = len(set(keys))
+          result = {
+              "timestamp": TS,
+              "timestamp_beijing": datetime.datetime.fromtimestamp(
+                  TS, datetime.timezone(datetime.timedelta(hours=8))
+              ).isoformat(),
+              "pages_expected": expected_pages,
+              "pages_fetched": len(pages),
+              "records_fetched": len(all_rows),
+              "unique_identity_keys": unique,
+              "duplicate_identity_keys": len(keys) - unique,
+              "item_total_values": sorted(set(item_totals)),
+              "last_item_total": item_totals[-1] if item_totals else None,
+              "scheduled_time_min_utc": min(valid_times) if valid_times else None,
+              "scheduled_time_max_utc": max(valid_times) if valid_times else None,
+              "scheduled_time_descending_steps": descending,
+              "pages": pages
+          }
+          with open("probe-result.json", "w", encoding="utf-8") as f:
+              json.dump({"summary": result, "rows": all_rows}, f, ensure_ascii=False)
+          with open("report.md", "w", encoding="utf-8") as f:
+              f.write("# FR24 11-hour historical window probe\n\n")
+              f.write("Summary:\n\n")
+              f.write(json.dumps(result, ensure_ascii=False, indent=2))
+          print("FINAL_SUMMARY=" + json.dumps(result, ensure_ascii=False), flush=True)
+          PY
+          python probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fr24-11-hour-window-probe
+          path: |
+            probe-result.json
+            report.md
+          retention-days: 7
