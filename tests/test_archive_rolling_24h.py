@@ -61,7 +61,9 @@ class RollingArchiveTests(unittest.TestCase):
 
     def test_rejects_out_of_window_arrival(self):
         collection = sample_collection()
-        collection["arrivals"][0]["actual_arrival_unix"] = collection["window_start_unix"] - 1
+        outside = collection["window_start_unix"] - 1
+        collection["arrivals"][0]["actual_arrival_unix"] = outside
+        collection["arrivals"][0]["flight"]["flight"]["time"]["real"]["arrival"] = outside
         with self.assertRaisesRegex(ValueError, "outside the 24-hour window"):
             validate_collection(collection)
 
