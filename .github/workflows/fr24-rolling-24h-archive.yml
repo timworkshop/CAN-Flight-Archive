@@ -2,9 +2,6 @@ name: FR24 rolling 24-hour durable archive
 
 on:
   workflow_dispatch:
-  schedule:
-    # 00:17, 06:17, 12:17, 18:17 Asia/Shanghai
-    - cron: '17 4,10,16,22 * * *'
 
 permissions:
   contents: write
