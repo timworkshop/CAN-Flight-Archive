@@ -1,1 +1,1 @@
-Temporary trigger for the FR24 A/B window comparison workflow. This file will be removed after the test.
+Temporary trigger for FR24 A/B probe diagnostic retry.
