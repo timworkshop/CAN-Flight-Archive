@@ -28,13 +28,15 @@ jobs:
       - name: Install requests
         run: python -m pip install requests
       - name: Run unit tests
-        run: python -m unittest tests.test_collect_rolling_24h -v
+        run: python -m unittest tests.test_collect_rolling_24h tests.test_archive_rolling_24h -v
       - name: Collect and filter the previous 24 hours
         run: python scripts/collect_rolling_24h.py --output rolling-24h-output/collection.json
-      - name: Upload raw pages and filtered arrivals
+      - name: Validate and build durable archive files
+        run: python scripts/archive_rolling_24h.py --input rolling-24h-output/collection.json --archive-root rolling-24h-output/archive
+      - name: Upload raw pages, filtered arrivals, and archive preview
         uses: actions/upload-artifact@v4
         with:
           name: fr24-rolling-24h-prototype
-          path: rolling-24h-output/collection.json
+          path: rolling-24h-output/
           if-no-files-found: error
           retention-days: 14
