@@ -1,8 +1,10 @@
+import datetime as dt
 import gzip
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from scripts.archive_rolling_24h import archive_collection, validate_collection
 
@@ -83,10 +85,9 @@ class RollingArchiveTests(unittest.TestCase):
             self.assertEqual(second_result["new_records"], 0)
             self.assertEqual(second_result["updated_records"], 1)
 
-            day = __import__("datetime").datetime.fromtimestamp(
-                first["arrivals"][0]["actual_arrival_unix"],
-                __import__("zoneinfo").ZoneInfo("Asia/Shanghai"),
-            ).strftime("%Y/%m/%d")
+            day = dt.datetime.fromtimestamp(
+                first["arrivals"][0]["actual_arrival_unix"], ZoneInfo("Asia/Shanghai")
+            ).strftime("%Y/%m")
             daily_files = list((root / "arrivals" / day).glob("*.json"))
             self.assertEqual(len(daily_files), 1)
             daily = json.loads(daily_files[0].read_text(encoding="utf-8"))
