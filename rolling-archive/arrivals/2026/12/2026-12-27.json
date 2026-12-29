@@ -89,8 +89,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 1,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 20:04",
-      "livery_name": "Visit Truly Asia Malaysia 2020 Stickers"
+      "status": "Landed 20:04"
     },
     "fr24:43249d6f": {
       "actual_arrival_unix": 1798373361,
@@ -1410,8 +1409,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 1,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 21:31",
-      "livery_name": "SkyTeam"
+      "status": "Landed 21:31"
     },
     "fr24:4324f4ee": {
       "actual_arrival_unix": 1798375662,
@@ -1565,8 +1563,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 1,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 21:19",
-      "livery_name": "19th Asian Games"
+      "status": "Landed 21:19"
     },
     "fr24:4324fc1a": {
       "actual_arrival_unix": 1798380942,
@@ -2248,8 +2245,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 2,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 22:32",
-      "livery_name": "Flower"
+      "status": "Landed 22:32"
     },
     "fr24:4325138c": {
       "actual_arrival_unix": 1798382541,
@@ -2557,8 +2553,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 2,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 22:35",
-      "livery_name": "Star Alliance"
+      "status": "Landed 22:35"
     },
     "fr24:43251eee": {
       "actual_arrival_unix": 1798381658,
@@ -2624,8 +2619,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 2,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 21:51",
-      "livery_name": "Hometown Henan"
+      "status": "Landed 21:51"
     },
     "fr24:43251f73": {
       "actual_arrival_unix": 1798378898,
@@ -3835,8 +3829,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 3,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 23:31",
-      "livery_name": "Yunnan Peacock"
+      "status": "Landed 23:31"
     },
     "fr24:43255c75": {
       "actual_arrival_unix": 1798387045,
@@ -3858,8 +3851,7 @@
       "source_capture": "CAN-20261228T195400.json.gz",
       "source_page": 3,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 23:57",
-      "livery_name": "Sprinting Xiaoshan"
+      "status": "Landed 23:57"
     },
     "fr24:4325601d": {
       "actual_arrival_unix": 1798383545,
