@@ -90,7 +90,7 @@ def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str
         "fr24_id": flight.get("id") or ident.get("id"),
         "flight_number": nested(ident, "number", "default"),
         "callsign": ident.get("callsign") or flight.get("callsign"),
-        "airline_name": airline.get("name"),
+        "airline_name": normalize_airline_name(airline.get("name")),
         "airline_iata": nested(airline, "code", "iata"),
         "airline_icao": nested(airline, "code", "icao"),
         "origin_iata": nested(airport, "code", "iata"),
@@ -184,6 +184,42 @@ def json_bytes(value: dict) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
+def merge_coverage_intervals(intervals: list, start: int, end: int) -> list:
+    """Merge overlapping or adjacent Unix-time coverage intervals."""
+    values = []
+    for item in intervals:
+        if isinstance(item, dict):
+            left, right = int(item["start_unix"]), int(item["end_unix"])
+        else:
+            left, right = int(item[0]), int(item[1])
+        if right > left:
+            values.append((left, right))
+    if end > start:
+        values.append((start, end))
+    values.sort()
+    merged = []
+    for left, right in values:
+        if merged and left <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], right))
+        else:
+            merged.append((left, right))
+    return [{"start_unix": left, "end_unix": right} for left, right in merged]
+
+
+def coverage_is_full(intervals: list, day_start: int, day_end: int) -> bool:
+    return any(int(item["start_unix"]) <= day_start and int(item["end_unix"]) >= day_end
+               for item in intervals)
+
+
+def normalize_airline_name(value):
+    if not isinstance(value, str):
+        return value
+    # FR24 occasionally omits the closing parenthesis on livery labels.
+    if value.count("(") > value.count(")"):
+        value += ")" * (value.count("(") - value.count(")"))
+    return value
+
+
 def archive_collection(
     collection: dict,
     archive_root: pathlib.Path,
@@ -247,8 +283,34 @@ def archive_collection(
         daily["updated_at"] = collection["captured_at"]
         atomic_write(daily_path, json_bytes(daily))
 
-    # Rebuild a small manifest only after all data files have been written.
+    # Record the actual time coverage contributed by every complete 24-hour
+    # capture. Intervals are clipped to each local calendar day and merged so
+    # a day is "full" only when every second from midnight to midnight is covered.
     arrivals_dir = archive_root / "arrivals"
+    daily_files = sorted(arrivals_dir.glob("*/*/*.json")) if arrivals_dir.exists() else []
+    window_start = int(collection["window_start_unix"])
+    window_end = int(collection["window_end_unix"])
+    for daily_path in daily_files:
+        daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        day = dt.datetime.strptime(daily["arrival_date"], "%Y-%m-%d").replace(tzinfo=TZ)
+        day_start = int(day.timestamp())
+        day_end = day_start + 86400
+        clipped_start = max(window_start, day_start)
+        clipped_end = min(window_end, day_end)
+        if clipped_end <= clipped_start:
+            continue
+        intervals = merge_coverage_intervals(
+            daily.get("coverage_intervals", []), clipped_start, clipped_end
+        )
+        daily["coverage_intervals"] = intervals
+        first_capture = daily.get("first_capture_at")
+        if not first_capture or collection["captured_at"] < first_capture:
+            daily["first_capture_at"] = collection["captured_at"]
+        daily["coverage"] = "full" if coverage_is_full(intervals, day_start, day_end) else "partial"
+        atomic_write(daily_path, json_bytes(daily))
+
+    # Rebuild a small manifest only after all data files and coverage metadata
+    # have been written.
     daily_files = sorted(arrivals_dir.glob("*/*/*.json")) if arrivals_dir.exists() else []
     manifest = {
         "schema_version": 1,
@@ -260,6 +322,8 @@ def archive_collection(
                 "date": json.loads(path.read_text(encoding="utf-8"))["arrival_date"],
                 "path": path.relative_to(archive_root).as_posix(),
                 "record_count": json.loads(path.read_text(encoding="utf-8"))["record_count"],
+                "coverage": json.loads(path.read_text(encoding="utf-8")).get("coverage", "partial"),
+                "first_capture_at": json.loads(path.read_text(encoding="utf-8")).get("first_capture_at"),
             }
             for path in daily_files
         ],
@@ -283,6 +347,8 @@ def archive_collection(
                 "date": item["date"],
                 "record_count": item["record_count"],
                 "file": item["path"],
+                "coverage": item["coverage"],
+                "first_capture_at": item["first_capture_at"],
             }
             for item in manifest["arrival_days"]
         ],
