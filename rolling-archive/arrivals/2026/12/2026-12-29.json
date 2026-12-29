@@ -9820,7 +9820,7 @@
       "aircraft_model": "Airbus A321-231",
       "airline_iata": "MU",
       "airline_icao": "CES",
-      "airline_name": "China Eastern Airlines (SkyTeam Livery",
+      "airline_name": "China Eastern Airlines (SkyTeam Livery)",
       "callsign": "CES2307",
       "estimated_arrival_unix": null,
       "first_seen_at": "2026-12-29T20:19:32+08:00",
@@ -12986,5 +12986,13 @@
   },
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-29T20:19:32+08:00"
+  "updated_at": "2026-12-29T20:19:32+08:00",
+  "coverage": "partial",
+  "first_capture_at": "2026-12-29T10:19:35+08:00",
+  "coverage_intervals": [
+    {
+      "start_unix": 1798473600,
+      "end_unix": 1798546772
+    }
+  ]
 }
