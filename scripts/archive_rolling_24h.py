@@ -255,6 +255,27 @@ def archive_collection(
         "raw_release_tag": raw_release_tag if raw_output_dir is not None else None,
     }
     atomic_write(archive_root / "manifest.json", json_bytes(manifest))
+
+    # Stable public entry point: consumers fetch this one file to discover all
+    # daily partitions without downloading the entire archive.
+    history_index = {
+        "schema_version": 1,
+        "name": "CAN Historical Arrival Flights",
+        "airport": "CAN",
+        "timezone": "Asia/Shanghai",
+        "last_updated": collection["captured_at"],
+        "total_records": sum(item["record_count"] for item in manifest["arrival_days"]),
+        "data_format": "daily_json",
+        "days": [
+            {
+                "date": item["date"],
+                "record_count": item["record_count"],
+                "file": item["path"],
+            }
+            for item in manifest["arrival_days"]
+        ],
+    }
+    atomic_write(archive_root / "history-arrivals.json", json_bytes(history_index))
     return {
         "raw_archive": raw_reference,
         "raw_archive_path": str(raw_path),
