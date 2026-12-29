@@ -3,18 +3,24 @@
   "arrival_days": [
     {
       "date": "2026-12-27",
-      "path": "arrivals/2026/12/2026-12-27.json",
-      "record_count": 179
+      "path": "rolling-archive/arrivals/2026/12/2026-12-27.json",
+      "record_count": 179,
+      "coverage": "partial",
+      "first_capture_at": "2026-12-28T19:54:00+08:00"
     },
     {
       "date": "2026-12-28",
-      "path": "arrivals/2026/12/2026-12-28.json",
-      "record_count": 773
+      "path": "rolling-archive/arrivals/2026/12/2026-12-28.json",
+      "record_count": 773,
+      "coverage": "full",
+      "first_capture_at": "2026-12-28T19:54:00+08:00"
     },
     {
       "date": "2026-12-29",
-      "path": "arrivals/2026/12/2026-12-29.json",
-      "record_count": 590
+      "path": "rolling-archive/arrivals/2026/12/2026-12-29.json",
+      "record_count": 590,
+      "coverage": "partial",
+      "first_capture_at": "2026-12-29T10:19:35+08:00"
     }
   ],
   "generated_at": "2026-12-29T20:19:32+08:00",
