@@ -62,18 +62,30 @@ def nested(value: dict, *keys):
 
 def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str, release_tag: str) -> dict:
     """Compact searchable fields; full original fields remain in the gzip capture."""
-    ident = nested(flight, "flight", "identification") or {}
-    airline = flight.get("airline") or {}
+    # FR24 schedule rows wrap the actual flight object in a top-level
+    # {"flight": {...}} envelope. Keep the legacy fallbacks for older captures.
     flight_info = flight.get("flight") or {}
+    ident = flight_info.get("identification") or nested(flight, "flight", "identification") or {}
+    airline = flight_info.get("airline") or flight.get("airline") or {}
+    aircraft = flight_info.get("aircraft") or flight.get("aircraft") or {}
     airport = nested(flight_info, "airport", "origin") or nested(flight, "airport", "origin") or {}
-    aircraft = flight.get("aircraft") or {}
     model = aircraft.get("model") or {}
-    scheduled = nested(flight, "time", "scheduled", "arrival")
+    scheduled = nested(flight_info, "time", "scheduled", "arrival")
+    if scheduled is None:
+        scheduled = nested(flight, "time", "scheduled", "arrival")
     if scheduled is None:
         scheduled = nested(flight, "flight", "time", "scheduled", "arrival")
-    estimated = nested(flight, "time", "estimated", "arrival")
+    estimated = nested(flight_info, "time", "estimated", "arrival")
+    if estimated is None:
+        estimated = nested(flight, "time", "estimated", "arrival")
     if estimated is None:
         estimated = nested(flight, "flight", "time", "estimated", "arrival")
+    status = (
+        nested(flight_info, "status", "text")
+        or nested(flight_info, "status", "generic", "status", "text")
+        or nested(flight, "status", "text")
+        or nested(flight, "status", "generic", "status", "text")
+    )
     return {
         "fr24_id": flight.get("id") or ident.get("id"),
         "flight_number": nested(ident, "number", "default"),
@@ -85,7 +97,7 @@ def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str
         "origin_icao": nested(airport, "code", "icao"),
         "aircraft_model": model.get("text") or model.get("code"),
         "registration": aircraft.get("registration"),
-        "status": nested(flight, "status", "text") or nested(flight, "status", "generic", "status", "text"),
+        "status": status,
         "scheduled_arrival_unix": scheduled,
         "estimated_arrival_unix": estimated,
         "actual_arrival_unix": actual_arrival(flight),
