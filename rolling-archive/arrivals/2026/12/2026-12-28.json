@@ -17012,5 +17012,13 @@
   },
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-29T20:19:32+08:00"
+  "updated_at": "2026-12-29T20:19:32+08:00",
+  "coverage": "full",
+  "first_capture_at": "2026-12-28T19:54:00+08:00",
+  "coverage_intervals": [
+    {
+      "start_unix": 1798387200,
+      "end_unix": 1798473600
+    }
+  ]
 }
