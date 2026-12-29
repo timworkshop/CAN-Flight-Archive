@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "CAN Historical Arrival Flights",
+  "name": "广州白云机场历史到达航班数据",
   "airport": "CAN",
   "timezone": "Asia/Shanghai",
   "last_updated": "2026-12-28T19:54:00+08:00",
