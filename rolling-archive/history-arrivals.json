@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "CAN Historical Arrival Flights",
+  "airport": "CAN",
+  "timezone": "Asia/Shanghai",
+  "last_updated": "2026-12-28T19:54:00+08:00",
+  "total_records": 771,
+  "data_format": "daily_json",
+  "days": [
+    {
+      "date": "2026-12-27",
+      "record_count": 179,
+      "file": "arrivals/2026/12/2026-12-27.json"
+    },
+    {
+      "date": "2026-12-28",
+      "record_count": 592,
+      "file": "arrivals/2026/12/2026-12-28.json"
+    }
+  ]
+}
