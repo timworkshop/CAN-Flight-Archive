@@ -705,8 +705,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 3,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 00:03",
-      "livery_name": "Jiahewanggang"
+      "status": "Landed 00:03"
     },
     "fr24:43288930": {
       "actual_arrival_unix": 1798477371,
@@ -1102,8 +1101,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 3,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 00:54",
-      "livery_name": "Xi'An Hi-Tech Industries"
+      "status": "Landed 00:54"
     },
     "fr24:4328ab61": {
       "actual_arrival_unix": 1798474295,
@@ -1301,8 +1299,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 3,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 00:29",
-      "livery_name": "Hometown Henan"
+      "status": "Landed 00:29"
     },
     "fr24:4328c0dc": {
       "actual_arrival_unix": 1798477037,
@@ -1390,8 +1387,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 2,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 00:10",
-      "livery_name": "ZheJiang-Aksu"
+      "status": "Landed 00:10"
     },
     "fr24:4328c4f2": {
       "actual_arrival_unix": 1798475296,
@@ -1721,8 +1717,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 04:33",
-      "livery_name": "YIKEDA Tomatoes"
+      "status": "Landed 04:33"
     },
     "fr24:4328f71d": {
       "actual_arrival_unix": 1798485536,
@@ -2162,8 +2157,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 06:23",
-      "livery_name": "787th Boeing 787"
+      "status": "Landed 06:23"
     },
     "fr24:43293f1c": {
       "actual_arrival_unix": 1798489627,
@@ -2207,8 +2201,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 05:24",
-      "livery_name": "PICC"
+      "status": "Landed 05:24"
     },
     "fr24:432940a1": {
       "actual_arrival_unix": 1798490052,
@@ -2538,8 +2531,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 08:52",
-      "livery_name": "Longjack Orang Kampung"
+      "status": "Landed 08:52"
     },
     "fr24:4329cfd0": {
       "actual_arrival_unix": 1798498268,
@@ -2649,8 +2641,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 08:15",
-      "livery_name": "U-FLY Alliance"
+      "status": "Landed 08:15"
     },
     "fr24:4329dc5e": {
       "actual_arrival_unix": 1798520288,
@@ -2672,8 +2663,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 6,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 12:58",
-      "livery_name": "2024 National Day"
+      "status": "Landed 12:58"
     },
     "fr24:4329e0da": {
       "actual_arrival_unix": 1798502618,
@@ -2893,8 +2883,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 4,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 10:02",
-      "livery_name": "Pokémon"
+      "status": "Landed 10:02"
     },
     "fr24:432a003b": {
       "actual_arrival_unix": 1798504797,
@@ -5468,8 +5457,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 5,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 11:01",
-      "livery_name": "Blossoming China"
+      "status": "Landed 11:01"
     },
     "fr24:432a59ea": {
       "actual_arrival_unix": 1798514215,
@@ -6525,8 +6513,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 6,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 12:22",
-      "livery_name": "PICC"
+      "status": "Landed 12:22"
     },
     "fr24:432a821e": {
       "actual_arrival_unix": 1798515678,
@@ -6570,8 +6557,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 5,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 11:35",
-      "livery_name": "Guizhou"
+      "status": "Landed 11:35"
     },
     "fr24:432a84e8": {
       "actual_arrival_unix": 1798522218,
@@ -6725,8 +6711,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 6,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 12:28",
-      "livery_name": "Flower"
+      "status": "Landed 12:28"
     },
     "fr24:432a8c1c": {
       "actual_arrival_unix": 1798516598,
@@ -6946,8 +6931,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 6,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 14:49",
-      "livery_name": "Manchester United"
+      "status": "Landed 14:49"
     },
     "fr24:432a9482": {
       "actual_arrival_unix": 1798517122,
@@ -8421,8 +8405,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 7,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 14:38",
-      "livery_name": "Star Alliance"
+      "status": "Landed 14:38"
     },
     "fr24:432ac362": {
       "actual_arrival_unix": 1798529727,
@@ -9654,8 +9637,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 8,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 17:28",
-      "livery_name": "787th Boeing 787"
+      "status": "Landed 17:28"
     },
     "fr24:432aeca9": {
       "actual_arrival_unix": 1798531922,
@@ -9853,8 +9835,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 8,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 16:49",
-      "livery_name": "SkyTeam"
+      "status": "Landed 16:49"
     },
     "fr24:432af099": {
       "actual_arrival_unix": 1798542750,
@@ -10624,8 +10605,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 8,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 16:39",
-      "livery_name": "Yunnan Peacock"
+      "status": "Landed 16:39"
     },
     "fr24:432b09f6": {
       "actual_arrival_unix": 1798533708,
@@ -10801,8 +10781,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 8,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 18:06",
-      "livery_name": "FairLink"
+      "status": "Landed 18:06"
     },
     "fr24:432b1369": {
       "actual_arrival_unix": 1798533393,
@@ -10912,8 +10891,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 8,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 17:53",
-      "livery_name": "Hainan Free Trade Port"
+      "status": "Landed 17:53"
     },
     "fr24:432b17a9": {
       "actual_arrival_unix": 1798537730,
@@ -11595,8 +11573,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 9,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 20:15",
-      "livery_name": "Longjack Orang Kampung"
+      "status": "Landed 20:15"
     },
     "fr24:432b2ca5": {
       "actual_arrival_unix": 1798543688,
@@ -11838,8 +11815,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 9,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 18:38",
-      "livery_name": "Hometown Henan"
+      "status": "Landed 18:38"
     },
     "fr24:432b32d1": {
       "actual_arrival_unix": 1798545271,
@@ -12719,8 +12695,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 9,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 20:06",
-      "livery_name": "Chinese Silk Ribbon"
+      "status": "Landed 20:06"
     },
     "fr24:432b6094": {
       "actual_arrival_unix": 1798546006,
@@ -12896,8 +12871,7 @@
       "source_capture": "CAN-20261229T201932.json.gz",
       "source_page": 9,
       "source_release_tag": "fr24-raw-2026-12",
-      "status": "Landed 20:17",
-      "livery_name": "Flower"
+      "status": "Landed 20:17"
     },
     "fr24:432b6f65": {
       "actual_arrival_unix": 1798546148,
