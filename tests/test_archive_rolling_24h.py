@@ -6,7 +6,10 @@ import unittest
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from scripts.archive_rolling_24h import archive_collection, validate_collection
+from scripts.archive_rolling_24h import (
+    archive_collection, validate_collection, normalize_airline_name,
+    merge_coverage_intervals, coverage_is_full,
+)
 
 
 def sample_collection(captured_at="2026-12-28T12:00:00+08:00", capture_ts=1798430400):
@@ -77,6 +80,22 @@ def sample_collection(captured_at="2026-12-28T12:00:00+08:00", capture_ts=179843
 
 
 class RollingArchiveTests(unittest.TestCase):
+    def test_coverage_intervals_require_contiguous_full_calendar_day(self):
+        day_start = 1798416000
+        intervals = merge_coverage_intervals([], day_start, day_start + 12 * 3600)
+        intervals = merge_coverage_intervals(intervals, day_start + 12 * 3600, day_start + 86400)
+        self.assertTrue(coverage_is_full(intervals, day_start, day_start + 86400))
+        gap = merge_coverage_intervals([], day_start, day_start + 10)
+        gap = merge_coverage_intervals(gap, day_start + 11, day_start + 86400)
+        self.assertFalse(coverage_is_full(gap, day_start, day_start + 86400))
+
+    def test_normalizes_missing_closing_livery_parenthesis(self):
+        self.assertEqual(
+            normalize_airline_name("China Eastern Airlines (SkyTeam Livery"),
+            "China Eastern Airlines (SkyTeam Livery)",
+        )
+        self.assertEqual(normalize_airline_name("China Eastern Airlines"), "China Eastern Airlines")
+
     def test_rejects_incomplete_pagination(self):
         collection = sample_collection()
         collection["pagination_complete"] = False
@@ -121,6 +140,8 @@ class RollingArchiveTests(unittest.TestCase):
             self.assertEqual(len(daily_files), 1)
             daily = json.loads(daily_files[0].read_text(encoding="utf-8"))
             self.assertEqual(daily["record_count"], 1)
+            self.assertEqual(daily["coverage"], "partial")
+            self.assertEqual(daily["first_capture_at"], first["captured_at"])
             record = next(iter(daily["records"].values()))
             self.assertEqual(record["first_seen_at"], first["captured_at"])
             self.assertEqual(record["last_seen_at"], second["captured_at"])
@@ -139,6 +160,8 @@ class RollingArchiveTests(unittest.TestCase):
             self.assertEqual(history_index["airport"], "CAN")
             self.assertEqual(history_index["total_records"], 1)
             self.assertEqual(history_index["days"][0]["record_count"], 1)
+            self.assertEqual(history_index["days"][0]["coverage"], "partial")
+            self.assertEqual(history_index["days"][0]["first_capture_at"], first["captured_at"])
             self.assertEqual(history_index["days"][0]["file"], "arrivals/2026/12/2026-12-28.json")
             self.assertEqual(history_index["last_updated"], second["captured_at"])
             self.assertEqual(second_result["raw_release_tag"], "fr24-raw-2026-12")
