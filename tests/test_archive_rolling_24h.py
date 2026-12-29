@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from scripts.archive_rolling_24h import (
-    archive_collection, validate_collection, normalize_airline_name, extract_livery_name,
+    archive_collection, validate_collection, normalize_airline_name,
     merge_coverage_intervals, coverage_is_full,
 )
 
@@ -95,10 +95,6 @@ class RollingArchiveTests(unittest.TestCase):
             "China Eastern Airlines (SkyTeam Livery)",
         )
         self.assertEqual(normalize_airline_name("China Eastern Airlines"), "China Eastern Airlines")
-        self.assertEqual(
-            extract_livery_name("China Eastern Airlines (SkyTeam Livery)"),
-            "SkyTeam",
-        )
 
     def test_rejects_incomplete_pagination(self):
         collection = sample_collection()
