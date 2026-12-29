@@ -14,11 +14,11 @@
     {
       "date": "2026-12-29",
       "path": "arrivals/2026/12/2026-12-29.json",
-      "record_count": 263
+      "record_count": 590
     }
   ],
-  "generated_at": "2026-12-29T12:19:33+08:00",
-  "raw_capture": "CAN-20261229T121933.json.gz",
+  "generated_at": "2026-12-29T20:19:32+08:00",
+  "raw_capture": "CAN-20261229T201932.json.gz",
   "raw_release_tag": "fr24-raw-2026-12",
   "schema_version": 1,
   "timezone": "Asia/Shanghai"
