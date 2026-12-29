@@ -104,6 +104,12 @@ class RollingArchiveTests(unittest.TestCase):
             self.assertNotIn("flight", record)
             self.assertEqual(record["source_release_tag"], "fr24-raw-2026-12")
             self.assertTrue((archive_root / "manifest.json").exists())
+            history_index = json.loads((archive_root / "history-arrivals.json").read_text(encoding="utf-8"))
+            self.assertEqual(history_index["airport"], "CAN")
+            self.assertEqual(history_index["total_records"], 1)
+            self.assertEqual(history_index["days"][0]["record_count"], 1)
+            self.assertEqual(history_index["days"][0]["file"], "arrivals/2026/12/2026-12-28.json")
+            self.assertEqual(history_index["last_updated"], second["captured_at"])
             self.assertEqual(second_result["raw_release_tag"], "fr24-raw-2026-12")
 
 
