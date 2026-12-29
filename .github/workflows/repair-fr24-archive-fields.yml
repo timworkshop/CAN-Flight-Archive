@@ -1,0 +1,84 @@
+name: Repair historical CAN archive fields from preserved FR24 capture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fr24-historical-archive-field-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out workflow repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: workflow
+
+      - name: Check out corrected archive script and tests
+        uses: actions/checkout@v4
+        with:
+          ref: prototype/rolling-24h-archive
+          path: prototype-src
+
+      - name: Check out persistent arrival archive
+        uses: actions/checkout@v4
+        with:
+          ref: rolling-24h-arrival-archive
+          path: archive-store
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run archive tests
+        working-directory: prototype-src
+        run: python -m unittest tests.test_archive_rolling_24h -v
+
+      - name: Download preserved original FR24 capture
+        run: |
+          mkdir -p repair-input repair-output/raw
+          curl --fail --location --retry 3 \
+            "https://github.com/timworkshop/CAN-Flight-Archive/releases/download/fr24-raw-2026-12/CAN-20261228T195400.json.gz" \
+            --output repair-output/CAN-20261228T195400.json.gz
+
+      - name: Restore collection JSON from gzip capture
+        run: |
+          python - <<'PY'
+          import gzip
+          from pathlib import Path
+          source = Path("repair-output/CAN-20261228T195400.json.gz")
+          target = Path("repair-input/collection.json")
+          with gzip.open(source, "rb") as src, target.open("wb") as dst:
+              dst.write(src.read())
+          print(f"Restored {target.stat().st_size} bytes")
+          PY
+
+      - name: Rebuild historical daily indexes with corrected field mapping
+        working-directory: prototype-src
+        run: |
+          python scripts/archive_rolling_24h.py \
+            --input ../repair-input/collection.json \
+            --archive-root ../archive-store/rolling-archive \
+            --raw-output-dir ../repair-output/raw
+
+      - name: Commit repaired daily JSON files
+        working-directory: archive-store
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rolling-archive/arrivals rolling-archive/manifest.json rolling-archive/history-arrivals.json
+          if git diff --cached --quiet; then
+            echo "No repaired archive changes detected."
+          else
+            git commit -m "Repair FR24 arrival metadata fields from preserved raw capture"
+            git push origin HEAD:rolling-24h-arrival-archive
+          fi
