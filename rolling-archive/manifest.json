@@ -2,29 +2,36 @@
   "airport": "CAN",
   "arrival_days": [
     {
+      "coverage": "partial",
       "date": "2026-12-27",
-      "path": "rolling-archive/arrivals/2026/12/2026-12-27.json",
-      "record_count": 179,
-      "coverage": "partial",
-      "first_capture_at": "2026-12-28T19:54:00+08:00"
+      "first_capture_at": "2026-12-28T19:54:00+08:00",
+      "path": "arrivals/2026/12/2026-12-27.json",
+      "record_count": 179
     },
     {
-      "date": "2026-12-28",
-      "path": "rolling-archive/arrivals/2026/12/2026-12-28.json",
-      "record_count": 773,
       "coverage": "full",
-      "first_capture_at": "2026-12-28T19:54:00+08:00"
+      "date": "2026-12-28",
+      "first_capture_at": "2026-12-28T19:54:00+08:00",
+      "path": "arrivals/2026/12/2026-12-28.json",
+      "record_count": 773
     },
     {
+      "coverage": "full",
       "date": "2026-12-29",
-      "path": "rolling-archive/arrivals/2026/12/2026-12-29.json",
-      "record_count": 590,
+      "first_capture_at": "2026-12-29T10:19:35+08:00",
+      "path": "arrivals/2026/12/2026-12-29.json",
+      "record_count": 761
+    },
+    {
       "coverage": "partial",
-      "first_capture_at": "2026-12-29T10:19:35+08:00"
+      "date": "2026-12-30",
+      "first_capture_at": "2026-12-30T00:18:59+08:00",
+      "path": "arrivals/2026/12/2026-12-30.json",
+      "record_count": 11
     }
   ],
-  "generated_at": "2026-12-29T20:19:32+08:00",
-  "raw_capture": "CAN-20261229T201932.json.gz",
+  "generated_at": "2026-12-30T00:18:59+08:00",
+  "raw_capture": "CAN-20261230T001859.json.gz",
   "raw_release_tag": "fr24-raw-2026-12",
   "schema_version": 1,
   "timezone": "Asia/Shanghai"
