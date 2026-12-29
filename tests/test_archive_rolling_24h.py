@@ -11,10 +11,34 @@ from scripts.archive_rolling_24h import archive_collection, validate_collection
 
 def sample_collection(captured_at="2026-12-28T12:00:00+08:00", capture_ts=1798430400):
     arrival_ts = capture_ts - 600
+    # Match the actual FR24 schedule-row envelope: the flight details
+    # (including airline, aircraft, status and times) live inside flight.
     flight = {
-        "id": "fr24-flight-123",
-        "flight": {"time": {"real": {"arrival": arrival_ts}}},
-        "airline": {"name": "Example Air"},
+        "flight": {
+            "identification": {
+                "id": "fr24-flight-123",
+                "number": {"default": "EX123"},
+                "callsign": "EXA123",
+            },
+            "status": {
+                "text": "Landed 12:00",
+                "generic": {"status": {"text": "landed"}},
+            },
+            "aircraft": {
+                "model": {"code": "A320", "text": "Airbus A320"},
+                "registration": "B-TEST",
+            },
+            "airline": {
+                "name": "Example Air",
+                "code": {"iata": "EX", "icao": "EXA"},
+            },
+            "airport": {"origin": {"code": {"iata": "PEK", "icao": "ZBAA"}}},
+            "time": {
+                "scheduled": {"arrival": arrival_ts - 300},
+                "estimated": {"arrival": None},
+                "real": {"arrival": arrival_ts},
+            },
+        }
     }
     payload = {
         "result": {"response": {"airport": {"pluginData": {
@@ -103,6 +127,13 @@ class RollingArchiveTests(unittest.TestCase):
             self.assertEqual(record["actual_arrival_unix"], second["arrivals"][0]["actual_arrival_unix"])
             self.assertNotIn("flight", record)
             self.assertEqual(record["source_release_tag"], "fr24-raw-2026-12")
+            self.assertEqual(record["registration"], "B-TEST")
+            self.assertEqual(record["airline_name"], "Example Air")
+            self.assertEqual(record["airline_iata"], "EX")
+            self.assertEqual(record["aircraft_model"], "Airbus A320")
+            self.assertEqual(record["status"], "Landed 12:00")
+            self.assertEqual(record["flight_number"], "EX123")
+            self.assertEqual(record["origin_iata"], "PEK")
             self.assertTrue((archive_root / "manifest.json").exists())
             history_index = json.loads((archive_root / "history-arrivals.json").read_text(encoding="utf-8"))
             self.assertEqual(history_index["airport"], "CAN")
