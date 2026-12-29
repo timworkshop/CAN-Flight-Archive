@@ -260,7 +260,7 @@ def archive_collection(
     # daily partitions without downloading the entire archive.
     history_index = {
         "schema_version": 1,
-        "name": "CAN Historical Arrival Flights",
+        "name": "广州白云机场历史到达航班数据",
         "airport": "CAN",
         "timezone": "Asia/Shanghai",
         "last_updated": collection["captured_at"],
