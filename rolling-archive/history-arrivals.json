@@ -15,12 +15,12 @@
     {
       "date": "2026-12-29",
       "file": "arrivals/2026/12/2026-12-29.json",
-      "record_count": 175
+      "record_count": 263
     }
   ],
-  "last_updated": "2026-12-29T10:19:35+08:00",
+  "last_updated": "2026-12-29T12:19:33+08:00",
   "name": "广州白云机场历史到达航班数据",
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "total_records": 1127
+  "total_records": 1215
 }
