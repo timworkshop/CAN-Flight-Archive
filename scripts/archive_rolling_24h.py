@@ -91,7 +91,6 @@ def normalized_arrival(flight: dict, page: int, capture: str, raw_reference: str
         "flight_number": nested(ident, "number", "default"),
         "callsign": ident.get("callsign") or flight.get("callsign"),
         "airline_name": normalize_airline_name(airline.get("name")),
-        "livery_name": extract_livery_name(normalize_airline_name(airline.get("name"))),
         "airline_iata": nested(airline, "code", "iata"),
         "airline_icao": nested(airline, "code", "icao"),
         "origin_iata": nested(airport, "code", "iata"),
@@ -219,16 +218,6 @@ def normalize_airline_name(value):
     if value.count("(") > value.count(")"):
         value += ")" * (value.count("(") - value.count(")"))
     return value
-
-
-def extract_livery_name(airline_name):
-    """Extract the paint scheme from a parenthesized airline label."""
-    if not isinstance(airline_name, str) or "(" not in airline_name or not airline_name.endswith(")"):
-        return None
-    label = airline_name.rsplit("(", 1)[1][:-1].strip()
-    if label.lower().endswith(" livery"):
-        label = label[:-7].strip()
-    return label or None
 
 
 def archive_collection(
