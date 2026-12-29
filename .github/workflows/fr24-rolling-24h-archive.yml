@@ -93,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rolling-archive/arrivals rolling-archive/manifest.json
+          git add rolling-archive/arrivals rolling-archive/manifest.json rolling-archive/history-arrivals.json
           if git diff --cached --quiet; then
             echo "No arrival-index changes to commit."
           else
@@ -109,5 +109,6 @@ jobs:
             rolling-24h-output/collection.json
             rolling-24h-output/raw/*.json.gz
             archive-store/rolling-archive/manifest.json
+            archive-store/rolling-archive/history-arrivals.json
           if-no-files-found: error
           retention-days: 14
