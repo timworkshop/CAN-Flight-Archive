@@ -27,11 +27,11 @@
       "date": "2026-12-30",
       "first_capture_at": "2026-12-30T00:18:59+08:00",
       "path": "arrivals/2026/12/2026-12-30.json",
-      "record_count": 89
+      "record_count": 136
     }
   ],
-  "generated_at": "2026-12-30T04:19:03+08:00",
-  "raw_capture": "CAN-20261230T041903.json.gz",
+  "generated_at": "2026-12-30T08:19:09+08:00",
+  "raw_capture": "CAN-20261230T081909.json.gz",
   "raw_release_tag": "fr24-raw-2026-12",
   "schema_version": 1,
   "timezone": "Asia/Shanghai"
