@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 
 from scripts.archive_rolling_24h import (
     archive_collection, validate_collection, normalize_airline_name,
-    merge_coverage_intervals, coverage_is_full,
+    merge_coverage_intervals, coverage_is_full, record_key,
+    t1_source_is_eligible,
 )
 
 
@@ -88,6 +89,91 @@ class RollingArchiveTests(unittest.TestCase):
         gap = merge_coverage_intervals([], day_start, day_start + 10)
         gap = merge_coverage_intervals(gap, day_start + 11, day_start + 86400)
         self.assertFalse(coverage_is_full(gap, day_start, day_start + 86400))
+
+    def test_t1_source_waits_until_0800_and_requires_full_coverage(self):
+        tz = ZoneInfo("Asia/Shanghai")
+        day_start = int(dt.datetime(2026, 12, 28, tzinfo=tz).timestamp())
+        day_end = day_start + 86400
+        daily = {
+            "arrival_date": "2026-12-28",
+            "coverage": "full",
+            "coverage_intervals": [{"start_unix": day_start, "end_unix": day_end}],
+        }
+        self.assertFalse(t1_source_is_eligible(
+            daily, dt.datetime(2026, 12, 29, 7, 59, tzinfo=tz)
+        ))
+        self.assertTrue(t1_source_is_eligible(
+            daily, dt.datetime(2026, 12, 29, 8, 0, tzinfo=tz)
+        ))
+        partial = dict(daily, coverage="partial")
+        self.assertFalse(t1_source_is_eligible(
+            partial, dt.datetime(2026, 12, 29, 9, 0, tzinfo=tz)
+        ))
+        gap = dict(daily, coverage_intervals=[
+            {"start_unix": day_start, "end_unix": day_end - 1}
+        ])
+        self.assertFalse(t1_source_is_eligible(
+            gap, dt.datetime(2026, 12, 29, 9, 0, tzinfo=tz)
+        ))
+        self.assertFalse(t1_source_is_eligible(
+            daily, dt.datetime(2026, 12, 30, 9, 0, tzinfo=tz)
+        ))
+
+    def test_fallback_record_key_survives_mutable_metadata_and_six_captures(self):
+        tz = ZoneInfo("Asia/Shanghai")
+        base_capture = int(dt.datetime(2026, 12, 28, 12, 0, tzinfo=tz).timestamp())
+        fixed_arrival = base_capture - 600
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive_root = root / "archive"
+            raw_output_dir = root / "raw"
+            for i in range(6):
+                capture_ts = base_capture + i * 4 * 3600
+                captured_at = dt.datetime.fromtimestamp(capture_ts, tz).isoformat()
+                collection = sample_collection(captured_at=captured_at, capture_ts=capture_ts)
+                flight = collection["arrivals"][0]["flight"]
+                ident = flight["flight"]["identification"]
+                ident.pop("id", None)
+                ident.pop("row", None)
+                flight["flight"]["time"]["real"]["arrival"] = fixed_arrival
+                flight["flight"]["time"]["scheduled"]["arrival"] = fixed_arrival - 300
+                collection["arrivals"][0]["actual_arrival_unix"] = fixed_arrival
+                flight["flight"]["aircraft"]["registration"] = f"B-TEST{i}"
+                flight["flight"]["status"]["text"] = f"Landed update {i}"
+                result = archive_collection(collection, archive_root, raw_output_dir)
+                self.assertEqual(result["new_records"], 1 if i == 0 else 0)
+                self.assertEqual(result["updated_records"], 0 if i == 0 else 1)
+
+            daily_path = archive_root / "arrivals/2026/12/2026-12-28.json"
+            daily = json.loads(daily_path.read_text(encoding="utf-8"))
+            self.assertEqual(daily["record_count"], 1)
+            self.assertEqual(len(daily["records"]), 1)
+            history = json.loads((archive_root / "history-arrivals.json").read_text(encoding="utf-8"))
+            self.assertEqual(history["total_records"], 1)
+
+    def test_next_day_capture_assigns_late_night_arrival_to_previous_day(self):
+        tz = ZoneInfo("Asia/Shanghai")
+        capture_ts = int(dt.datetime(2026, 12, 30, 0, 17, tzinfo=tz).timestamp())
+        arrival_ts = int(dt.datetime(2026, 12, 29, 23, 59, tzinfo=tz).timestamp())
+        captured_at = dt.datetime.fromtimestamp(capture_ts, tz).isoformat()
+        collection = sample_collection(captured_at=captured_at, capture_ts=capture_ts)
+        flight = collection["arrivals"][0]["flight"]
+        flight["flight"]["time"]["real"]["arrival"] = arrival_ts
+        flight["flight"]["time"]["scheduled"]["arrival"] = arrival_ts - 300
+        collection["arrivals"][0]["actual_arrival_unix"] = arrival_ts
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive_root = root / "archive"
+            result = archive_collection(collection, archive_root, root / "raw")
+            self.assertEqual(result["arrival_days_touched"], ["2026-12-29"])
+            previous_day = archive_root / "arrivals/2026/12/2026-12-29.json"
+            next_day = archive_root / "arrivals/2026/12/2026-12-30.json"
+            self.assertTrue(previous_day.exists())
+            self.assertFalse(next_day.exists())
+            daily = json.loads(previous_day.read_text(encoding="utf-8"))
+            self.assertEqual(daily["record_count"], 1)
+            self.assertEqual(next(iter(daily["records"].values()))["actual_arrival_unix"], arrival_ts)
 
     def test_normalizes_missing_closing_livery_parenthesis(self):
         self.assertEqual(
