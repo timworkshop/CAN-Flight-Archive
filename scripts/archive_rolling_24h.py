@@ -38,8 +38,9 @@ def actual_arrival(flight: dict) -> int | None:
 
 
 def record_key(flight: dict) -> str:
-    """Prefer FR24 identity; use a content hash when the source has no stable ID."""
-    identification = ((flight.get("flight") or {}).get("identification") or {})
+    """Return a stable flight identity across repeated captures and metadata changes."""
+    flight_info = flight.get("flight") if isinstance(flight.get("flight"), dict) else flight
+    identification = flight_info.get("identification") or {}
     candidates = (
         flight.get("id"),
         identification.get("id"),
@@ -48,6 +49,30 @@ def record_key(flight: dict) -> str:
     for value in candidates:
         if value not in (None, ""):
             return "fr24:" + str(value)
+
+    # A content hash is not a safe identity: registration, status and other
+    # mutable fields can change between captures. Build a fallback from flight
+    # identity and scheduled-arrival fields instead.
+    number = nested(identification, "number", "default")
+    callsign = identification.get("callsign") or flight_info.get("callsign")
+    origin = nested(flight_info, "airport", "origin") or {}
+    origin_code = nested(origin, "code", "iata") or nested(origin, "code", "icao")
+    airline = flight_info.get("airline") or {}
+    airline_code = nested(airline, "code", "iata") or nested(airline, "code", "icao")
+    scheduled = nested(flight_info, "time", "scheduled", "arrival")
+
+    flight_designator = number or callsign
+    if all(value not in (None, "") for value in
+           (flight_designator, origin_code, airline_code, scheduled)):
+        identity = [str(flight_designator).strip().upper(),
+                    str(origin_code).strip().upper(),
+                    str(airline_code).strip().upper(),
+                    int(scheduled)]
+        canonical = json.dumps(identity, ensure_ascii=False, separators=(",", ":"))
+        return "composite:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    # Last-resort fallback only when the source omits fields needed for a
+    # stable composite identity. This is explicitly less reliable.
     canonical = json.dumps(flight, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -209,6 +234,33 @@ def merge_coverage_intervals(intervals: list, start: int, end: int) -> list:
 def coverage_is_full(intervals: list, day_start: int, day_end: int) -> bool:
     return any(int(item["start_unix"]) <= day_start and int(item["end_unix"]) >= day_end
                for item in intervals)
+
+
+def t1_source_is_eligible(daily: dict, now: dt.datetime | None = None) -> bool:
+    """Allow yesterday's daily file as a T-1 source only after 08:00 and full coverage."""
+    try:
+        arrival_day = dt.date.fromisoformat(daily["arrival_date"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    local_now = now or dt.datetime.now(TZ)
+    if local_now.tzinfo is None:
+        local_now = local_now.replace(tzinfo=TZ)
+    # This gate is specifically for yesterday, never an older or future file.
+    if arrival_day != local_now.astimezone(TZ).date() - dt.timedelta(days=1):
+        return False
+    eligible_after = dt.datetime.combine(
+        arrival_day + dt.timedelta(days=1), dt.time(8, 0), tzinfo=TZ
+    )
+    if local_now.astimezone(TZ) < eligible_after:
+        return False
+    if daily.get("coverage") != "full":
+        return False
+    day_start = int(dt.datetime.combine(arrival_day, dt.time.min, tzinfo=TZ).timestamp())
+    day_end = day_start + 86400
+    intervals = daily.get("coverage_intervals")
+    if not isinstance(intervals, list):
+        return False
+    return coverage_is_full(intervals, day_start, day_end)
 
 
 def normalize_airline_name(value):
