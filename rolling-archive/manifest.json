@@ -23,15 +23,22 @@
       "record_count": 761
     },
     {
-      "coverage": "partial",
+      "coverage": "full",
       "date": "2026-12-30",
       "first_capture_at": "2026-12-30T00:18:59+08:00",
       "path": "arrivals/2026/12/2026-12-30.json",
-      "record_count": 621
+      "record_count": 795
+    },
+    {
+      "coverage": "partial",
+      "date": "2026-12-31",
+      "first_capture_at": "2026-12-31T00:19:18+08:00",
+      "path": "arrivals/2026/12/2026-12-31.json",
+      "record_count": 16
     }
   ],
-  "generated_at": "2026-12-30T20:19:08+08:00",
-  "raw_capture": "CAN-20261230T201908.json.gz",
+  "generated_at": "2026-12-31T00:19:18+08:00",
+  "raw_capture": "CAN-20261231T001918.json.gz",
   "raw_release_tag": "fr24-raw-2026-12",
   "schema_version": 1,
   "timezone": "Asia/Shanghai"
