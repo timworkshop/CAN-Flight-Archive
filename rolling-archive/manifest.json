@@ -41,11 +41,11 @@
       "date": "2027-01-01",
       "first_capture_at": "2027-01-01T00:19:18+08:00",
       "path": "arrivals/2027/01/2027-01-01.json",
-      "record_count": 456
+      "record_count": 615
     }
   ],
-  "generated_at": "2027-01-01T16:19:03+08:00",
-  "raw_capture": "CAN-20270101T161903.json.gz",
+  "generated_at": "2027-01-01T20:19:03+08:00",
+  "raw_capture": "CAN-20270101T201903.json.gz",
   "raw_release_tag": "fr24-raw-2027-01",
   "schema_version": 1,
   "timezone": "Asia/Shanghai"
