@@ -1,20 +1,83 @@
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const DATA_URL="https://raw.githubusercontent.com/timworkshop/CAN-Flight-Archive/main/web-data/latest.json";
 const VERSION="0.1.0";
+const AIRLINES=[
+ {key:"MU",name:"中国东方航空",iata:"MU",icao:"CES",aliases:["东方航空","中国东方航空","东航","China Eastern","China Eastern Airlines","China Eastern Airlines Cargo"]},
+ {key:"CZ",name:"中国南方航空",iata:"CZ",icao:"CSN",aliases:["南方航空","中国南方航空","南航","China Southern","China Southern Airlines","China Southern Cargo"]},
+ {key:"CA",name:"中国国际航空",iata:"CA",icao:"CCA",aliases:["中国国航","国航","中国国际航空","Air China","Air China Cargo"]},
+ {key:"3U",name:"四川航空",iata:"3U",icao:"CSC",aliases:["四川航空","川航","Sichuan Airlines"]},
+ {key:"HU",name:"海南航空",iata:"HU",icao:"CHH",aliases:["海南航空","海航","Hainan Airlines"]},
+ {key:"ZH",name:"深圳航空",iata:"ZH",icao:"CSZ",aliases:["深圳航空","深航","Shenzhen Airlines"]},
+ {key:"MF",name:"厦门航空",iata:"MF",icao:"CXA",aliases:["厦门航空","厦航","Xiamen Airlines"]},
+ {key:"SC",name:"山东航空",iata:"SC",icao:"CDG",aliases:["山东航空","山航","Shandong Airlines"]},
+ {key:"FM",name:"上海航空",iata:"FM",icao:"CSH",aliases:["上海航空","上航","Shanghai Airlines"]},
+ {key:"HO",name:"吉祥航空",iata:"HO",icao:"DKH",aliases:["吉祥航空","Juneyao Airlines"]},
+ {key:"9C",name:"春秋航空",iata:"9C",icao:"CQH",aliases:["春秋航空","Spring Airlines"]},
+ {key:"KN",name:"中国联合航空",iata:"KN",icao:"CUA",aliases:["中国联合航空","中联航","China United Airlines"]},
+ {key:"TV",name:"西藏航空",iata:"TV",icao:"TBA",aliases:["西藏航空","Tibet Airlines"]},
+ {key:"EU",name:"成都航空",iata:"EU",icao:"UEA",aliases:["成都航空","Chengdu Airlines"]},
+ {key:"GJ",name:"长龙航空",iata:"GJ",icao:"CDC",aliases:["长龙航空","Loong Air"]},
+ {key:"8L",name:"祥鹏航空",iata:"8L",icao:"LKE",aliases:["祥鹏航空","Lucky Air"]},
+ {key:"BK",name:"奥凯航空",iata:"BK",icao:"OKA",aliases:["奥凯航空","Okay Airways"]},
+ {key:"QW",name:"青岛航空",iata:"QW",icao:"QDA",aliases:["青岛航空","Qingdao Airlines"]},
+ {key:"GT",name:"桂林航空",iata:"GT",icao:"CGH",aliases:["桂林航空","Guilin Airlines"]},
+ {key:"DZ",name:"东海航空",iata:"DZ",icao:"EPA",aliases:["东海航空","Donghai Airlines"]},
+ {key:"Y8",name:"扬子江航空",iata:"Y8",icao:"YZR",aliases:["扬子江航空","Yangtze River Airlines"]},
+ {key:"KJ",name:"龙江航空",iata:"KJ",icao:"SNG",aliases:["龙江航空","Longjiang Airlines"]},
+ {key:"KN",name:"中国联合航空",iata:"KN",icao:"CUA",aliases:["China United Airlines"]},
+ {key:"CX",name:"国泰航空",iata:"CX",icao:"CPA",aliases:["国泰航空","国泰","Cathay Pacific"]},
+ {key:"BR",name:"长荣航空",iata:"BR",icao:"EVA",aliases:["长荣航空","EVA Air"]},
+ {key:"CI",name:"中华航空",iata:"CI",icao:"CAL",aliases:["中华航空","China Airlines","China Airlines Cargo"]},
+ {key:"JL",name:"日本航空",iata:"JL",icao:"JAL",aliases:["日本航空","日航","Japan Airlines"]},
+ {key:"NH",name:"全日本空输",iata:"NH",icao:"ANA",aliases:["全日空","全日本空输","All Nippon Airways","ANA"]},
+ {key:"KE",name:"大韩航空",iata:"KE",icao:"KAL",aliases:["大韩航空","Korean Air"]},
+ {key:"OZ",name:"韩亚航空",iata:"OZ",icao:"AAR",aliases:["韩亚航空","Asiana Airlines"]},
+ {key:"SQ",name:"新加坡航空",iata:"SQ",icao:"SIA",aliases:["新加坡航空","Singapore Airlines"]},
+ {key:"TG",name:"泰国国际航空",iata:"TG",icao:"THA",aliases:["泰国航空","泰国国际航空","Thai Airways"]},
+ {key:"MH",name:"马来西亚航空",iata:"MH",icao:"MAS",aliases:["马来西亚航空","Malaysia Airlines"]},
+ {key:"VN",name:"越南航空",iata:"VN",icao:"HVN",aliases:["越南航空","Vietnam Airlines"]},
+ {key:"EK",name:"阿联酋航空",iata:"EK",icao:"UAE",aliases:["阿联酋航空","Emirates"]},
+ {key:"QR",name:"卡塔尔航空",iata:"QR",icao:"QTR",aliases:["卡塔尔航空","Qatar Airways"]},
+ {key:"EY",name:"阿提哈德航空",iata:"EY",icao:"ETD",aliases:["阿提哈德航空","Etihad Airways"]},
+ {key:"TK",name:"土耳其航空",iata:"TK",icao:"THY",aliases:["土耳其航空","Turkish Airlines"]},
+ {key:"LH",name:"汉莎航空",iata:"LH",icao:"DLH",aliases:["汉莎航空","Lufthansa"]},
+ {key:"AF",name:"法国航空",iata:"AF",icao:"AFR",aliases:["法国航空","Air France"]},
+ {key:"KL",name:"荷兰皇家航空",iata:"KL",icao:"KLM",aliases:["荷兰皇家航空","荷航","KLM","KLM Royal Dutch Airlines"]},
+ {key:"BA",name:"英国航空",iata:"BA",icao:"BAW",aliases:["英国航空","British Airways"]},
+ {key:"QF",name:"澳洲航空",iata:"QF",icao:"QFA",aliases:["澳洲航空","Qantas"]},
+ {key:"UA",name:"美国联合航空",iata:"UA",icao:"UAL",aliases:["美国联合航空","联合航空","United Airlines"]},
+ {key:"AA",name:"美国航空",iata:"AA",icao:"AAL",aliases:["美国航空","American Airlines"]},
+ {key:"DL",name:"达美航空",iata:"DL",icao:"DAL",aliases:["达美航空","Delta Air Lines","Delta Airlines"]},
+ {key:"UPS",name:"UPS航空",iata:"5X",icao:"UPS",aliases:["UPS航空","UPS Airlines"]},
+ {key:"FX",name:"联邦快递航空",iata:"FX",icao:"FDX",aliases:["联邦快递","联邦快递航空","FedEx","FedEx Express"]},
+ {key:"5Y",name:"亚特拉斯航空",iata:"5Y",icao:" एटल",aliases:["亚特拉斯航空","Atlas Air"]}
+];
+function norm(s){return String(s||"").trim().toLowerCase().replace(/[\\s._-]+/g,"");}
+function airlineFor(r){
+ const name=norm(r.airline),iata=norm(r.airline_iata),icao=norm(r.airline_icao);
+ return AIRLINES.find(a=>[a.iata,a.icao].some(x=>norm(x)===iata||norm(x)===icao)||a.aliases.some(x=>name.includes(norm(x))))||null;
+}
+function airlineQueryMatch(r,q){
+ if(!q)return true;
+ const query=norm(q),mapped=AIRLINES.find(a=>[a.iata,a.icao].some(x=>norm(x)===query)||a.aliases.some(x=>norm(x)===query)||norm(a.name)===query);
+ if(mapped){const own=airlineFor(r);return !!own&&own.key===mapped.key || norm(r.airline_iata)===norm(mapped.iata)||norm(r.airline_icao)===norm(mapped.icao)||String(r.flight_number||"").toUpperCase().startsWith(mapped.iata);}
+ return [r.airline,r.airline_iata,r.airline_icao].some(v=>norm(v).includes(query));
+}
+
 let cached=null,cachedAt=0;
 const windows=new Map();
 const SYSTEM=[
 "你是 CAN 航班档案智能分析助手，只能依据工具返回的航班档案数据回答。",
 "数据来源是广州白云机场 CAN 的 FR24 到达航班时刻表快照，不等同于机场全部实际起降记录。",
 "classification=unknown 表示无法可靠分类，绝不能擅自称为客运或货运；cargo 也只是采集程序依据机型标记的类别。",
-"没有检索到记录时明确说明，不得编造航班号、航空公司、时间、数量或趋势。",
+"航空公司查询必须优先使用程序统一映射表，支持中文名、英文名、IATA二字码和ICAO三字码；不要只针对个别航空公司硬编码。映射未覆盖时如实说明未识别，不可猜测。原始航空公司名称应保留，规范名称仅用于匹配和汇总。",\n"没有检索到记录时明确说明，不得编造航班号、航空公司、时间、数量或趋势。",
 "当前版本只分析 latest.json 最新快照。询问过去几天、周或月的变化时，必须说明历史对比尚未启用，不可推断历史趋势。",
 "时间按 Asia/Shanghai（北京时间）解释。缺失字段必须说明。",
 "回答中文，先给结论，再列关键依据，区分数据事实与解释。"
 ].join("\n");
 const TOOLS=[
 {type:"function",function:{name:"get_overview",description:"读取当前最新 CAN 到达航班快照的统计概览、航空公司和出发地分布。",parameters:{type:"object",properties:{},additionalProperties:false}}},
-{type:"function",function:{name:"search_flights",description:"按航班号、航空公司名称/二字码/三字码、出发地、机型名称/ICAO机型代码、注册号或状态筛选当前快照。支持南方航空与 China Southern、CZ/CSN 的别名匹配；波音747可匹配B744等747家族机型代码。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
+{type:"function",function:{name:"search_flights",description:"按航班号、航空公司中文名/英文名/IATA二字码/ICAO三字码（统一映射表匹配）、出发地、机型名称/ICAO机型代码、注册号或状态筛选当前快照。航空公司通过统一代码—名称映射表识别，支持中文简称、中文全称、英文名称、IATA二字码及ICAO三字码；未收录代码不猜测。波音747可匹配B744等747家族机型代码。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
 {type:"function",function:{name:"group_flights",description:"按航空公司、出发地、机型、分类或状态统计当前快照中的航班数量。",parameters:{type:"object",properties:{dimension:{type:"string",enum:["airline","origin","aircraft","classification","status"]},limit:{type:"integer"}},required:["dimension"],additionalProperties:false}}}
 ];
 function json(x,s=200){return new Response(JSON.stringify(x),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});}
@@ -30,7 +93,7 @@ async function load(){
 function row(item){
  const f=item&&item.flight||{},d=f.flight||{},id=d.identification||{},a=d.airport||{},o=a.origin||{},ac=d.aircraft||{},m=ac.model||{},sc=d.time&&d.time.scheduled||{},rt=d.time&&d.time.real||{},st=d.status||{};
  const airline=d.airline||d.owner||{},code=airline.code||{},sa=sc.arrival||null,ra=rt.arrival||null;
- return {flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:airline.name||"",airline_iata:code.iata||"",airline_icao:code.icao||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
+ const base={flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:airline.name||"",airline_iata:code.iata||"",airline_icao:code.icao||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
 }
 function group(rs,k){const m=new Map();for(const r of rs){const v=r[k]||"未提供";m.set(v,(m.get(v)||0)+1);}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);}
 function summary(d){const rs=d.records.map(row);return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(rs,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
@@ -39,18 +102,11 @@ function tool(name,args,d){
  if(name==="get_overview")return summary(d);
  if(name==="search_flights"){
   const filters={};for(const k of ["flight_number","registration","status"])if(typeof args[k]==="string"&&args[k].trim())filters[k]=args[k].trim().toLowerCase();
-  const airlineQuery=typeof args.airline==="string"?args.airline.trim().toLowerCase():"";
+  const airlineQuery=typeof args.airline==="string"?args.airline.trim():"";
   const aircraftQuery=typeof args.aircraft==="string"?args.aircraft.trim().toLowerCase():"";
   const origin=typeof args.origin==="string"?args.origin.trim().toLowerCase():"";
   if(!Object.keys(filters).length&&!airlineQuery&&!aircraftQuery&&!origin)return {error:"至少需要一个筛选条件"};
-  const airlineMatch=(r,q)=>{
-   if(!q)return true;
-   const hay=[r.airline,r.airline_iata,r.airline_icao,r.flight_number,r.callsign].join(" ").toLowerCase();
-   if(q.includes("南方航空")||q.includes("china southern"))return hay.includes("china southern");
-   if(q==="cz"||q==="csn")return r.airline_iata.toLowerCase()==="cz"||r.airline_icao.toLowerCase()==="csn"||/^cz/i.test(r.flight_number);
-   return hay.includes(q);
-  };
-  const aircraftMatch=(r,q)=>{
+  const airlineMatch=(r,q)=>airlineQueryMatch(r,q);\n  const aircraftMatch=(r,q)=>{
    if(!q)return true;
    const code=String(r.aircraft_code||"").toLowerCase(),name=String(r.aircraft||"").toLowerCase();
    if(q==="b744")return code==="b744"||name.includes("747-400");
@@ -64,7 +120,7 @@ function tool(name,args,d){
  if(name==="group_flights"){
   const keys={airline:"airline",origin:"origin_code",aircraft:"aircraft",classification:"classification",status:"status"};
   const k=keys[args.dimension];if(!k)return {error:"不支持的分组维度"};
-  const gs=group(rs,k),limit=Math.min(30,Math.max(1,Number(args.limit)||15));
+  const groupRows=args.dimension==="airline"?rs.map(r=>({...r,airline:r.airline_canonical||r.airline})):rs;\n  const gs=group(groupRows,k),limit=Math.min(30,Math.max(1,Number(args.limit)||15));
   return {dimension:args.dimension,total_groups:gs.length,groups:gs.slice(0,limit)};
  }
  return {error:"未知工具"};
