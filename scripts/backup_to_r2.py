@@ -45,6 +45,7 @@ http.headers.update({
     "X-GitHub-Api-Version": "2022-11-28",
 })
 uploaded: list[dict[str, Any]] = []
+inventory: list[dict[str, Any]] = []
 skipped = 0
 
 
@@ -88,6 +89,13 @@ def upload_file(path: pathlib.Path, key: str, source_path: str, source_commit: s
     old = head(key)
     if old and (old.get("Metadata") or {}).get("source-sha256") == digest:
         skipped += 1
+        inventory.append({
+            "key": key,
+            "source_path": source_path,
+            "sha256": digest,
+            "source_size": path.stat().st_size,
+            "stored_size": old.get("ContentLength", 0),
+        })
         return
     if old:
         preserve_old_version(key, old)
@@ -119,13 +127,15 @@ def upload_file(path: pathlib.Path, key: str, source_path: str, source_commit: s
                 },
             },
         )
-        uploaded.append({
+        item = {
             "key": key,
             "source_path": source_path,
             "sha256": digest,
             "source_size": path.stat().st_size,
             "stored_size": send_path.stat().st_size,
-        })
+        }
+        uploaded.append(item)
+        inventory.append(item)
         print(f"UPLOADED {source_path} ({send_path.stat().st_size} bytes)", flush=True)
     finally:
         if temp_path:
@@ -172,7 +182,15 @@ def backup_release_assets(temp_root: pathlib.Path) -> int:
             for asset in release.get("assets", []):
                 name = asset["name"]
                 key = f"{PREFIX}/historical-rollback/releases/{tag}/{name}"
-                if head(key):
+                existing = head(key)
+                if existing:
+                    inventory.append({
+                        "key": key,
+                        "source_path": f"release:{tag}/{name}",
+                        "sha256": (existing.get("Metadata") or {}).get("source-sha256", "unknown"),
+                        "source_size": int((existing.get("Metadata") or {}).get("source-size", 0)),
+                        "stored_size": existing.get("ContentLength", 0),
+                    })
                     continue
                 local = temp_root / f"{tag}--{name}"
                 download(asset["url"], local)
@@ -198,7 +216,15 @@ def backup_fr24_artifacts(temp_root: pathlib.Path) -> int:
             safe_name = "".join(c if c.isalnum() or c in "-_." else "_" for c in name)
             filename = f"{artifact_id}-{safe_name}.zip"
             key = f"{PREFIX}/historical-rollback/actions-artifacts/{filename}"
-            if head(key):
+            existing = head(key)
+            if existing:
+                inventory.append({
+                    "key": key,
+                    "source_path": f"actions-artifact:{artifact_id}/{name}",
+                    "sha256": (existing.get("Metadata") or {}).get("source-sha256", "unknown"),
+                    "source_size": int((existing.get("Metadata") or {}).get("source-size", 0)),
+                    "stored_size": existing.get("ContentLength", 0),
+                })
                 continue
             local = temp_root / filename
             download(f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}/zip", local)
@@ -262,7 +288,7 @@ def main() -> None:
         "skipped_unchanged_objects": skipped,
         "release_assets_uploaded_this_run": releases,
         "fr24_artifacts_uploaded_this_run": artifacts,
-        "objects": uploaded,
+        "objects": inventory,
         "restore_notes": {
             "gzip": "Decompress objects ending in .gz to restore the original source files.",
             "release_assets": "Existing .json.gz release assets are stored without double compression.",
