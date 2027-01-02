@@ -102,6 +102,7 @@ async function load(){
 }
 let historyManifestCache=null,historyManifestAt=0;
 const historyDayCache=new Map();
+const historyDayMeta=new Map();
 async function loadHistoryManifest(){
  if(historyManifestCache&&Date.now()-historyManifestAt<300000)return historyManifestCache;
  const r=await fetch(HISTORY_MANIFEST_URL,{headers:{accept:"application/json"},cf:{cacheTtl:300,cacheEverything:true}});
@@ -117,6 +118,7 @@ async function loadHistoryDay(day){
  const r=await fetch(HISTORY_BASE+path,{headers:{accept:"application/json"},cf:{cacheTtl:300,cacheEverything:true}});
  if(!r.ok)throw new Error("历史日期 "+day.date+" 数据 HTTP "+r.status);
  const d=await r.json();if(!d||d.airport!=="CAN"||!d.records||typeof d.records!=="object")throw new Error("历史日期 "+day.date+" 数据结构异常");
+ historyDayMeta.set(day.date,{coverage:d.coverage||day.coverage,coverage_intervals:Array.isArray(d.coverage_intervals)?d.coverage_intervals:[],record_count:d.record_count,first_capture_at:d.first_capture_at});
  const rows=Object.values(d.records).map(x=>historyRow(x,day)).filter(x=>x.flight_number||x.fr24_id);
  historyDayCache.set(day.date,rows);if(historyDayCache.size>20)historyDayCache.delete(historyDayCache.keys().next().value);return rows;
 }
@@ -152,13 +154,14 @@ async function tool(name,args,d){
   const start=toUnix(startTime),end=toUnix(endTime);
   const scheduled=rows.filter(r=>Number.isFinite(r.scheduled_arrival_unix)&&r.scheduled_arrival_unix>=start&&r.scheduled_arrival_unix<=end);
   const actual=rows.filter(r=>Number.isFinite(r.actual_arrival_unix)&&r.actual_arrival_unix>=start&&r.actual_arrival_unix<=end);
-  const intervals=Array.isArray(day.coverage_intervals)?day.coverage_intervals:[];
+  const dayMeta=historyDayMeta.get(date)||{};
+  const intervals=Array.isArray(dayMeta.coverage_intervals)?dayMeta.coverage_intervals:[];
   const overlaps=intervals.map(x=>({start_unix:Math.max(start,x.start_unix),end_unix:Math.min(end,x.end_unix)})).filter(x=>x.end_unix>x.start_unix).sort((a,b)=>a.start_unix-b.start_unix);
   let covered=0,cursor=start;
   for(const x of overlaps){if(x.start_unix>cursor)break;if(x.end_unix>cursor){covered+=x.end_unix-cursor;cursor=x.end_unix;}}
   const complete=cursor>=end;
   const coveredUntil=cursor>start?new Date(cursor*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null;
-  return {date,timezone:"Asia/Shanghai",time_range:startTime+"-"+endTime,coverage:day.coverage,coverage_complete:complete,coverage_ratio:Number((covered/(end-start)).toFixed(4)),covered_until_beijing:coveredUntil,scheduled_arrivals_recorded:scheduled.length,actual_arrivals_recorded:actual.length,scheduled_flights:scheduled.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,scheduled_arrival_beijing:new Date(r.scheduled_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),actual_flights:actual.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,actual_arrival_beijing:new Date(r.actual_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),note:complete?"查询时段覆盖完整，统计基于历史归档。":"查询时段未被历史采集完整覆盖；数量仅代表已归档记录，不能视为整个时段的最终总量。"};
+  return {date,timezone:"Asia/Shanghai",time_range:startTime+"-"+endTime,coverage:dayMeta.coverage||day.coverage,coverage_complete:complete,coverage_ratio:Number((covered/(end-start)).toFixed(4)),covered_until_beijing:coveredUntil,first_capture_at:dayMeta.first_capture_at||day.first_capture_at,scheduled_arrivals_recorded:scheduled.length,actual_arrivals_recorded:actual.length,scheduled_flights:scheduled.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,scheduled_arrival_beijing:new Date(r.scheduled_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),actual_flights:actual.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,actual_arrival_beijing:new Date(r.actual_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),note:complete?"查询时段覆盖完整，统计基于历史归档。":"查询时段未被历史采集完整覆盖；数量仅代表已归档记录，不能视为整个时段的最终总量。"};
  }
 
  const rs=d.records.map(row);
