@@ -161,8 +161,8 @@ def api_json(url: str, params: dict[str, Any] | None = None):
     return response.json()
 
 
-def download(url: str, destination: pathlib.Path) -> None:
-    with http.get(url, headers={"Accept": "application/octet-stream"}, stream=True, timeout=(30, 300)) as response:
+def download(url: str, destination: pathlib.Path, accept: str = "application/octet-stream") -> None:
+    with http.get(url, headers={"Accept": accept}, stream=True, timeout=(30, 300)) as response:
         response.raise_for_status()
         with destination.open("wb") as output:
             for chunk in response.iter_content(chunk_size=1024 * 1024):
@@ -227,7 +227,7 @@ def backup_fr24_artifacts(temp_root: pathlib.Path) -> int:
                 })
                 continue
             local = temp_root / filename
-            download(f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}/zip", local)
+            download(f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}/zip", local, accept="application/vnd.github+json")
             upload_file(local, key, f"actions-artifact:{artifact_id}/{name}", SOURCE_COMMIT, True)
             count += 1
         if len(artifacts) < 100:
