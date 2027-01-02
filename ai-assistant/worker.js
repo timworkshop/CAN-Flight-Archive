@@ -78,7 +78,7 @@ const SYSTEM=[
 "当前数据同时包含最新快照和 FR24 历史回滚归档。涉及历史日期、历史航班和跨日统计时，必须调用历史工具；只能依据已归档日期的每日明细回答。必须检查 coverage：partial 是部分覆盖，不能称为完整全天；未收录日期不能推断。历史归档不提供可靠客货分类，不得把缺失分类推断为客运或货运。",
 "时间按 Asia/Shanghai（北京时间）解释。缺失字段必须说明。",
 "回答中文，先给结论，再列关键依据，区分数据事实与解释。"
-].join("\n");
+].join("\n"凡是用户询问“今天截至某时”“今天到几点”“某日某时段有多少航班到港”等按时间范围统计的问题，必须调用 count_arrivals_by_time，不能只调用 search_flights 或 get_overview。默认同时报告计划到港数量和实际到港数量；用户明确说“实际落地”时重点报告实际到港数量。日期按北京时间解释。若历史覆盖区间未覆盖完整查询时段，必须明确报告已记录数量和覆盖截止时间，不能将已记录数量冒充完整总数，也不能因最新快照没有早时段记录而回答0。\n");
 const TOOLS=[
 {type:"function",function:{name:"get_overview",description:"读取当前最新 CAN 到达航班快照的统计概览、航空公司和出发地分布。",parameters:{type:"object",properties:{},additionalProperties:false}}},
 {type:"function",function:{name:"search_flights",description:"按航班号、航空公司中文名/英文名/IATA二字码/ICAO三字码（统一映射表匹配）、出发地、机型名称/ICAO机型代码、注册号或状态筛选当前快照。航空公司通过统一代码—名称映射表识别，支持中文简称、中文全称、英文名称、IATA二字码及ICAO三字码；未收录代码不猜测。波音747可匹配B744等747家族机型代码。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
@@ -86,7 +86,8 @@ const TOOLS=[
 {type:"function",function:{name:"get_history_overview",description:"读取 FR24 历史回滚归档索引，查看可用日期、覆盖完整性和记录数。",parameters:{type:"object",properties:{},additionalProperties:false}}},
 {type:"function",function:{name:"search_history_flights",description:"检索 FR24 历史回滚每日档案。必须给 start_date 和 end_date（YYYY-MM-DD）；可按航班号、航空公司中文/英文名/IATA/ICAO代码、出发地、机型、注册号筛选。",parameters:{type:"object",properties:{start_date:{type:"string"},end_date:{type:"string"},flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},limit:{type:"integer"}},required:["start_date","end_date"],additionalProperties:false}}},
 {type:"function",function:{name:"group_history_flights",description:"对 FR24 历史归档指定日期范围按航空公司、出发地或机型分组统计。",parameters:{type:"object",properties:{start_date:{type:"string"},end_date:{type:"string"},dimension:{type:"string",enum:["airline","origin","aircraft"]},limit:{type:"integer"}},required:["start_date","end_date","dimension"],additionalProperties:false}}},
-{type:"function",function:{name:"compare_history_days",description:"比较最多7个已归档日期的航班记录量、航空公司和出发地分布。必须提供 dates 数组，日期格式 YYYY-MM-DD。报告每一天coverage，partial不能当作完整全天。",parameters:{type:"object",properties:{dates:{type:"array",items:{type:"string"},minItems:1,maxItems:7}},required:["dates"],additionalProperties:false}}}
+{type:"function",function:{name:"compare_history_days",description:"比较最多7个已归档日期的航班记录量、航空公司和出发地分布。必须提供 dates 数组，日期格式 YYYY-MM-DD。报告每一天coverage，partial不能当作完整全天。",parameters:{type:"object",properties:{dates:{type:"array",items:{type:"string"},minItems:1,maxItems:7}},required:["dates"],additionalProperties:false}}},
+{type:"function",function:{name:"count_arrivals_by_time",description:"按北京时间统计指定日期某个时间范围内的计划到港数量和实际到港数量。适用于“今天到下午6点”“截至18:00”“18:00至20:00”等时间范围问题。必须调用历史归档，不得用最新快照代替。返回历史覆盖区间及是否完整；覆盖不完整时只能报告已记录数量，不能声称是完整总数。",parameters:{type:"object",properties:{date:{type:"string",description:"日期 YYYY-MM-DD"},start_time:{type:"string",description:"开始时间 HH:mm，默认00:00"},end_time:{type:"string",description:"结束时间 HH:mm"},},required:["date","end_time"],additionalProperties:false}}}
 ];
 function json(x,s=200){return new Response(JSON.stringify(x),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});}
 function eq(a,b){if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);return n===0;}
@@ -139,6 +140,26 @@ function row(item){
 function group(rs,k){const m=new Map();for(const r of rs){const v=r[k]||"未提供";m.set(v,(m.get(v)||0)+1);}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);}
 function summary(d){const rs=d.records.map(row),airlineRows=rs.map(r=>({...r,airline:r.airline_canonical||r.airline}));return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(airlineRows,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
 async function tool(name,args,d){
+ if(name==="count_arrivals_by_time"){
+  const date=args.date,startTime=args.start_time||"00:00",endTime=args.end_time;
+  const validTime=x=>typeof x==="string"&&/^([01]\\d|2[0-3]):[0-5]\\d$/.test(x);
+  if(!validDate(date)||!validTime(startTime)||!validTime(endTime)||startTime>=endTime)return {error:"日期或时间范围无效，请使用 YYYY-MM-DD 和 HH:mm，且开始时间必须早于结束时间。"};
+  const manifest=await loadHistoryManifest(),day=manifest.days.find(x=>x.date===date);
+  if(!day)return {date,available:false,error:"该日期没有历史归档，不能从最新快照推断历史到港数量。"};
+  const rows=await loadHistoryDay(day);
+  const toUnix=t=>Date.parse(date+"T"+t+":00+08:00")/1000;
+  const start=toUnix(startTime),end=toUnix(endTime);
+  const scheduled=rows.filter(r=>Number.isFinite(r.scheduled_arrival_unix)&&r.scheduled_arrival_unix>=start&&r.scheduled_arrival_unix<=end);
+  const actual=rows.filter(r=>Number.isFinite(r.actual_arrival_unix)&&r.actual_arrival_unix>=start&&r.actual_arrival_unix<=end);
+  const intervals=Array.isArray(day.coverage_intervals)?day.coverage_intervals:[];
+  const overlaps=intervals.map(x=>({start_unix:Math.max(start,x.start_unix),end_unix:Math.min(end,x.end_unix)})).filter(x=>x.end_unix>x.start_unix).sort((a,b)=>a.start_unix-b.start_unix);
+  let covered=0,cursor=start;
+  for(const x of overlaps){if(x.start_unix>cursor)break;if(x.end_unix>cursor){covered+=x.end_unix-cursor;cursor=x.end_unix;}}
+  const complete=cursor>=end;
+  const coveredUntil=cursor>start?new Date(cursor*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null;
+  return {date,timezone:"Asia/Shanghai",time_range:startTime+"-"+endTime,coverage:day.coverage,coverage_complete:complete,coverage_ratio:Number((covered/(end-start)).toFixed(4)),covered_until_beijing:coveredUntil,scheduled_arrivals_recorded:scheduled.length,actual_arrivals_recorded:actual.length,scheduled_flights:scheduled.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,scheduled_arrival_beijing:new Date(r.scheduled_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),actual_flights:actual.slice(0,100).map(r=>({flight_number:r.flight_number,airline:r.airline_name,origin:r.origin_iata,actual_arrival_beijing:new Date(r.actual_arrival_unix*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})})),note:complete?"查询时段覆盖完整，统计基于历史归档。":"查询时段未被历史采集完整覆盖；数量仅代表已归档记录，不能视为整个时段的最终总量。"};
+ }
+
  const rs=d.records.map(row);
  if(name==="get_history_overview")return historyOverview(await loadHistoryManifest());
  if(name==="search_history_flights"||name==="group_history_flights"){
