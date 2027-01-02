@@ -77,8 +77,9 @@ const SYSTEM=[
 "没有检索到记录时明确说明，不得编造航班号、航空公司、时间、数量或趋势。",
 "当前数据同时包含最新快照和 FR24 历史回滚归档。涉及历史日期、历史航班和跨日统计时，必须调用历史工具；只能依据已归档日期的每日明细回答。必须检查 coverage：partial 是部分覆盖，不能称为完整全天；未收录日期不能推断。历史归档不提供可靠客货分类，不得把缺失分类推断为客运或货运。",
 "时间按 Asia/Shanghai（北京时间）解释。缺失字段必须说明。",
-"回答中文，先给结论，再列关键依据，区分数据事实与解释。"
-].join("\n"凡是用户询问“今天截至某时”“今天到几点”“某日某时段有多少航班到港”等按时间范围统计的问题，必须调用 count_arrivals_by_time，不能只调用 search_flights 或 get_overview。默认同时报告计划到港数量和实际到港数量；用户明确说“实际落地”时重点报告实际到港数量。日期按北京时间解释。若历史覆盖区间未覆盖完整查询时段，必须明确报告已记录数量和覆盖截止时间，不能将已记录数量冒充完整总数，也不能因最新快照没有早时段记录而回答0。\n");
+"回答中文，先给结论，再列关键依据，区分数据事实与解释。",
+"凡是用户询问“今天截至某时”“今天到几点”“某日某时段有多少航班到港”等按时间范围统计的问题，必须调用 count_arrivals_by_time，不能只调用 search_flights 或 get_overview。默认同时报告计划到港数量和实际到港数量；用户明确说“实际落地”时重点报告实际到港数量。日期按北京时间解释。若历史覆盖区间未覆盖完整查询时段，必须明确报告已记录数量和覆盖截止时间，不能将已记录数量冒充完整总数，也不能因最新快照没有早时段记录而回答0。"
+].join("\\n");
 const TOOLS=[
 {type:"function",function:{name:"get_overview",description:"读取当前最新 CAN 到达航班快照的统计概览、航空公司和出发地分布。",parameters:{type:"object",properties:{},additionalProperties:false}}},
 {type:"function",function:{name:"search_flights",description:"按航班号、航空公司中文名/英文名/IATA二字码/ICAO三字码（统一映射表匹配）、出发地、机型名称/ICAO机型代码、注册号或状态筛选当前快照。航空公司通过统一代码—名称映射表识别，支持中文简称、中文全称、英文名称、IATA二字码及ICAO三字码；未收录代码不猜测。波音747可匹配B744等747家族机型代码。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
