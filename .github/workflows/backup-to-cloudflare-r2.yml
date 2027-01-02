@@ -37,9 +37,24 @@ jobs:
           path: archive-store
           fetch-depth: 1
 
-      - name: Record archive branch commit
-        id: archive
-        run: echo "sha=$(git -C archive-store rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Record source commits
+        id: commits
+        run: |
+          echo "main_sha=$(git -C main-data rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "archive_sha=$(git -C archive-store rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether R2 credentials are configured
+        id: credentials
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.CAN_ARCHIVE_R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.CAN_ARCHIVE_R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [[ -n "$R2_ACCESS_KEY_ID" && -n "$R2_SECRET_ACCESS_KEY" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::R2 backup skipped: add the two CAN_ARCHIVE_R2_* repository secrets to enable backups."
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,15 +65,16 @@ jobs:
         run: python -m pip install --disable-pip-version-check boto3 requests
 
       - name: Back up data, historical rollback archive, releases and FR24 artifacts
+        if: steps.credentials.outputs.configured == 'true'
         working-directory: main-data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_WORKSPACE: ${{ github.workspace }}/main-data
-          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_SHA: ${{ steps.commits.outputs.main_sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           ARCHIVE_WORKSPACE: ${{ github.workspace }}/archive-store
-          ARCHIVE_COMMIT: ${{ steps.archive.outputs.sha }}
+          ARCHIVE_COMMIT: ${{ steps.commits.outputs.archive_sha }}
           R2_ACCOUNT_ID: a9840ebb58596ddff9fc9fac71a91620
           R2_BUCKET: personal-cloud-archive
           R2_PREFIX: 05-project-backups/CAN-Flight-Archive
