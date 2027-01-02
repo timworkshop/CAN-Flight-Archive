@@ -143,7 +143,7 @@ function summary(d){const rs=d.records.map(row),airlineRows=rs.map(r=>({...r,air
 async function tool(name,args,d){
  if(name==="count_arrivals_by_time"){
   const date=args.date,startTime=args.start_time||"00:00",endTime=args.end_time;
-  const validTime=x=>typeof x==="string"&&/^([01]\\d|2[0-3]):[0-5]\\d$/.test(x);
+  const validTime=x=>typeof x==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x);
   if(!validDate(date)||!validTime(startTime)||!validTime(endTime)||startTime>=endTime)return {error:"日期或时间范围无效，请使用 YYYY-MM-DD 和 HH:mm，且开始时间必须早于结束时间。"};
   const manifest=await loadHistoryManifest(),day=manifest.days.find(x=>x.date===date);
   if(!day)return {date,available:false,error:"该日期没有历史归档，不能从最新快照推断历史到港数量。"};
