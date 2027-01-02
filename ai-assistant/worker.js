@@ -50,6 +50,7 @@ const AIRLINES=[
  {key:"DL",name:"达美航空",iata:"DL",icao:"DAL",aliases:["达美航空","Delta Air Lines","Delta Airlines"]},
  {key:"UPS",name:"UPS航空",iata:"5X",icao:"UPS",aliases:["UPS航空","UPS Airlines"]},
  {key:"FX",name:"联邦快递航空",iata:"FX",icao:"FDX",aliases:["联邦快递","联邦快递航空","FedEx","FedEx Express"]},
+ {key:"O3",name:"顺丰航空",iata:"O3",icao:"CSS",aliases:["顺丰","顺丰航空","SF Airlines","Shun Feng Airlines"]},
  {key:"5Y",name:"亚特拉斯航空",iata:"5Y",icao:"GTI",aliases:["亚特拉斯航空","Atlas Air"]}
 ];
 function norm(s){return String(s||"").trim().toLowerCase().replace(/[\s._-]+/g,"");}
