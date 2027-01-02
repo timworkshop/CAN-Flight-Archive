@@ -52,7 +52,7 @@ const AIRLINES=[
  {key:"FX",name:"联邦快递航空",iata:"FX",icao:"FDX",aliases:["联邦快递","联邦快递航空","FedEx","FedEx Express"]},
  {key:"5Y",name:"亚特拉斯航空",iata:"5Y",icao:"GTI",aliases:["亚特拉斯航空","Atlas Air"]}
 ];
-function norm(s){return String(s||"").trim().toLowerCase().replace(/[\\s._-]+/g,"");}
+function norm(s){return String(s||"").trim().toLowerCase().replace(/[\s._-]+/g,"");}
 function airlineFor(r){
  const name=norm(r.airline),iata=norm(r.airline_iata),icao=norm(r.airline_icao);
  return AIRLINES.find(a=>[a.iata,a.icao].some(x=>norm(x)===iata||norm(x)===icao)||a.aliases.some(x=>name.includes(norm(x))))||null;
