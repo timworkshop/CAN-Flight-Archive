@@ -46,7 +46,7 @@ function tool(name,args,d){
   const airlineMatch=(r,q)=>{
    if(!q)return true;
    const hay=[r.airline,r.airline_iata,r.airline_icao,r.flight_number,r.callsign].join(" ").toLowerCase();
-   if(["南方航空","中国南方航空","china southern"].some(x=>q.includes(x)||x.includes(q)))return /china southern|\\bcz\\d|\\bcsn\\d/i.test(hay);
+   if(q.includes("南方航空")||q.includes("china southern"))return hay.includes("china southern");
    if(q==="cz"||q==="csn")return r.airline_iata.toLowerCase()==="cz"||r.airline_icao.toLowerCase()==="csn"||/^cz/i.test(r.flight_number);
    return hay.includes(q);
   };
@@ -54,7 +54,7 @@ function tool(name,args,d){
    if(!q)return true;
    const code=String(r.aircraft_code||"").toLowerCase(),name=String(r.aircraft||"").toLowerCase();
    if(q==="b744")return code==="b744"||name.includes("747-400");
-   if(/波音\\s*747|boeing\\s*747|\\b747\\b/.test(q))return /747/.test(name)||/^b74[0-9a-z]*$/.test(code);
+   if(q.includes("747")||q.includes("波音"))return name.includes("747")||code.startsWith("b74");
    return name.includes(q)||code.includes(q);
   };
   const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v))&&airlineMatch(r,airlineQuery)&&aircraftMatch(r,aircraftQuery)&&(!origin||[r.origin_code,r.origin_name].some(v=>String(v||"").toLowerCase().includes(origin))));
