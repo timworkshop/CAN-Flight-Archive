@@ -1,0 +1,67 @@
+name: Backup CAN Flight Archive to Cloudflare R2
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - CAN arrivals FR24 collection
+      - FR24 rolling 24-hour durable archive
+    types:
+      - completed
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: can-flight-archive-r2-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out current main data
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-data
+          fetch-depth: 1
+
+      - name: Check out historical rolling archive branch
+        uses: actions/checkout@v4
+        with:
+          ref: rolling-24h-arrival-archive
+          path: archive-store
+          fetch-depth: 1
+
+      - name: Record archive branch commit
+        id: archive
+        run: echo "sha=$(git -C archive-store rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backup dependencies
+        run: python -m pip install --disable-pip-version-check boto3 requests
+
+      - name: Back up data, historical rollback archive, releases and FR24 artifacts
+        working-directory: main-data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_WORKSPACE: ${{ github.workspace }}/main-data
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          ARCHIVE_WORKSPACE: ${{ github.workspace }}/archive-store
+          ARCHIVE_COMMIT: ${{ steps.archive.outputs.sha }}
+          R2_ACCOUNT_ID: a9840ebb58596ddff9fc9fac71a91620
+          R2_BUCKET: personal-cloud-archive
+          R2_PREFIX: 05-project-backups/CAN-Flight-Archive
+          R2_ACCESS_KEY_ID: ${{ secrets.CAN_ARCHIVE_R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.CAN_ARCHIVE_R2_SECRET_ACCESS_KEY }}
+        run: python scripts/backup_to_r2.py
