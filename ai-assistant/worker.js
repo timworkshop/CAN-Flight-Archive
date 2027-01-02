@@ -14,7 +14,7 @@ const SYSTEM=[
 ].join("\n");
 const TOOLS=[
 {type:"function",function:{name:"get_overview",description:"读取当前最新 CAN 到达航班快照的统计概览、航空公司和出发地分布。",parameters:{type:"object",properties:{},additionalProperties:false}}},
-{type:"function",function:{name:"search_flights",description:"按航班号、航空公司、出发地、机型、注册号或状态筛选当前快照。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
+{type:"function",function:{name:"search_flights",description:"按航班号、航空公司名称/二字码/三字码、出发地、机型名称/ICAO机型代码、注册号或状态筛选当前快照。支持南方航空与 China Southern、CZ/CSN 的别名匹配；波音747可匹配B744等747家族机型代码。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
 {type:"function",function:{name:"group_flights",description:"按航空公司、出发地、机型、分类或状态统计当前快照中的航班数量。",parameters:{type:"object",properties:{dimension:{type:"string",enum:["airline","origin","aircraft","classification","status"]},limit:{type:"integer"}},required:["dimension"],additionalProperties:false}}}
 ];
 function json(x,s=200){return new Response(JSON.stringify(x),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});}
@@ -28,9 +28,9 @@ async function load(){
  cached=d;cachedAt=Date.now();return d;
 }
 function row(item){
- const f=item&&item.flight||{},d=f.flight||{},id=d.identification||{},a=d.airport||{},o=a.origin||{},ac=f.aircraft||{},m=ac.model||{},sc=d.time&&d.time.scheduled||{},rt=d.time&&d.time.real||{},st=f.status||{};
- const sa=sc.arrival||null,ra=rt.arrival||null;
- return {flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:f.airline&&f.airline.name||f.owner&&f.owner.name||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
+ const f=item&&item.flight||{},d=f.flight||{},id=d.identification||{},a=d.airport||{},o=a.origin||{},ac=d.aircraft||{},m=ac.model||{},sc=d.time&&d.time.scheduled||{},rt=d.time&&d.time.real||{},st=d.status||{};
+ const airline=d.airline||d.owner||{},code=airline.code||{},sa=sc.arrival||null,ra=rt.arrival||null;
+ return {flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:airline.name||"",airline_iata:code.iata||"",airline_icao:code.icao||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
 }
 function group(rs,k){const m=new Map();for(const r of rs){const v=r[k]||"未提供";m.set(v,(m.get(v)||0)+1);}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);}
 function summary(d){const rs=d.records.map(row);return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(rs,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
@@ -38,12 +38,27 @@ function tool(name,args,d){
  const rs=d.records.map(row);
  if(name==="get_overview")return summary(d);
  if(name==="search_flights"){
-  const keys=["flight_number","airline","aircraft","registration","status"];
-  const filters={};for(const k of keys)if(typeof args[k]==="string"&&args[k].trim())filters[k]=args[k].trim().toLowerCase();
+  const filters={};for(const k of ["flight_number","registration","status"])if(typeof args[k]==="string"&&args[k].trim())filters[k]=args[k].trim().toLowerCase();
+  const airlineQuery=typeof args.airline==="string"?args.airline.trim().toLowerCase():"";
+  const aircraftQuery=typeof args.aircraft==="string"?args.aircraft.trim().toLowerCase():"";
   const origin=typeof args.origin==="string"?args.origin.trim().toLowerCase():"";
-  if(!Object.keys(filters).length&&!origin)return {error:"至少需要一个筛选条件"};
-  const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v))&&(!origin||[r.origin_code,r.origin_name].some(v=>String(v||"").toLowerCase().includes(origin))));
-  const limit=Math.min(30,Math.max(1,Number(args.limit)||15));
+  if(!Object.keys(filters).length&&!airlineQuery&&!aircraftQuery&&!origin)return {error:"至少需要一个筛选条件"};
+  const airlineMatch=(r,q)=>{
+   if(!q)return true;
+   const hay=[r.airline,r.airline_iata,r.airline_icao,r.flight_number,r.callsign].join(" ").toLowerCase();
+   if(["南方航空","中国南方航空","china southern"].some(x=>q.includes(x)||x.includes(q)))return /china southern|\\bcz\\d|\\bcsn\\d/i.test(hay);
+   if(q==="cz"||q==="csn")return r.airline_iata.toLowerCase()==="cz"||r.airline_icao.toLowerCase()==="csn"||/^cz/i.test(r.flight_number);
+   return hay.includes(q);
+  };
+  const aircraftMatch=(r,q)=>{
+   if(!q)return true;
+   const code=String(r.aircraft_code||"").toLowerCase(),name=String(r.aircraft||"").toLowerCase();
+   if(q==="b744")return code==="b744"||name.includes("747-400");
+   if(/波音\\s*747|boeing\\s*747|\\b747\\b/.test(q))return /747/.test(name)||/^b74[0-9a-z]*$/.test(code);
+   return name.includes(q)||code.includes(q);
+  };
+  const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v))&&airlineMatch(r,airlineQuery)&&aircraftMatch(r,aircraftQuery)&&(!origin||[r.origin_code,r.origin_name].some(v=>String(v||"").toLowerCase().includes(origin))));
+  const limit=Math.min(200,Math.max(1,Number(args.limit)||30));
   return {matched_count:matches.length,returned_count:Math.min(matches.length,limit),matches:matches.slice(0,limit)};
  }
  if(name==="group_flights"){
