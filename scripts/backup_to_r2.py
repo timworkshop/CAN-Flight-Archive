@@ -237,7 +237,8 @@ def backup_fr24_artifacts(temp_root: pathlib.Path) -> int:
 
 
 def main() -> None:
-    root = pathlib.Path(os.environ.get("GITHUB_WORKSPACE", ".")).resolve()
+    # Resolve the checkout root from this script location; GitHub reserves GITHUB_WORKSPACE and ignores overrides.
+    root = pathlib.Path(__file__).resolve().parents[1]
     archive_root = pathlib.Path(os.environ.get("ARCHIVE_WORKSPACE", "archive-store")).resolve()
     if not (archive_root / "rolling-archive").is_dir():
         raise RuntimeError("Missing rolling-24h-arrival-archive branch checkout.")
