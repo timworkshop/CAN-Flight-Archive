@@ -60,14 +60,14 @@ async function ask(env,q,h,d){
  const messages=[{role:"system",content:SYSTEM+"\n当前数据概览（程序统计）：\n"+JSON.stringify(summary(d))},...h.slice(-6).filter(m=>(m.role==="user"||m.role==="assistant")&&typeof m.content==="string").map(m=>({role:m.role,content:m.content.slice(0,1200)})),{role:"user",content:q}];
  const used=[];let usage=null;
  for(let i=0;i<3;i++){
-  const r=await env.AI.run(MODEL,{messages,tools:TOOLS,tool_choice:"auto",max_tokens:1400,temperature:0.2});usage=r&&r.usage||usage;
+  const r=await env.AI.run(MODEL,{messages,tools:TOOLS,tool_choice:"auto",max_tokens:1800,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});usage=r&&r.usage||usage;
   const m=getMsg(r);if(!m){if(typeof r?.response==="string")return {answer:r.response,tools_used:used,usage};throw new Error("模型返回格式异常");}
   const calls=m.tool_calls||r&&r.tool_calls||[];
-  if(!Array.isArray(calls)||!calls.length){const answer=msgText(m);if(!answer)throw new Error("模型没有返回可显示的文本");return {answer,tools_used:used,usage};}
+  if(!Array.isArray(calls)||!calls.length){const answer=msgText(m)||(typeof r?.response==="string"?r.response:"");if(!answer)throw new Error("模型返回了空消息（finish_reason="+String(r&&r.choices&&r.choices[0]&&r.choices[0].finish_reason||"unknown")+"），请重试");return {answer,tools_used:used,usage};}
   messages.push({role:"assistant",content:msgText(m)||null,tool_calls:calls});
   for(const c of calls){const name=c.function&&c.function.name||c.name;let args=c.function&&c.function.arguments!==undefined?c.function.arguments:c.arguments||{};if(typeof args==="string"){try{args=JSON.parse(args);}catch{args={};}}messages.push({role:"tool",tool_call_id:c.id||("call_"+i+"_"+used.length),content:JSON.stringify(tool(name,args||{},d))});used.push(name);}
  }
- const r=await env.AI.run(MODEL,{messages,max_tokens:1400,temperature:0.2});usage=r&&r.usage||usage;const m=getMsg(r);
+ const r=await env.AI.run(MODEL,{messages,max_tokens:1800,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});usage=r&&r.usage||usage;const m=getMsg(r);
  return {answer:msgText(m)||r&&r.response||"本次分析未能生成文字结果。",tools_used:used,usage};
 }
 const PAGE=String.raw`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAN 航班智能分析助手</title><style>
