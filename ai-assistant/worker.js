@@ -1,0 +1,99 @@
+const MODEL="@cf/zai-org/glm-4.7-flash";
+const DATA_URL="https://raw.githubusercontent.com/timworkshop/CAN-Flight-Archive/main/web-data/latest.json";
+const VERSION="0.1.0";
+let cached=null,cachedAt=0;
+const windows=new Map();
+const SYSTEM=[
+"你是 CAN 航班档案智能分析助手，只能依据工具返回的航班档案数据回答。",
+"数据来源是广州白云机场 CAN 的 FR24 到达航班时刻表快照，不等同于机场全部实际起降记录。",
+"classification=unknown 表示无法可靠分类，绝不能擅自称为客运或货运；cargo 也只是采集程序依据机型标记的类别。",
+"没有检索到记录时明确说明，不得编造航班号、航空公司、时间、数量或趋势。",
+"当前版本只分析 latest.json 最新快照。询问过去几天、周或月的变化时，必须说明历史对比尚未启用，不可推断历史趋势。",
+"时间按 Asia/Shanghai（北京时间）解释。缺失字段必须说明。",
+"回答中文，先给结论，再列关键依据，区分数据事实与解释。"
+].join("\n");
+const TOOLS=[
+{type:"function",function:{name:"get_overview",description:"读取当前最新 CAN 到达航班快照的统计概览、航空公司和出发地分布。",parameters:{type:"object",properties:{},additionalProperties:false}}},
+{type:"function",function:{name:"search_flights",description:"按航班号、航空公司、出发地、机型、注册号或状态筛选当前快照。至少提供一个条件。",parameters:{type:"object",properties:{flight_number:{type:"string"},airline:{type:"string"},origin:{type:"string"},aircraft:{type:"string"},registration:{type:"string"},status:{type:"string"},limit:{type:"integer"}},additionalProperties:false}}},
+{type:"function",function:{name:"group_flights",description:"按航空公司、出发地、机型、分类或状态统计当前快照中的航班数量。",parameters:{type:"object",properties:{dimension:{type:"string",enum:["airline","origin","aircraft","classification","status"]},limit:{type:"integer"}},required:["dimension"],additionalProperties:false}}}
+];
+function json(x,s=200){return new Response(JSON.stringify(x),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});}
+function eq(a,b){if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);return n===0;}
+function allow(ip){const now=Date.now(),old=(windows.get(ip)||[]).filter(t=>now-t<60000);if(old.length>=12)return false;old.push(now);windows.set(ip,old);return true;}
+async function load(){
+ if(cached&&Date.now()-cachedAt<60000)return cached;
+ const r=await fetch(DATA_URL,{headers:{accept:"application/json"},cf:{cacheTtl:60,cacheEverything:true}});
+ if(!r.ok)throw new Error("航班数据源 HTTP "+r.status);
+ const d=await r.json();if(!d||d.airport!=="CAN"||!Array.isArray(d.records))throw new Error("最新快照结构不符合预期");
+ cached=d;cachedAt=Date.now();return d;
+}
+function row(item){
+ const f=item&&item.flight||{},d=f.flight||{},id=d.identification||{},a=d.airport||{},o=a.origin||{},ac=f.aircraft||{},m=ac.model||{},sc=d.time&&d.time.scheduled||{},rt=d.time&&d.time.real||{},st=f.status||{};
+ const sa=sc.arrival||null,ra=rt.arrival||null;
+ return {flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:f.airline&&f.airline.name||f.owner&&f.owner.name||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
+}
+function group(rs,k){const m=new Map();for(const r of rs){const v=r[k]||"未提供";m.set(v,(m.get(v)||0)+1);}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);}
+function summary(d){const rs=d.records.map(row);return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(rs,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
+function tool(name,args,d){
+ const rs=d.records.map(row);
+ if(name==="get_overview")return summary(d);
+ if(name==="search_flights"){
+  const keys=["flight_number","airline","origin_code","origin_name","aircraft","registration","status"];
+  const filters={};for(const k of keys)if(typeof args[k]==="string"&&args[k].trim())filters[k]=args[k].trim().toLowerCase();
+  if(typeof args.origin==="string"&&args.origin.trim()){filters.origin_code=args.origin.trim().toLowerCase();filters.origin_name=args.origin.trim().toLowerCase();}
+  if(!Object.keys(filters).length)return {error:"至少需要一个筛选条件"};
+  const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v)));
+  const limit=Math.min(30,Math.max(1,Number(args.limit)||15));
+  return {matched_count:matches.length,returned_count:Math.min(matches.length,limit),matches:matches.slice(0,limit)};
+ }
+ if(name==="group_flights"){
+  const keys={airline:"airline",origin:"origin_code",aircraft:"aircraft",classification:"classification",status:"status"};
+  const k=keys[args.dimension];if(!k)return {error:"不支持的分组维度"};
+  const gs=group(rs,k),limit=Math.min(30,Math.max(1,Number(args.limit)||15));
+  return {dimension:args.dimension,total_groups:gs.length,groups:gs.slice(0,limit)};
+ }
+ return {error:"未知工具"};
+}
+function msgText(m){if(typeof m?.content==="string")return m.content;if(Array.isArray(m?.content))return m.content.filter(x=>x&&x.type==="text").map(x=>x.text||"").join("");return "";}
+function getMsg(r){return r&&r.choices&&r.choices[0]&&r.choices[0].message||r&&r.result&&r.result.choices&&r.result.choices[0]&&r.result.choices[0].message||null;}
+async function ask(env,q,h,d){
+ const messages=[{role:"system",content:SYSTEM+"\n当前数据概览（程序统计）：\n"+JSON.stringify(summary(d))},...h.slice(-6).filter(m=>(m.role==="user"||m.role==="assistant")&&typeof m.content==="string").map(m=>({role:m.role,content:m.content.slice(0,1200)})),{role:"user",content:q}];
+ const used=[];let usage=null;
+ for(let i=0;i<3;i++){
+  const r=await env.AI.run(MODEL,{messages,tools:TOOLS,tool_choice:"auto",max_tokens:1400,temperature:0.2});usage=r&&r.usage||usage;
+  const m=getMsg(r);if(!m){if(typeof r?.response==="string")return {answer:r.response,tools_used:used,usage};throw new Error("模型返回格式异常");}
+  const calls=m.tool_calls||r&&r.tool_calls||[];
+  if(!Array.isArray(calls)||!calls.length){const answer=msgText(m);if(!answer)throw new Error("模型没有返回可显示的文本");return {answer,tools_used:used,usage};}
+  messages.push(m);
+  for(const c of calls){const name=c.function&&c.function.name||c.name;let args=c.function&&c.function.arguments!==undefined?c.function.arguments:c.arguments||{};if(typeof args==="string"){try{args=JSON.parse(args);}catch{args={};}}messages.push({role:"tool",tool_call_id:c.id||("call_"+i+"_"+used.length),content:JSON.stringify(tool(name,args||{},d))});used.push(name);}
+ }
+ const r=await env.AI.run(MODEL,{messages,max_tokens:1400,temperature:0.2});usage=r&&r.usage||usage;const m=getMsg(r);
+ return {answer:msgText(m)||r&&r.response||"本次分析未能生成文字结果。",tools_used:used,usage};
+}
+const PAGE=String.raw\`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAN 航班智能分析助手</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101a18;color:#edf4ef;font:16px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:28px 18px 48px}header{border-bottom:1px solid #33443d;padding-bottom:18px;margin-bottom:20px}h1{font-size:25px;margin:0 0 8px;color:#e5c879}p{color:#bdc9c1;line-height:1.65}.meta,.note{font-size:12px;color:#9eafa5}.panel{background:#182622;border:1px solid #354940;border-radius:14px;padding:16px;margin:14px 0}label{display:block;font-size:13px;color:#c2d0c7;margin:8px 0}input,textarea,button{font:inherit;border-radius:9px;border:1px solid #52665b;padding:11px;background:#0f1916;color:#f1f5f2;width:100%}textarea{min-height:92px;resize:vertical}button{background:#c7a957;color:#18211c;border:0;font-weight:700;cursor:pointer;margin-top:10px}button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:8px}.row button{width:auto;min-width:86px}.examples{display:flex;flex-wrap:wrap;gap:8px}.examples button{width:auto;background:#24372f;color:#dce9e0;border:1px solid #465b4e;font-weight:500}.msg{border-bottom:1px solid #34453d;padding:12px 0}.role{font-size:12px;color:#d7b95f;margin-bottom:5px}#answer{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere}</style></head><body><main>
+<header><h1>CAN 航班智能分析助手</h1><p>基于 FR24 到达航班档案，使用 GLM-4.7-Flash 进行中文查询与分析。</p><div class="meta" id="status">正在读取服务状态……</div></header>
+<section class="panel"><label for="token">访问密钥（只保存在当前浏览器标签页）</label><div class="row"><input id="token" type="password" autocomplete="off" placeholder="输入访问密钥"><button id="toggle" type="button">显示</button></div><p class="note">密钥仅保存在当前标签页的 sessionStorage，不写入航班档案或 GitHub 仓库。</p></section>
+<section class="panel"><div class="examples"><button type="button" data-q="请概括当前最新快照的航班数据情况。">最新数据概况</button><button type="button" data-q="当前快照中哪些航空公司的航班最多？列出前十。">航空公司排名</button><button type="button" data-q="找出所有南方航空的到达航班，并列出航班号、出发地和计划到达时间。">查询南航航班</button><button type="button" data-q="按出发地统计航班数量，列出前十个出发地。">出发地统计</button></div><label for="question">你想了解什么？</label><textarea id="question" placeholder="例如：今天从北京飞广州的航班有哪些？"></textarea><button id="send">提问并分析</button></section>
+<section class="panel"><div id="chat"><p class="note">回答会标注所使用的最新快照时间。当前版本暂不支持跨日期趋势比较。</p></div></section><p class="note">数据来源：CAN-Flight-Archive / web-data/latest.json。航班状态及分类以原始采集字段为准。</p></main>
+<script>
+const token=document.getElementById("token"),question=document.getElementById("question"),send=document.getElementById("send"),chat=document.getElementById("chat"),status=document.getElementById("status");token.value=sessionStorage.getItem("can-ai-token")||"";document.getElementById("toggle").onclick=()=>{token.type=token.type==="password"?"text":"password";};const history=[];
+function add(role,value){const box=document.createElement("div");box.className="msg";const who=document.createElement("div");who.className="role";who.textContent=role==="user"?"你":"GLM-4.7-Flash";const body=document.createElement("div");body.id="answer";body.textContent=value;box.append(who,body);chat.append(box);box.scrollIntoView({behavior:"smooth",block:"end"});}
+async function health(){try{const r=await fetch("/api/health"),j=await r.json();status.textContent="服务版本 "+j.version+" · 模型 "+j.model+" · 数据源 "+j.data_source;}catch{status.textContent="服务状态暂不可读取";}}
+async function ask(q){const key=token.value.trim();if(!key){alert("请先输入访问密钥");return;}if(!q.trim())return;sessionStorage.setItem("can-ai-token",key);add("user",q);history.push({role:"user",content:q});question.value="";send.disabled=true;send.textContent="正在分析……";try{const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:JSON.stringify({question:q,history:history.slice(-6)})});const j=await r.json();if(!r.ok)throw new Error(j.error||("HTTP "+r.status));const answer=j.answer+"\n\n数据快照："+j.snapshot.collected_at+"（北京时间）\n去重航班记录："+j.snapshot.record_count_unique+" 条\n工具调用："+(j.tools_used.length?j.tools_used.join("、"):"未调用");add("assistant",answer);history.push({role:"assistant",content:j.answer});}catch(e){add("assistant","请求失败："+e.message);}finally{send.disabled=false;send.textContent="提问并分析";}}
+send.onclick=()=>ask(question.value);question.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask(question.value);});document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));health();
+</script></body></html>\`;
+export default {async fetch(request,env){
+ const u=new URL(request.url);
+ if(request.method==="GET"&&u.pathname==="/")return new Response(PAGE,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-can-ai-version":VERSION}});
+ if(request.method==="GET"&&u.pathname==="/api/health")return json({status:"ok",version:VERSION,model:MODEL,data_source:"CAN-Flight-Archive/web-data/latest.json"});
+ if(u.pathname!=="/api/chat")return json({error:"Not Found"},404);
+ if(request.method!=="POST")return json({error:"Method Not Allowed"},405);
+ const auth=request.headers.get("authorization")||"",provided=auth.startsWith("Bearer ")?auth.slice(7):"";
+ if(!env.APP_TOKEN||!eq(provided,env.APP_TOKEN))return json({error:"访问密钥不正确"},401);
+ const ip=request.headers.get("cf-connecting-ip")||"unknown";if(!allow(ip))return json({error:"请求过于频繁，请稍后再试"},429);
+ let body;try{body=await request.json();}catch{return json({error:"请求内容不是有效 JSON"},400);}
+ const q=typeof body.question==="string"?body.question.trim():"";if(!q||q.length>1000)return json({error:"问题不能为空，且不能超过 1000 个字符"},400);
+ try{const d=await load(),a=await ask(env,q,Array.isArray(body.history)?body.history:[],d);return json({answer:a.answer,tools_used:a.tools_used,usage:a.usage,snapshot:{collected_at:d.collected_at,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,page_total:d.page_total,source:DATA_URL}});}
+ catch(e){return json({error:"分析失败："+(e&&e.message||String(e))},502);}
+}};
