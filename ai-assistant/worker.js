@@ -2,7 +2,7 @@ const MODEL="@cf/zai-org/glm-4.7-flash";
 const DATA_URL="https://raw.githubusercontent.com/timworkshop/CAN-Flight-Archive/main/web-data/latest.json";
 const HISTORY_MANIFEST_URL="https://raw.githubusercontent.com/timworkshop/CAN-Flight-Archive/rolling-24h-arrival-archive/rolling-archive/history-arrivals.json";
 const HISTORY_BASE="https://raw.githubusercontent.com/timworkshop/CAN-Flight-Archive/rolling-24h-arrival-archive/rolling-archive/";
-const VERSION="0.2.0";
+const VERSION="0.3.0";
 const AIRLINES=[
  {key:"MU",name:"中国东方航空",iata:"MU",icao:"CES",aliases:["东方航空","中国东方航空","东航","China Eastern","China Eastern Airlines","China Eastern Airlines Cargo"]},
  {key:"CZ",name:"中国南方航空",iata:"CZ",icao:"CSN",aliases:["南方航空","中国南方航空","南航","China Southern","China Southern Airlines","China Southern Cargo"]},
