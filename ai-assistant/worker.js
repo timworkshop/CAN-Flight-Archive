@@ -50,7 +50,7 @@ const AIRLINES=[
  {key:"DL",name:"达美航空",iata:"DL",icao:"DAL",aliases:["达美航空","Delta Air Lines","Delta Airlines"]},
  {key:"UPS",name:"UPS航空",iata:"5X",icao:"UPS",aliases:["UPS航空","UPS Airlines"]},
  {key:"FX",name:"联邦快递航空",iata:"FX",icao:"FDX",aliases:["联邦快递","联邦快递航空","FedEx","FedEx Express"]},
- {key:"5Y",name:"亚特拉斯航空",iata:"5Y",icao:" एटल",aliases:["亚特拉斯航空","Atlas Air"]}
+ {key:"5Y",name:"亚特拉斯航空",iata:"5Y",icao:"GTI",aliases:["亚特拉斯航空","Atlas Air"]}
 ];
 function norm(s){return String(s||"").trim().toLowerCase().replace(/[\\s._-]+/g,"");}
 function airlineFor(r){
@@ -94,9 +94,10 @@ function row(item){
  const f=item&&item.flight||{},d=f.flight||{},id=d.identification||{},a=d.airport||{},o=a.origin||{},ac=d.aircraft||{},m=ac.model||{},sc=d.time&&d.time.scheduled||{},rt=d.time&&d.time.real||{},st=d.status||{};
  const airline=d.airline||d.owner||{},code=airline.code||{},sa=sc.arrival||null,ra=rt.arrival||null;
  const base={flight_number:id.number&&id.number.default||id.callsign||f.callsign||"",callsign:id.callsign||f.callsign||"",airline:airline.name||"",airline_iata:code.iata||"",airline_icao:code.icao||"",origin_code:o.code&&o.code.iata||"",origin_name:o.name||"",aircraft:m.text||m.code||"",aircraft_code:m.code||"",registration:ac.registration||"",classification:item.classification||"unknown",status:st.text||st.generic&&st.generic.status&&st.generic.status.text||"",scheduled_arrival_unix:sa,actual_arrival_unix:ra,scheduled_arrival_beijing:sa?new Date(sa*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null,actual_arrival_beijing:ra?new Date(ra*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):null};
+ const mapped=airlineFor(base);return {...base,airline_key:mapped?mapped.key:"",airline_canonical:mapped?mapped.name:base.airline};
 }
 function group(rs,k){const m=new Map();for(const r of rs){const v=r[k]||"未提供";m.set(v,(m.get(v)||0)+1);}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);}
-function summary(d){const rs=d.records.map(row);return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(rs,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
+function summary(d){const rs=d.records.map(row),airlineRows=rs.map(r=>({...r,airline:r.airline_canonical||r.airline}));return {airport:d.airport,timezone:d.timezone,collected_at:d.collected_at,page_total:d.page_total,record_count_raw:d.record_count_raw,record_count_unique:d.record_count_unique,classification_counts:group(rs,"classification"),status_counts:group(rs,"status").slice(0,12),top_airlines:group(airlineRows,"airline").slice(0,15),top_origins:group(rs,"origin_code").slice(0,15),note:"仅统计当前 latest.json 快照。"};}
 function tool(name,args,d){
  const rs=d.records.map(row);
  if(name==="get_overview")return summary(d);
@@ -106,7 +107,8 @@ function tool(name,args,d){
   const aircraftQuery=typeof args.aircraft==="string"?args.aircraft.trim().toLowerCase():"";
   const origin=typeof args.origin==="string"?args.origin.trim().toLowerCase():"";
   if(!Object.keys(filters).length&&!airlineQuery&&!aircraftQuery&&!origin)return {error:"至少需要一个筛选条件"};
-  const airlineMatch=(r,q)=>airlineQueryMatch(r,q);\n  const aircraftMatch=(r,q)=>{
+  const airlineMatch=(r,q)=>airlineQueryMatch(r,q);
+  const aircraftMatch=(r,q)=>{
    if(!q)return true;
    const code=String(r.aircraft_code||"").toLowerCase(),name=String(r.aircraft||"").toLowerCase();
    if(q==="b744")return code==="b744"||name.includes("747-400");
@@ -120,7 +122,8 @@ function tool(name,args,d){
  if(name==="group_flights"){
   const keys={airline:"airline",origin:"origin_code",aircraft:"aircraft",classification:"classification",status:"status"};
   const k=keys[args.dimension];if(!k)return {error:"不支持的分组维度"};
-  const groupRows=args.dimension==="airline"?rs.map(r=>({...r,airline:r.airline_canonical||r.airline})):rs;\n  const gs=group(groupRows,k),limit=Math.min(30,Math.max(1,Number(args.limit)||15));
+  const groupRows=args.dimension==="airline"?rs.map(r=>({...r,airline:r.airline_canonical||r.airline})):rs;
+  const gs=group(groupRows,k),limit=Math.min(30,Math.max(1,Number(args.limit)||15));
   return {dimension:args.dimension,total_groups:gs.length,groups:gs.slice(0,limit)};
  }
  return {error:"未知工具"};
