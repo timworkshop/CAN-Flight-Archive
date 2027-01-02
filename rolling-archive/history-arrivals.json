@@ -49,12 +49,12 @@
       "date": "2027-01-02",
       "file": "arrivals/2027/01/2027-01-02.json",
       "first_capture_at": "2027-01-02T00:19:06+08:00",
-      "record_count": 259
+      "record_count": 410
     }
   ],
-  "last_updated": "2027-01-02T12:19:07+08:00",
+  "last_updated": "2027-01-02T16:19:14+08:00",
   "name": "广州白云机场历史到达航班数据",
   "schema_version": 1,
   "timezone": "Asia/Shanghai",
-  "total_records": 4337
+  "total_records": 4488
 }
