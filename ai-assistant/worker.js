@@ -38,11 +38,11 @@ function tool(name,args,d){
  const rs=d.records.map(row);
  if(name==="get_overview")return summary(d);
  if(name==="search_flights"){
-  const keys=["flight_number","airline","origin_code","origin_name","aircraft","registration","status"];
+  const keys=["flight_number","airline","aircraft","registration","status"];
   const filters={};for(const k of keys)if(typeof args[k]==="string"&&args[k].trim())filters[k]=args[k].trim().toLowerCase();
-  if(typeof args.origin==="string"&&args.origin.trim()){filters.origin_code=args.origin.trim().toLowerCase();filters.origin_name=args.origin.trim().toLowerCase();}
-  if(!Object.keys(filters).length)return {error:"至少需要一个筛选条件"};
-  const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v)));
+  const origin=typeof args.origin==="string"?args.origin.trim().toLowerCase():"";
+  if(!Object.keys(filters).length&&!origin)return {error:"至少需要一个筛选条件"};
+  const matches=rs.filter(r=>Object.entries(filters).every(([k,v])=>String(r[k]||"").toLowerCase().includes(v))&&(!origin||[r.origin_code,r.origin_name].some(v=>String(v||"").toLowerCase().includes(origin))));
   const limit=Math.min(30,Math.max(1,Number(args.limit)||15));
   return {matched_count:matches.length,returned_count:Math.min(matches.length,limit),matches:matches.slice(0,limit)};
  }
@@ -64,7 +64,7 @@ async function ask(env,q,h,d){
   const m=getMsg(r);if(!m){if(typeof r?.response==="string")return {answer:r.response,tools_used:used,usage};throw new Error("模型返回格式异常");}
   const calls=m.tool_calls||r&&r.tool_calls||[];
   if(!Array.isArray(calls)||!calls.length){const answer=msgText(m);if(!answer)throw new Error("模型没有返回可显示的文本");return {answer,tools_used:used,usage};}
-  messages.push(m);
+  messages.push({role:"assistant",content:msgText(m)||null,tool_calls:calls});
   for(const c of calls){const name=c.function&&c.function.name||c.name;let args=c.function&&c.function.arguments!==undefined?c.function.arguments:c.arguments||{};if(typeof args==="string"){try{args=JSON.parse(args);}catch{args={};}}messages.push({role:"tool",tool_call_id:c.id||("call_"+i+"_"+used.length),content:JSON.stringify(tool(name,args||{},d))});used.push(name);}
  }
  const r=await env.AI.run(MODEL,{messages,max_tokens:1400,temperature:0.2});usage=r&&r.usage||usage;const m=getMsg(r);
